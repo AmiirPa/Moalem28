@@ -1,0 +1,282 @@
+[
+ {
+  "sub": "math",
+  "grade": 1,
+  "id": 5103,
+  "title": "کتاب معلم (راهنمای تدریس) ریاضی(اول دبستان)",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-069-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/070-103-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/104-140-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/140-152-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/153-188-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/189-203-C52.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C52.pdf"
+  ]
+ },
+ {
+  "sub": "math",
+  "grade": 2,
+  "id": 5541,
+  "title": "ریاضی",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-C55.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-010-C55.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/011-025-C55.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/026-045-C55.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/046-082-C55.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C55.pdf"
+  ]
+ },
+ {
+  "sub": "math",
+  "grade": 5,
+  "id": 3821,
+  "title": "کتاب معلم ریاضی پنجم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/000-C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/001-047%20-C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/048-072-%20C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/073-117-%20C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/118-153-%20C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/154-208-%20C70.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/94-95/13/70.pdf"
+  ]
+ },
+ {
+  "sub": "math",
+  "grade": 6,
+  "id": 4694,
+  "title": "کتاب معلم  (راهنمای تدریس) ریاضی ششم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/000-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/001-046-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/047-099-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/100-133-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/134-176-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/177-208-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/209-255-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/256-285-C74-10.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/95-96/196/C74-10.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 1,
+  "id": 14140,
+  "title": "راهنمای معلم علوم تجربی (اول ابتدایی)",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1404-1405/196/C1751.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 2,
+  "id": 14117,
+  "title": "راهنمای معلم علوم تجربی (دوم ابتدایی)",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1404-1405/196/C2751.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 3,
+  "id": 13101,
+  "title": "راهنمای معلم علوم تجربی سوم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1403-1404/196/C3751.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 4,
+  "id": 14129,
+  "title": "راهنمای معلم علوم تجربی (چهارم)",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1404-1405/196/C4751.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 5,
+  "id": 6664,
+  "title": "راهنمای معلم علوم تجربی",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/000%20C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/001-013-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/014-028-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/029-040-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/041-052-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/053-063-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/064-078-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/079-113-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/114-143-C71.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/97-98/196/C71.pdf"
+  ]
+ },
+ {
+  "sub": "science",
+  "grade": 6,
+  "id": 799,
+  "title": "کتاب معلم علوم تجربی ششم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/000-C74-27.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/001-051-C74-27.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/052-105-C74-27.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 1,
+  "id": 12086,
+  "title": "فارسی (راهنمای معلم)",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1402-1403/196/C52721.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 2,
+  "id": 5106,
+  "title": "راهنمای معلم فارسی دوم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C54.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 3,
+  "id": 5110,
+  "title": "راهنمای معلم فارسی سوم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-050-C58.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/051-100-C58.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/101-150-C58.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/151-189-C58.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/190-248-C58.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C58.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 4,
+  "id": 13096,
+  "title": "راهنمای معلم فارسى و نگارش  چهارم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1403-1404/196/C4721.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 5,
+  "id": 13098,
+  "title": "راهنمای معلم فارسى و نگارش  پنجم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1403-1404/196/C5721.pdf"
+  ]
+ },
+ {
+  "sub": "farsi",
+  "grade": 6,
+  "id": 13100,
+  "title": "راهنمای معلم فارسى و نگارش ششم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1403-1404/196/C6721.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 0,
+  "id": 10195,
+  "title": "نهج القرآن  راهنمای معلم قرآن  اول تا ششم ابتدایی",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/1401-1402/196/C1701.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 1,
+  "id": 5104,
+  "title": "راهنمای معلم آموزش قرآن اول دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-%20C53-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-037-C53-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/038-083-C53-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/084-134-C53-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C53-1.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 2,
+  "id": 5502,
+  "title": "راهنمای معلم آموزش قرآن",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-C57-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-027-C57-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/028-044-C57-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/045-050-C57-1.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C57-1.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 3,
+  "id": 5116,
+  "title": "کتاب معلم (راهنمای تدریس) آموزش قرآن پایه ی سوم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-035-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/036-059-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/060-083-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/084-109-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/110-139-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/140-150-C61.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C61.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 4,
+  "id": 798,
+  "title": "کتاب معلم آموزش قرآن چهارم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/000-C66.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/001-027-C66.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/028-060-C66.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/061-096-C66.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/097-118-C66.pdf",
+   "http://chap.sch.ir/sites/default/files/books/91-92/196/119-139-C66.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 5,
+  "id": 1952,
+  "title": "کتاب معلم آموزش قرآن پنجم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/000-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/001-019-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/020-042-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/043-066-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/067-076-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/077-107-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/108-134-C72.pdf",
+   "http://chap.sch.ir/sites/default/files/books/92-93/196/135-160-C72.pdf"
+  ]
+ },
+ {
+  "sub": "quran",
+  "grade": 6,
+  "id": 5124,
+  "title": "کتاب معلم آموزش قرآن  ششم دبستان",
+  "pdfs": [
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/000-C74-3.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/001-021-C74-3.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/022-038-C74-3.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/039-049-C74-3.pdf",
+   "http://chap.sch.ir/sites/default/files/lbooks/96-97/196/C74-3.pdf"
+  ]
+ }
+]

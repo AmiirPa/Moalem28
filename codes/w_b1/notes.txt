@@ -1,0 +1,2 @@
+d_defa_4_3 nochange
+2026-12-14 worker2: batch1 finished g_eng_2..g_law_2 (all val2 OK). No body edits needed. h.py: O() now reads current L file; added K() cue-rename helper.

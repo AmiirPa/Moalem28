@@ -1,0 +1,12 @@
+**/build/
+**/.gradle/
+*.apk
+local.properties
+.idea/
+*.iml
+# kept out while repo is public
+*.keystore
+*.jks
+*.pdf
+keystore.properties
+*.zip

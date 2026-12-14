@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6–11 auto backup: the running Pomodoro timer (wall-clock timestamps) must not be restored onto
+     another phone / a reinstall, where it would credit a phantom study session. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="pomodoro.xml" />
+</full-backup-content>

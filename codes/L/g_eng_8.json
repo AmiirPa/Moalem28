@@ -1,0 +1,353 @@
+{
+ "codes": [
+  {
+   "title": "so/too و neither/either",
+   "code": "«سو جلو، تو تهِ صف: آره؛ نایدر جلو، ایدر تهِ صف: نه»",
+   "explain": "مثبت: so does Reza / Reza does too؛ منفی: neither does Nima / Nima doesn't either. نکته تستی: بعد از never و hardly، neither با فعل کمکی مثبت (neither does، نه neither doesn't).",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "سو جلو",
+     "so + aux + فاعل"
+    ],
+    [
+     "تو تهِ صف",
+     "فاعل + aux + too"
+    ],
+    [
+     "نایدر جلو",
+     "neither + aux مثبت + فاعل"
+    ],
+    [
+     "ایدر تهِ صف",
+     "فاعل + aux منفی + either"
+    ]
+   ],
+   "emoji": "🙋"
+  },
+  {
+   "title": "شرطی وارونه",
+   "code": "«if که حذف شود، فعل کمکی جلوی فاعل می‌نشیند؛ هرچه از واقعیت دورتر، فعل عقب‌تر: نوع یک Should (ممکن)، نوع دو Were (خیال)، نوع سه Had (گذشته رفته)»",
+   "explain": "نوع یک Should ← Should you need help = If you need help (ممکن)\nنوع دو Were ← Were I you = If I were you (خیال حال)\nنوع سه Had ← Had Terry understood = If Terry had understood (گذشته رفته)\nفعل کمکی جلوی فاعل ← if حذف و جای فاعل و فعل کمکی عوض می‌شود\nنکته تستی: Had I known درست است؛ If had I known غلط است (if و وارونگی با هم نمی‌آیند).",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "نوع یک Should",
+     "Should ← شرطی اول"
+    ],
+    [
+     "نوع دو Were",
+     "Were ← شرطی دوم"
+    ],
+    [
+     "نوع سه Had",
+     "Had ← شرطی سوم"
+    ]
+   ],
+   "emoji": "🔃"
+  },
+  {
+   "title": "وجه التزامی",
+   "code": "«مهم، ضروری، لازم، حیاتی؛ پیشنهاد، توصیه، اصرار، مطالبه ← فعلِ لُخت: بی s، بی to»",
+   "explain": "It is important/essential/necessary/vital that …؛ suggest/recommend/insist/demand that … + فعل ساده: that he study (نه studies).",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "مهم",
+     "important"
+    ],
+    [
+     "ضروری",
+     "essential"
+    ],
+    [
+     "لازم",
+     "necessary"
+    ],
+    [
+     "حیاتی",
+     "vital"
+    ],
+    [
+     "پیشنهاد",
+     "suggest"
+    ],
+    [
+     "توصیه",
+     "recommend"
+    ],
+    [
+     "اصرار",
+     "insist"
+    ],
+    [
+     "مطالبه",
+     "demand"
+    ],
+    [
+     "فعلِ لُخت",
+     "base form"
+    ]
+   ],
+   "emoji": "📜"
+  },
+  {
+   "title": "استنتاج با وجهی‌ها",
+   "code": "«ماست = مطمئنم، کَنت = محاله، مِی/مایت/کود = شاید، شود هَو = حیف شد!»",
+   "explain": "must have + p.p. یقین مثبت (must have passed)، can't have یقین منفی، may/might/could have احتمال، should have = باید می‌شد و نشد. حال: might be sleeping.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "ماست",
+     "must"
+    ],
+    [
+     "کَنت",
+     "can't"
+    ],
+    [
+     "مِی/مایت/کود",
+     "may / might / could"
+    ],
+    [
+     "شود هَو",
+     "should have + p.p."
+    ]
+   ],
+   "emoji": "🔮"
+  },
+  {
+   "title": "جمله‌واره وصفی کاهش‌یافته",
+   "code": "«نیش‌خورده‌ها bitten، ایستاده‌ها standing: who/which + be را بردار»",
+   "explain": "معنای مجهول ← p.p. (people bitten by a mosquito، computers left on)؛ معنای معلوم ← V-ing (the man standing at the door). دام: people who bitten غلط است.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "نیش‌خورده‌ها bitten",
+     "مجهول ← p.p."
+    ],
+    [
+     "ایستاده‌ها standing",
+     "معلوم ← V-ing"
+    ]
+   ],
+   "emoji": "🦟"
+  },
+  {
+   "title": "so … that و such … that",
+   "code": "«سو تنها با صفت می‌آید؛ ساچ با «یک» و اسم: such a hard test»",
+   "explain": "so + صفت/قید + that (so hard that)؛ such + a/an + صفت + اسم + that (such a hard test that). وارونه: So difficult has science become that …",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "سو تنها",
+     "so + صفت"
+    ],
+    [
+     "ساچ با «یک»",
+     "such a + صفت + اسم"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  {
+   "title": "Hardly … when و No sooner … than",
+   "code": "«سونر (sooner) خودش صفت تفضیلی است، پس مثل هر تفضیلی than می‌خواهد؛ هاردلی هنوز ننشسته when زنگ خورد»",
+   "explain": "صفت تفضیلی ← sooner یعنی «زودتر»، پس than می‌گیرد: No sooner had the game started than …\nهنوز ننشسته when ← Hardly / Scarcely / Barely had we sat down when …\nنکته تستی: هر دو معمولاً با گذشته کامل و وارونگی می‌آیند؛ No sooner … when غلط است.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "صفت تفضیلی",
+     "No sooner … than"
+    ],
+    [
+     "هنوز ننشسته when",
+     "Hardly / Scarcely / Barely … when"
+    ]
+   ],
+   "emoji": "⏱️"
+  },
+  {
+   "title": "used to یا be used to",
+   "code": "«used to تنها یک خاطره است و فعل ساده می‌گیرد؛ وقتی be یا get کنارش بیاید یعنی خو گرفته‌ای و ing می‌گیرد»",
+   "explain": "She used to be a runner (عادت گذشته که دیگر نیست). I'm used to speaking in public (عادت دارم)، I'll get used to it (عادت می‌کنم). منفی used to: didn't use to.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "خاطره",
+     "used to + فعل ساده"
+    ],
+    [
+     "خو گرفته‌ای",
+     "be/get used to + V-ing"
+    ]
+   ],
+   "emoji": "🔁"
+  },
+  {
+   "title": "wish یک قدم عقب",
+   "code": "«آرزو همیشه یک پله عقب می‌رود: امروز را با گذشته ساده می‌خواهی، دیروز را با گذشته کامل؛ از دست دیگران دلخوری؟ would»",
+   "explain": "I wish I lived closer (حال ← گذشته ساده)؛ They wish they hadn't eaten so much (گذشته ← گذشته کامل)؛ I wish you wouldn't borrow my clothes (دلخوری ← would). if only قوی‌تر از wish.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "امروز",
+     "wish + گذشته ساده"
+    ],
+    [
+     "دیروز",
+     "wish + گذشته کامل"
+    ],
+    [
+     "دلخوری",
+     "wish + would"
+    ]
+   ],
+   "emoji": "🌠"
+  },
+  {
+   "title": "عقب‌بری نقل قول",
+   "code": "«قصه‌گو همه را یک پله عقب می‌برد: امروز دیروز می‌شود، دیروز پریروز؛ فقط پریروز (گذشته کامل) جای عقب‌تری ندارد و همان‌جا می‌ماند»",
+   "explain": "امروز دیروز می‌شود ← حال ساده به گذشته ساده (work ← worked)\nدیروز پریروز ← حال کامل و گذشته ساده به گذشته کامل (has hurt ← had hurt، lived ← had lived)\nهمان‌جا می‌ماند ← گذشته کامل تغییر نمی‌کند\nهمراهش: will ← would؛ tomorrow ← the next day؛ ago ← before\nنکته تستی: گذشته کامل در نقل‌قول هیچ پله عقب‌تری ندارد.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "امروز دیروز می‌شود",
+     "حال ساده ← گذشته ساده"
+    ],
+    [
+     "دیروز پریروز",
+     "گذشته ساده و حال کامل ← گذشته کامل"
+    ],
+    [
+     "همان‌جا می‌ماند",
+     "گذشته کامل تغییر نمی‌کند"
+    ]
+   ],
+   "emoji": "🔙"
+  }
+ ],
+ "mindmap": {
+  "t": "گرامر تکمیلی ادوار",
+  "e": "🧠",
+  "c": [
+   {
+    "t": "موافقت کوتاه",
+    "e": "🙋",
+    "c": [
+     {
+      "t": "so و too: مثبت"
+     },
+     {
+      "t": "neither و either: منفی"
+     },
+     {
+      "t": "never ← neither"
+     }
+    ]
+   },
+   {
+    "t": "وارونگی",
+    "e": "🔃",
+    "c": [
+     {
+      "t": "شرطی بی if",
+      "c": [
+       {
+        "t": "Had، Were، Should"
+       }
+      ]
+     },
+     {
+      "t": "So + صفت + aux"
+     },
+     {
+      "t": "قید منفی آغازین"
+     }
+    ]
+   },
+   {
+    "t": "جمله‌واره کاهش‌یافته",
+    "e": "✂️",
+    "c": [
+     {
+      "t": "مجهول: شکل سوم"
+     },
+     {
+      "t": "معلوم: V-ing"
+     },
+     {
+      "t": "As listening غلط"
+     }
+    ]
+   },
+   {
+    "t": "وجه التزامی",
+    "e": "📜",
+    "c": [
+     {
+      "t": "important that + ساده"
+     },
+     {
+      "t": "suggest that + ساده"
+     }
+    ]
+   },
+   {
+    "t": "استنتاج وجهی",
+    "e": "🔮",
+    "c": [
+     {
+      "t": "must have: یقین"
+     },
+     {
+      "t": "can't have: محال"
+     },
+     {
+      "t": "might be: احتمال"
+     },
+     {
+      "t": "should have: نشد"
+     }
+    ]
+   },
+   {
+    "t": "ساختارهای دیگر",
+    "e": "🧩",
+    "c": [
+     {
+      "t": "be supposed to"
+     },
+     {
+      "t": "didn't use to"
+     },
+     {
+      "t": "جمله‌واره اسمی خبری"
+     },
+     {
+      "t": "each other و انعکاسی"
+     }
+    ]
+   },
+   {
+    "t": "افعال دوکلمه‌ای",
+    "e": "🔤",
+    "c": [
+     {
+      "t": "find out"
+     },
+     {
+      "t": "carry out"
+     },
+     {
+      "t": "put off و call off"
+     },
+     {
+      "t": "run out of"
+     }
+    ]
+   }
+  ]
+ },
+ "body": "مرور سؤال‌های **۱۳۹۴ تا ۱۴۰۴** نشان می‌دهد علاوه بر زمان‌ها، مجهول و شرطی، چند ساختار دیگر بارها آمده است. این درس همه آن‌ها را با جدول، مثال و دام جمع کرده است.\n\n### ساختارهای پرتکرار ادوار (نقشه درس)\n\n| ساختار | نمونه |\n| موافقت کوتاه | so / neither |\n| وارونگی | Had he …، So difficult has … |\n| جمله‌واره وصفی کاهش‌یافته | people bitten by … |\n| وجه التزامی | It is important that he do |\n| استنتاج با افعال وجهی | must have passed، might be sleeping |\n| جمله‌واره اسمی | where they should go |\n| افعال دوکلمه‌ای | find out، carry out، give up |\n\n### موافقت کوتاه: so، neither، too، either\n\n| معنا | ساختار | مثال |\n| موافقت با جمله مثبت | so + فعل کمکی + فاعل | Ali likes tea, and **so does** Reza. |\n| موافقت با جمله مثبت (پایانی) | فاعل + فعل کمکی + too | Ali likes tea, and Reza **does too**. |\n| موافقت با جمله منفی | neither / nor + فعل کمکی + فاعل | Reza never goes to the movies, and **neither does** Nima. |\n| موافقت با جمله منفی (پایانی) | فاعل + فعل کمکی منفی + either | Reza doesn't go, and Nima **doesn't either**. |\n\n**فعل کمکی از جمله اول گرفته می‌شود:**\n\n| زمان جمله اول | فعل کمکی |\n| حال ساده | do / does |\n| گذشته ساده | did |\n| حال کامل | have / has |\n| فعل be | خود am / is / are / was / were |\n| فعل وجهی | خود can / will / should … |\n\n- **never، hardly، seldom** جمله را **منفی** می‌کنند؛ پس بعد از آن‌ها **neither**، نه so.\n- بعد از neither فعل **مثبت** می‌آید: neither **does** (نه neither doesn't).\n\n> بعد از جمله‌ای با never، موافقت کوتاه: **neither + فعل کمکی مثبت + فاعل** ← neither does Nima.\n\n### وارونگی (Inversion)\n\n| ساختار | مثال | معادل عادی |\n| شرطی سوم بدون if | **Had Terry understood** the problem, he would not have made those mistakes. | If Terry had understood … |\n| شرطی دوم بدون if | **Were I** you, I would accept. | If I were you … |\n| شرطی اول بدون if | **Should you need** help, call me. | If you need help … |\n| So + صفت + فعل کمکی + فاعل + that | **So difficult has science become** that only specialists can understand it. | Science has become so difficult that … |\n| قید منفی در ابتدای جمله | **Never have I seen** such a thing. | I have never seen such a thing. |\n| Not only … but also | **Not only did he** pass, but he also won a prize. | He not only passed … |\n\n- در وارونگی شرطی، **if حذف** و جای **فاعل و فعل کمکی** عوض می‌شود.\n- گزینه‌ای مثل «If Terry **has** understood» با would not have نمی‌خورد (زمان شرطی سوم had + p.p. است).\n\n> **Had + فاعل + p.p.** در ابتدای جمله همان **شرطی سوم بدون if** است.\n\n### وارونگی بعد از قیدهای منفی و محدودکننده (تکمیلی)\nوارونگی یعنی **جابه‌جایی فاعل و فعل کمکی** برای تأکید، بیشتر در انگلیسی **رسمی** و سخنرانی. قید را اول جمله می‌آوریم؛ اگر فعل کمکی نباشد، **do / does / did** اضافه می‌شود: Rarely **do we find** such talent.\n\n| قید | الگو و نکته | مثال |\n| never، rarely، seldom | اغلب با حال کامل، گذشته کامل یا can/could | Seldom **has she taken** a day off work. |\n| hardly، barely، scarcely | معمولاً گذشته کامل؛ بخش دوم با **when** | Hardly **had we sat** down **when** we were told to evacuate. |\n| no sooner | معمولاً گذشته کامل؛ بخش دوم با **than** (نه when و نه that) | No sooner **had the game started than** the captain was taken ill. |\n| only after، only when، only then، only later | وارونگی در **جمله اصلی**، نه در جمله‌واره زمانی | Only when they refilled my glass **did I realise** it was broken. |\n| not until | وارونگی بعد از کامل شدن جمله‌واره | Not until I got home **did I realise** my wallet was missing. |\n| under no circumstances، on no account، at no time، in no way | عبارت‌های دارای no | Under no circumstances **should children travel** without an adult. |\n| little (به معنای منفی) | = اصلاً نمی‌دانست / نمی‌فهمید | Little **did she know** that she would become the director. |\n\n- اگر only **فاعل** را محدود کند، وارونگی **ندارد**: Only Marta knew the combination. (با منبع چک شود)\n- دام: «Hardly we had left …» غلط است؛ درست: Hardly **had we left** …\n- دام: «Only when do I sleep I can forget» غلط است؛ درست: Only when I sleep **can I** forget.\n\n> hardly / scarcely / barely ← **when**؛ no sooner ← **than**.\n\n### so … that، such … that، too … to، enough\n\n| ساختار | الگو | مثال |\n| so … that | so + صفت/قید + that | The test was **so** hard **that** nobody finished. |\n| such … that | such + (a/an) + صفت + اسم + that | It was **such a** hard test **that** nobody finished. |\n| too … to (معنای منفی) | too + صفت + to | He is **too** young **to** drive. |\n| enough (معنای مثبت) | صفت + enough + to | He is old **enough to** drive. |\n\n- **so** قبل از صفت تنها؛ **such** قبل از **اسم** (همراه صفت).\n- **enough** بعد از صفت می‌آید (old enough)، نه قبل از آن.\n\n### جمله‌واره وصفی کاهش‌یافته (Reduced Relative Clause)\nوقتی ضمیر موصولی **فاعل** است، می‌توان «**who/which + be**» را حذف کرد:\n\n| معنا | شکل کاهش‌یافته | مثال |\n| **مجهول** | اسم مفعول (**p.p.**) | people (who are) **bitten** by a mosquito |\n| مجهول | p.p. | computers (which are) **left** on overnight |\n| مجهول | p.p. | the chocolate (which is) **consumed** today |\n| مجهول | p.p. | the data (which are) **used** in research |\n| **معلوم** | **V-ing** | the man (who is) **standing** at the door |\n| معلوم | V-ing | students who live far away ← students **living** far away |\n\n- **دام:** «people who bitten» و «people are bitten» در جای صفت **غلط‌اند**.\n- یا **کامل** بنویس (who are bitten) یا **کاهش‌یافته** (bitten).\n\n> جمله‌واره وصفی کاهش‌یافته با معنای **مجهول**، **p.p.** می‌گیرد: people bitten، computers left on.\n\n### جمله‌واره قیدی کاهش‌یافته (Participle Clause)\n**شرط:** فاعل دو بخش **یکی** است و بخش اول با V-ing یا p.p. شروع می‌شود.\n\n| شکل | مثال | توضیح |\n| V-ing (معلوم) | **Listening** intently to the music, the audience failed to notice the fire. | خودِ تماشاگران گوش می‌دادند |\n| حرف ربط + V-ing | **When taking** drugs, follow the directions carefully. | = When you take … |\n| p.p. (مجهول) | **Written** in simple English, the book is easy to read. | کتاب نوشته شده است |\n| غلط | As listening … | بعد از حرف ربط as، فاعل و فعل کامل لازم است |\n\n> **Listening** intently …, the audience failed … درست است؛ «**As listening**» غلط است (کلید ۱۳۹۹ «As listening» را زده بود).\n\n### وجه التزامی (Subjunctive)\nبعد از صفت‌ها و فعل‌های **الزام و پیشنهاد** + that، فعل **ساده بدون to و بدون s** می‌آید.\n\n| گروه | واژه‌ها | مثال |\n| صفت‌ها | important، essential، necessary، vital | It is **important** that parents **do** everything they can. |\n| فعل‌ها | suggest، recommend، insist، demand | The teacher **suggested** that he **study** more. (نه studies) |\n\n> بعد از **It is important / essential that** فعل **ساده بدون s** می‌آید.\n\n### استنتاج با افعال وجهی\n\n| قطعیت | حال | گذشته |\n| تقریباً یقین مثبت | must be | must have + p.p. |\n| تقریباً یقین منفی | can't be | can't have + p.p. |\n| احتمال | may / might / could be | may / might / could have + p.p. |\n| انتظار برآورده‌نشده | should be | should have + p.p. (باید می‌شد ولی نشد) |\n\n| مثال | معنا |\n| Roger looks pleased. He **must have passed** his test. | نتیجه‌گیری قطعی درباره **گذشته** |\n| Our meeting was delayed. We **must have waited** for two hours. | نتیجه‌گیری درباره گذشته |\n| Be quiet. The baby **might be sleeping**. | احتمال درباره **همین الان** (استمراری) |\n| You **might be** right, but I'm not sure. | عدم قطعیت |\n| There **must be** someone at home; I can hear voices. | یقین درباره حال |\n\n> **must have + p.p.** نتیجه‌گیری قطعی درباره گذشته است؛ **should have + p.p.** یعنی باید می‌شد و نشد.\n\n### be supposed to، used to و wish\n\n| ساختار | معنا | مثال |\n| be supposed to | قرار بودن / انتظار داشتن | Ivan **was supposed to** get a promotion, but they chose someone else. (قرار بود ولی نشد) |\n| used to + V | عادت یا وضعیت **گذشته** | Tehran **used to** be quiet. |\n| منفی used to | didn't use to | Tehran **didn't use to** be crowded. |\n| پرسشی used to | Did … use to | **Did** you **use to** …? |\n| wish + could have + p.p. | افسوس درباره ناتوانی در **گذشته** | I wish you **could have sent** it last week. |\n| wish + were | آرزو درباره **حال** | I wish I **were** taller. (were برای همه اشخاص) |\n\n- در منفی و پرسشی، چون did آمده، **use** بی d نوشته می‌شود.\n\n### شرطی مختلط (Mixed Conditional)\n\n| نوع | الگو | مثال | معنا |\n| شرطی سوم | If + گذشته کامل ← would have + p.p. | If I had understood the instructions, I would have passed the exam. | تصور گذشته‌ای دیگر |\n| مختلط: گذشته ← نتیجه حال | If + گذشته کامل ← would + فعل ساده | If I hadn't got the job in Tokyo, I wouldn't be with my current partner. | تغییر در گذشته، اثر در **حال** |\n| مختلط: حال ← نتیجه گذشته | If + گذشته ساده ← would have + p.p. | It's really important. If it wasn't, I wouldn't have called you. | وضع حال، توضیح کار **گذشته** |\n\n- جابه‌جا کردن جمله‌واره if و جمله اصلی **معنا را عوض نمی‌کند**.\n- سرنخ تستی شرطی مختلط: قیدهای زمانی دو بخش با هم فرق دارند (مثلاً when I was a child … now).\n\n### wish و if only (کامل)\n\n| زمان آرزو | الگو | مثال |\n| آرزو درباره **حال** | wish / if only + گذشته ساده (یا could) | I wish I lived closer to my family. / He wishes he could afford a holiday. |\n| افسوس درباره **گذشته** | wish / if only + گذشته کامل | They wish they hadn't eaten so much chocolate. |\n| **دلخوری** از کار دیگران | wish + would / wouldn't | I wish you wouldn't borrow my clothes without asking. |\n\n- **if only** معمولاً **قوی‌تر** از wish است.\n- قاعده کلی: برای خیال و آرزو زمان **یک قدم عقب** می‌رود (حال ← گذشته، گذشته ← گذشته کامل).\n\n### used to، be used to و get used to\n\n| ساختار | معنا | بعدش | مثال |\n| used to | عادت یا حالت **گذشته** که دیگر نیست | فعل ساده | She used to be a long-distance runner. |\n| be used to | **عادت داشتن** به چیزی، آشنا بودن با آن | اسم، ضمیر یا **V-ing** | I'm a teacher, so I'm used to speaking in public. |\n| get used to | **عادت کردن** (فرایند خو گرفتن) | اسم، ضمیر یا **V-ing** | I'm sure I'll get used to it soon. |\n\n- منفی و پرسشی used to با **did** ساخته می‌شود و use **بدون d** می‌آید: didn't use to، Did you use to …؟\n- be used to و get used to در **هر زمانی** (گذشته، حال، آینده) به کار می‌روند.\n\n> used to + **فعل ساده** = گذشته؛ be/get used to + **V-ing** = عادت داشتن/کردن.\n\n### جمله‌واره اسمی (Noun Clause)\n\n| قاعده | مثال درست | غلط |\n| ترتیب **خبری** (فاعل + فعل) در جمله‌واره پرسشی | **Where they should go** became a topic for debate. | where should they go |\n| ترتیب خبری در مفعول | I don't know **where he lives**. | where does he live |\n| that آغازگر جمله‌واره اسمی | The scientists conclude **that** Atlantis never existed. | — |\n| سؤال گزارشی بله/خیر ← if / whether | The teacher asked the student **if she had studied** lesson 5. | — |\n\n> در جمله‌واره اسمی ترتیب **خبری** است: where they should go، نه where should they.\n\n### نقل قول غیرمستقیم (Reported Speech) و عقب‌بری زمان\nدر نقل قول غیرمستقیم معمولاً زمان فعل **یک قدم به گذشته** می‌رود (backshift) و ضمیرها و قیدهای زمان و مکان هم تغییر می‌کنند.\n\n| نقل مستقیم | نقل غیرمستقیم | مثال |\n| حال ساده | گذشته ساده | 'I work in a bank.' ← Daniel said that he worked in a bank. |\n| حال استمراری | گذشته استمراری | 'The baby's sleeping!' ← He told me the baby was sleeping. |\n| حال کامل | گذشته کامل | 'I've hurt my leg.' ← She said she'd hurt her leg. |\n| گذشته ساده | معمولاً گذشته کامل | 'We lived in China.' ← She told me they'd lived in China. |\n| گذشته استمراری | معمولاً گذشته کامل استمراری | 'It was raining all day.' ← He told me it had been raining all day. |\n| گذشته کامل | **تغییر نمی‌کند** | He said he'd tried everything. |\n| will | would | 'I'll phone you tomorrow.' ← He said he'd phone me the next day. |\n\n| قید یا واژه | در نقل غیرمستقیم |\n| this / these | that / those |\n| now | then |\n| today | that day |\n| yesterday | the day before |\n| tomorrow | the next day / the following day |\n| ago | before |\n| here | there |\n\n- اگر گفته هنوز **درست یا مربوط** باشد، عقب‌بری **لازم نیست**: Jenny told me that she goes to the gym next to my house.\n- در نقل قول، be برای I به صورت **was** می‌آید (I said I was a teacher)؛ were برای I فقط در ساختار خیالی مثل If I were است.\n\n### سؤال ضمیمه (Question Tag)\n\n| جمله | سؤال ضمیمه | مثال |\n| مثبت | منفی | She's a doctor, **isn't she**? |\n| منفی | مثبت | He isn't here, **is he**? |\n| با never، nobody، none (معنای منفی) | مثبت | The trains are never on time, **are they**? / Nobody has called, **have they**? |\n| حال یا گذشته ساده مثبت (بدون فعل کمکی) | don't / doesn't / didn't | Jenni eats cheese, **doesn't she**? |\n| فعل وجهی | همان فعل وجهی | You won't tell anyone, **will you**? |\n| I am | aren't I? (و برای I'm not: am I?) | I'm going to get an email, **aren't I**? |\n| have to | do / does | Luke has to work tonight, **doesn't he**? |\n\n- اگر گوینده تقریباً مطمئن باشد، لحن سؤال ضمیمه **پایین‌رونده** است؛ اگر کمتر مطمئن باشد، **بالارونده**.\n\n### ضمایر انعکاسی، متقابل و مفعولی\n\n| نوع | کاربرد | مثال |\n| متقابل: each other / one another | کار متقابل بین دو یا چند نفر | Mehran and I have known **each other** for years. |\n| انعکاسی: myself، herself، ourselves، themselves | فاعل و مفعول **یک نفرند** | She taught **herself** English. |\n| مفعولی: me، him، them | بعد از فعل | I always respect **them**. (نه they یا their) |\n\n### مطابقت فاعل و فعل (تکمیلی)\n\n| فاعل | فعل | مثال |\n| everything، nothing، everyone، somebody | **مفرد** | **Everything is** so expensive. |\n| اسم غیرقابل‌شمارش (news) | **مفرد** | **The news** about air pollution **is** disturbing. |\n| There + be | مطابق **اسم بعدی** | There **haven't been** any problems so far. (حال کامل با so far) |\n\n### ساختارهای تکمیلی پرتکرار\n\n| ساختار | مثال | نکته |\n| as well as | talent **as well as** training | = و همچنین (افزودن یک اسم) |\n| while / although بدون but | While there are many hypotheses, … | «…, but …» غلط است؛ but را حذف کن |\n| as + قید + as | does not depend on the situation **as strongly as** fossil fuels do | برابری در مقایسه **فعل** |\n| the most + صفت | **the most widespread** defense mechanism | بدون of وقتی اسم مستقیم می‌آید |\n| قید قبل از صفت | The weather has been **unusually** cold. | نه unusual cold |\n| صفت -ed (احساس شخص) | I was **disappointed** that I didn't get the certificate. | -ing = عامل احساس |\n| angry with / about | angry **with** someone / **about** something | شخص / موضوع |\n| حال استمراری | Are you still here? Who **are you waiting** for? | کاری که هنوز ادامه دارد |\n| گذشته ساده با تاریخ | In 1907, Maria Montessori **accepted** a challenge … | رویداد تمام‌شده |\n| کار کوتاه پس از کار دیگر | Before anyone could photograph the bird, it **flew** away. | گذشته ساده |\n\n### افعال دوکلمه‌ای (Phrasal Verbs) پرکاربرد\n\n| فعل | معنی |\n| find out | فهمیدن، کشف کردن |\n| take off | درآوردن (لباس، کفش)؛ برخاستن هواپیما |\n| put on | پوشیدن |\n| turn on / turn off | روشن / خاموش کردن |\n| turn out | معلوم شدن (He turned out to be right) |\n| carry out | انجام دادن، اجرا کردن (پژوهش، طرح) |\n| work out | حل کردن، فهمیدن؛ ورزش کردن |\n| give up | ترک کردن، دست کشیدن |\n| look after | مراقبت کردن |\n| look for | دنبال چیزی گشتن |\n| look up | جست‌وجو کردن (در فرهنگ لغت) |\n| look forward to + V-ing | مشتاقانه منتظر بودن |\n| take on | پذیرفتن (مسئولیت)، عهده‌دار شدن |\n| put off | به تعویق انداختن |\n| call off | لغو کردن |\n| bring up | بزرگ کردن (کودک)؛ مطرح کردن |\n| run out of | تمام کردن (موجودی) |\n| get along with | کنار آمدن با |\n| keep on + V-ing | ادامه دادن |\n| set up | راه‌اندازی کردن، برپا کردن |\n\n- در **look forward to** و **keep on**، فعل بعدی **V-ing** است: I look forward to **seeing** you.\n- **put on** (پوشیدن) ↔ **take off** (درآوردن)؛ **put off** (به تعویق انداختن) ↔ **call off** (لغو کردن).\n\n### تست‌های نمونه همین درس\n\n| سؤال | پاسخ |\n| Ali likes tea, and so ____ Reza. | **does** |\n| Reza never goes to the movies, and ____ does Nima. | **neither** |\n| Reza doesn't drink coffee, and Nima doesn't ____. | **either** |\n| ____ Terry understood the problem, he would not have made those mistakes. | **Had** |\n| ____ you need help, call me. | **Should** |\n| It was ____ hard test that nobody finished. | **such a** |\n| People ____ by a mosquito may get sick. | **bitten** |\n\n### نکات تستی کامل\n\n| نکته | پاسخ درست / دام تستی |\n| موافقت با جمله مثبت | so + فعل کمکی + فاعل (so does Reza) یا فاعل + فعل کمکی + too |\n| موافقت با جمله منفی | neither/nor + فعل کمکی مثبت + فاعل، یا فاعل + فعل کمکی منفی + either |\n| فعل کمکی در موافقت کوتاه | از جمله اول: حال ساده do/does، گذشته did، حال کامل have/has، be و وجهی خودشان |\n| جمله با never، hardly، seldom | منفی حساب می‌شود ← neither (نه so) |\n| دام neither doesn't | غلط؛ بعد از neither فعل مثبت: neither does |\n| Had + فاعل + p.p. در ابتدای جمله | شرطی سوم بدون if (Had Terry understood …) |\n| Were I you | شرطی دوم بدون if |\n| Should you need help | شرطی اول بدون if |\n| دام If Terry has understood … would not have | غلط؛ شرطی سوم had + p.p. می‌خواهد |\n| وارونگی با so | So + صفت + فعل کمکی + فاعل + that (So difficult has science become that …) |\n| وارونگی با قید منفی و Not only | Never have I seen …؛ Not only did he pass, but he also … |\n| so … that در برابر such … that | so + صفت/قید؛ such + a/an + صفت + اسم (such a hard test) |\n| too … to و enough | too young to = معنای منفی؛ old enough to = مثبت؛ enough بعد از صفت |\n| وصفی کاهش‌یافته با معنای مجهول | p.p.: people bitten by a mosquito، computers left on |\n| وصفی کاهش‌یافته با معنای معلوم | V-ing: the man standing at the door |\n| دام people who bitten / people are bitten | غلط؛ یا کامل (who are bitten) یا کاهش‌یافته (bitten) |\n| قیدی کاهش‌یافته: شرط | فاعل دو بخش یکی باشد؛ Listening intently …, the audience failed … |\n| As listening … | غلط؛ بعد از as فاعل و فعل کامل لازم است (کلید ۱۳۹۹ همین را زده بود) |\n| When taking drugs | درست؛ = When you take |\n| وجه التزامی | important، essential، necessary، vital، suggest، recommend، insist، demand + that + فعل ساده |\n| The teacher suggested that he ____ more | study (نه studies) |\n| must have + p.p. | یقین درباره گذشته (He must have passed his test) |\n| can't have + p.p. | یقین منفی (محال) درباره گذشته |\n| may/might/could have + p.p. | احتمال درباره گذشته |\n| should have + p.p. | باید می‌شد ولی نشد |\n| The baby might be sleeping | احتمال درباره همین الان |\n| be supposed to | قرار بودن (was supposed to get a promotion = قرار بود ولی نشد) |\n| منفی و پرسشی used to | didn't use to / Did … use to (بدون d)؛ دام: hadn't used |\n| wish + were / could have + p.p. | were: آرزو درباره حال برای همه اشخاص؛ could have sent: افسوس گذشته |\n| جمله‌واره اسمی | ترتیب خبری: where they should go، where he lives (نه where should they) |\n| سؤال گزارشی بله/خیر | if / whether (asked the student if she had studied) |\n| ضمایر متقابل، انعکاسی، مفعولی | each other؛ herself (فاعل و مفعول یکی)؛ respect them (نه they یا their) |\n| everything، nothing، everyone، news | فعل مفرد (Everything is، The news is) |\n| There + be | مطابق اسم بعدی؛ There haven't been any problems so far |\n| while / although | با but نمی‌آیند؛ but را حذف کن |\n| قید قبل از صفت | unusually cold (نه unusual cold) |\n| صفت -ed در برابر -ing | -ed احساس شخص (disappointed)؛ -ing عامل احساس |\n| angry with / about | with برای شخص، about برای موضوع |\n| look forward to و keep on | بعدشان V-ing (look forward to seeing you) |\n| put off / call off | put off به تعویق انداختن؛ call off لغو کردن |\n| put on / take off | پوشیدن / درآوردن (take off برخاستن هواپیما هم هست) |\n| carry out، find out، turn out، give up | انجام دادن، فهمیدن، معلوم شدن، ترک کردن |\n| look after / look for / look up | مراقبت کردن / دنبال گشتن / جست‌وجو در فرهنگ لغت |\n| run out of، get along with، set up، take on، bring up | تمام کردن، کنار آمدن با، راه‌اندازی، عهده‌دار شدن، بزرگ کردن یا مطرح کردن |\n| وارونگی بعد از قید منفی | قید اول جمله + فعل کمکی + فاعل؛ اگر فعل کمکی نیست do/does/did |\n| Rarely ____ such talent. | do we find |\n| hardly / barely / scarcely … ؟ | when (معمولاً با گذشته کامل): Hardly had we sat down when … |\n| No sooner had the game started ____ the captain was taken ill. | than (نه when، نه that) |\n| Only when / Only after / Not until | وارونگی در جمله اصلی: Only when they refilled my glass did I realise |\n| Under no circumstances / On no account / At no time / In no way | + وارونگی: Under no circumstances should children travel alone |\n| Little did she know | little به معنای منفی + وارونگی = اصلاً نمی‌دانست |\n| دام Hardly we had left | غلط؛ درست: Hardly had we left |\n| شرطی مختلط گذشته ← حال | If + had + p.p.، would + فعل ساده (wouldn't be with my partner now) |\n| شرطی مختلط حال ← گذشته | If + گذشته ساده، would have + p.p. (If it wasn't important, I wouldn't have called) |\n| wish + گذشته ساده | آرزو درباره حال (I wish I lived closer) |\n| wish + گذشته کامل | افسوس درباره گذشته (wish they hadn't eaten) |\n| wish + would | دلخوری از کار دیگران (I wish you wouldn't borrow my clothes) |\n| wish در برابر if only | هر دو یک الگو دارند؛ if only معمولاً قوی‌تر است |\n| be used to / get used to | + اسم، ضمیر یا V-ing؛ I'm used to speaking in public |\n| used to در برابر be used to | used to + فعل ساده = عادت گذشته؛ be used to + V-ing = عادت داشتن |\n| عقب‌بری در نقل قول | حال ← گذشته؛ حال کامل و گذشته ساده ← گذشته کامل؛ will ← would |\n| گذشته کامل در نقل قول | تغییر نمی‌کند |\n| tomorrow / yesterday / ago در نقل قول | the next (following) day / the day before / before |\n| this / now / here در نقل قول | that / then / there (اگر دیگر صادق نباشند) |\n| عقب‌بری اجباری است؟ | نه؛ اگر گفته هنوز درست است، حال می‌ماند |\n| I said I ____ a teacher. | was (نه were) |\n| سؤال ضمیمه جمله مثبت / منفی | منفی / مثبت: She's a doctor, isn't she? |\n| The trains are never on time, ____? | are they (never جمله را منفی می‌کند) |\n| Jenni eats cheese, ____? | doesn't she |\n| I'm going to get an email, ____? | aren't I |\n| Luke has to work tonight, ____? | doesn't he (have to با do ساخته می‌شود) |\n\n### جمع‌بندی در یک نگاه\n\n| ساختار | فرمول کلیدی |\n| موافقت مثبت | so + aux + فاعل / فاعل + aux + too |\n| موافقت منفی | neither + aux مثبت + فاعل / فاعل + aux منفی + either |\n| وارونگی شرطی | Should (اول)، Were (دوم)، Had + p.p. (سوم)؛ بدون if |\n| وارونگی دیگر | So + صفت + aux + فاعل + that؛ Never have I؛ Not only did |\n| so / such / too / enough | so + صفت؛ such a + صفت + اسم؛ too … to منفی؛ صفت + enough مثبت |\n| وصفی کاهش‌یافته | مجهول ← p.p. (bitten)؛ معلوم ← V-ing (standing) |\n| قیدی کاهش‌یافته | فاعل یکسان؛ Listening …؛ As listening غلط |\n| وجه التزامی | important/essential/suggest/insist that + فعل ساده |\n| استنتاج وجهی | must have (یقین)، can't have (محال)، might be (احتمال)، should have (نشد) |\n| used to / supposed to / wish | didn't use to؛ was supposed to = قرار بود؛ wish + were / could have |\n| جمله‌واره اسمی | ترتیب خبری؛ if/whether در سؤال گزارشی |\n| ضمایر | each other متقابل؛ herself انعکاسی؛ them مفعولی |\n| مطابقت | everything و news مفرد؛ There + be مطابق اسم بعد |\n| تکمیلی | as well as؛ while بدون but؛ قید + صفت؛ صفت ed برای احساس؛ angry with/about |\n| افعال دوکلمه‌ای | find out، carry out، give up، put off، call off، look forward to + V-ing |\n| وارونگی با قید منفی | Never/Seldom have I؛ Hardly … when؛ No sooner … than؛ Only when … did I؛ Little did she |\n| شرطی مختلط | had + p.p. ← would + فعل (اثر در حال)؛ گذشته ساده ← would have + p.p. |\n| wish کامل | گذشته ساده (حال)، گذشته کامل (گذشته)، would (دلخوری) |\n| used to / be used to | فعل ساده (گذشته) / V-ing (عادت داشتن یا کردن) |\n| نقل قول غیرمستقیم | یک قدم عقب؛ گذشته کامل ثابت؛ tomorrow ← the next day، ago ← before |\n| سؤال ضمیمه | مثبت ← منفی و برعکس؛ never مثل منفی؛ I am ← aren't I |\n"
+}
