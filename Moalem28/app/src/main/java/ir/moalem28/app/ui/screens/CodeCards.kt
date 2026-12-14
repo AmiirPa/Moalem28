@@ -229,7 +229,7 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                if (m.title.isNotBlank()) Text(inline(m.title.replace("**", "")), color = readableOn(c), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                if (m.title.isNotBlank()) Text(inline(ir.moalem28.app.ui.components.stripInline(m.title)), color = readableOn(c), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
                 if (kind.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Text(kind.fa(), color = readableOn(c), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
@@ -268,7 +268,7 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
 }
 
 @Composable
-private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: SpanStyle) {
+private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.ui.components.InlineMarks) {
     val cs = MaterialTheme.colorScheme
     val dark = cs.isDark
     val box = RoundedCornerShape(16.dp)

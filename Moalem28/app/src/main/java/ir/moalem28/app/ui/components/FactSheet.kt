@@ -38,9 +38,11 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ir.moalem28.app.ui.theme.isDark
 
 /*
@@ -53,7 +55,9 @@ import ir.moalem28.app.ui.theme.isDark
  *   > text              info / warning callout (amber)
  *   ! text              important callout (red)
  *   anything else       paragraph
- * **bold** is honoured inside any text. Blank lines are ignored.
+ * Inline, inside any text: **bold** (accent colour), ==highlight== (soft highlight background),
+ * __underline__ (accent-coloured underline). Runs of 3+ marker characters (e.g. «____» blanks) stay literal.
+ * Blank lines are ignored.
  */
 
 sealed interface FsBlock {
@@ -141,6 +145,36 @@ fun parseFactSheet(text: String): List<FsBlock> {
     return out
 }
 
+/** Removes the inline markers (**, ==, __) but keeps literal runs such as «____». */
+fun stripInline(s: String): String {
+    if (!s.contains("**") && !s.contains("==") && !s.contains("__")) return s
+    val sb = StringBuilder(s.length)
+    var i = 0
+    while (i < s.length) {
+        val ch = s[i]
+        if (ch == '*' || ch == '=' || ch == '_') {
+            var j = i
+            while (j < s.length && s[j] == ch) j++
+            if (j - i != 2) sb.append(s, i, j)
+            i = j
+        } else { sb.append(ch); i++ }
+    }
+    return sb.toString()
+}
+
+/** One clean line for collapsed previews: the first fact / paragraph / bullet / callout, without markup. */
+fun summaryLine(text: String): String {
+    val b = parseFactSheet(text).firstOrNull { it !is FsBlock.Header && it !is FsBlock.Table } ?: return stripInline(plainOf(text))
+    val t = when (b) {
+        is FsBlock.Facts -> b.rows.first().let { "${it.first}: ${it.second}" }
+        is FsBlock.Bullets -> b.items.firstOrNull().orEmpty()
+        is FsBlock.Callout -> b.text
+        is FsBlock.Para -> b.text
+        else -> ""
+    }
+    return stripInline(t)
+}
+
 /** The text with all markup removed, on one line (for subtitles, semantics and parsing). */
 fun plainOf(text: String): String = parseFactSheet(text).joinToString(" • ") { b ->
     when (b) {
@@ -151,22 +185,110 @@ fun plainOf(text: String): String = parseFactSheet(text).joinToString(" • ") {
         is FsBlock.Callout -> b.text
         is FsBlock.Para -> b.text
     }
-}.replace("**", "")
+}.let(::stripInline)
 
 /** True when [text] uses any FactSheet markup (otherwise it is plain old content). */
 fun hasMarkup(text: String): Boolean = parseFactSheet(text).any { it !is FsBlock.Para } || text.contains('\n')
 
-/** «**x**» → bold span; digits follow the app's digit setting. */
-fun richInline(s: String, accent: Color? = null): AnnotatedString {
-    val t = s.fa()
-    if (!t.contains("**")) return AnnotatedString(t)
-    return buildAnnotatedString {
-        val parts = t.split("**")
-        parts.forEachIndexed { i, p ->
-            if (i % 2 == 1 && i < parts.size - 1) withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = accent ?: Color.Unspecified)) { append(p) } else append(p)
-        }
+/** Span styles for the three inline markers. */
+data class InlineMarks(val bold: SpanStyle, val highlight: SpanStyle, val underline: SpanStyle)
+
+/**
+ * Inline marker styles for [accent]: **x** bold in the accent colour, ==x== on a soft highlight background
+ * (the reader's highlight hue; text colour picked for contrast in light and dark), __x__ underlined in the accent.
+ * [tintBold] also lays the soft highlight tint under **x** (lesson text, when the reader's highlight is on).
+ */
+@Composable
+fun inlineMarks(accent: Color?, tintBold: Boolean = false): InlineMarks {
+    val cs = MaterialTheme.colorScheme
+    val pr = ir.moalem28.app.ui.theme.LocalReadPrefs.current
+    val hl = ir.moalem28.app.ui.theme.currentHighlight()
+    return remember(accent, tintBold, pr.highlight, pr.underline, hl, cs.background) {
+        val tint = tintBold && pr.highlight
+        // dark theme: a lighter wash of the soft tint so accent text on it does not look muddy
+        val boldBg = if (tint) (if (cs.isDark) hl.soft.copy(alpha = 0.55f) else hl.soft) else Color.Unspecified
+        val boldCol = accent?.let { ir.moalem28.app.ui.theme.fixContrast(it, if (tint) hl.soft else cs.background, 4.5f) } ?: Color.Unspecified
+        val ulCol = accent?.let { ir.moalem28.app.ui.theme.fixContrast(it, cs.background, 4.5f) } ?: Color.Unspecified
+        InlineMarks(
+            bold = SpanStyle(fontWeight = FontWeight.Bold, color = boldCol, background = boldBg),
+            highlight = if (pr.highlight) SpanStyle(fontWeight = FontWeight.Bold, background = hl.bg, color = hl.fg)
+            else SpanStyle(fontWeight = FontWeight.Bold, color = boldCol),
+            underline = SpanStyle(
+                color = ulCol, fontWeight = FontWeight.Medium,
+                textDecoration = if (pr.underline || !tintBold) TextDecoration.Underline else null,
+            ),
+        )
     }
 }
+
+/** Default marks without theme access (plain bold / underline / amber), used by non-composable callers. */
+val PlainMarks = InlineMarks(
+    SpanStyle(fontWeight = FontWeight.Bold),
+    SpanStyle(fontWeight = FontWeight.Bold, background = Color(0xFFFFE9A8), color = Color(0xFF2A2000)),
+    SpanStyle(textDecoration = TextDecoration.Underline),
+)
+
+/**
+ * Builds the styled text for **bold**, ==highlight== and __underline__ (they may nest or overlap).
+ * A marker is a run of exactly two characters; an unpaired last marker of a kind stays literal.
+ * Does not touch digits (callers apply [fa] first when they want Persian digits).
+ */
+fun styledInline(t: String, marks: InlineMarks): AnnotatedString {
+    if (!t.contains("**") && !t.contains("==") && !t.contains("__")) return AnnotatedString(t)
+    // positions of exact two-char markers, per kind
+    val pos = ArrayList<Int>(); val kind = ArrayList<Int>()
+    var i = 0
+    while (i < t.length) {
+        val ch = t[i]
+        val k = when (ch) { '*' -> 0; '=' -> 1; '_' -> 2; else -> -1 }
+        if (k < 0) { i++; continue }
+        var j = i
+        while (j < t.length && t[j] == ch) j++
+        if (j - i == 2) { pos.add(i); kind.add(k) }
+        i = j
+    }
+    // drop the last unpaired marker of each kind (it is literal text)
+    val keep = BooleanArray(pos.size) { true }
+    for (k in 0..2) {
+        val idx = kind.indices.filter { kind[it] == k }
+        if (idx.size % 2 == 1) keep[idx.last()] = false
+    }
+    if (keep.none { it }) return AnnotatedString(t)
+    return buildAnnotatedString {
+        val on = BooleanArray(3)
+        var last = 0
+        fun flush(end: Int) {
+            if (end <= last) return
+            val seg = t.substring(last, end)
+            var st: SpanStyle? = null
+            if (on[0]) st = marks.bold
+            if (on[1]) st = st?.merge(marks.highlight) ?: marks.highlight
+            if (on[2]) st = st?.merge(marks.underline) ?: marks.underline
+            if (st == null) append(seg) else withStyle(st) { append(seg) }
+        }
+        for (n in pos.indices) {
+            if (!keep[n]) continue
+            flush(pos[n])
+            on[kind[n]] = !on[kind[n]]
+            last = pos[n] + 2
+        }
+        flush(t.length)
+    }
+}
+
+/** FactSheet inline text: markers → spans; digits follow the app's digit setting. */
+fun richInline(s: String, marks: InlineMarks): AnnotatedString = styledInline(s.fa(), marks)
+
+/** [richInline] with the theme's marker styles for [accent] (null = no accent colour). */
+@Composable
+private fun rich(s: String, accent: Color?): AnnotatedString {
+    val m = inlineMarks(accent)
+    return remember(s, m) { richInline(s, m) }
+}
+
+/** Roomier leading for Persian running text inside a sheet (≈1.85× the font size). */
+private fun TextStyle.roomy(): TextStyle =
+    if (fontSize.isSp) copy(lineHeight = (fontSize.value * 1.85f).sp) else this
 
 /** Rotating palette from one family: [accent] first, then near hues of it (each ≥4.5:1 on the background). */
 @Composable
@@ -190,7 +312,8 @@ fun FactSheet(
     if (text.isBlank()) return
     val blocks = remember(text) { parseFactSheet(text) }
     val pal = palette(accent)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val body = style.roomy()
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var idx = 0
         var boxUsed = false
         blocks.forEachIndexed { bi, b ->
@@ -204,11 +327,11 @@ fun FactSheet(
                     if (boxUsed) idx++
                     boxUsed = true
                     val col = pal[idx % pal.size]
-                    if (b is FsBlock.Table) FsTable(b.rows, col, style) else FsFacts((b as FsBlock.Facts).rows, col, style)
+                    if (b is FsBlock.Table) FsTable(b.rows, col, style) else FsFacts((b as FsBlock.Facts).rows, col, body)
                 }
-                is FsBlock.Bullets -> FsBullets(b.items, pal[idx % pal.size], style)
-                is FsBlock.Callout -> FsCallout(b.text, b.important, style)
-                is FsBlock.Para -> Text(richInline(b.text, pal[idx % pal.size]), style = style, color = MaterialTheme.colorScheme.onSurface)
+                is FsBlock.Bullets -> FsBullets(b.items, pal[idx % pal.size], body)
+                is FsBlock.Callout -> FsCallout(b.text, b.important, body)
+                is FsBlock.Para -> Text(rich(b.text, pal[idx % pal.size]), style = body, color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }
@@ -219,14 +342,14 @@ private fun FsHeader(text: String, col: Color) {
     val bg = ir.moalem28.app.ui.theme.containerOf(col)
     val fg = ir.moalem28.app.ui.theme.onContainerOf(col)
     Row(
-        Modifier.padding(top = 2.dp).clip(RoundedCornerShape(10.dp))
+        Modifier.padding(top = 6.dp).clip(RoundedCornerShape(10.dp))
             .background(bg)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(width = 4.dp, height = 16.dp).clip(CircleShape).background(col))
+        Box(Modifier.size(width = 5.dp, height = 18.dp).clip(CircleShape).background(col))
         Spacer(Modifier.width(8.dp))
-        Text(richInline(text), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black, color = fg)
+        Text(rich(text, null), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black, color = fg)
     }
 }
 
@@ -263,7 +386,7 @@ private fun FsTable(rows: List<List<String>>, col: Color, style: TextStyle) {
                     val cellMod = if (scroll) Modifier.width(minCell) else Modifier.weight(1f)
                     Box(cellMod.fillMaxHeight().padding(horizontal = 8.dp, vertical = 7.dp), contentAlignment = Alignment.CenterStart) {
                         Text(
-                            richInline(cell, if (head) null else col),
+                            rich(cell, if (head) null else col),
                             style = if (head) MaterialTheme.typography.labelLarge else style,
                             fontWeight = if (head) FontWeight.Black else if (ci == 0) FontWeight.Medium else null,
                             color = if (head) cs.onPrimaryContainer else cs.onSurface,
@@ -291,19 +414,19 @@ private fun FsFacts(rows: List<Pair<String, String>>, col: Color, style: TextSty
         rows.forEachIndexed { i, (k, v) ->
             if (stacked) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-                    Text(richInline(k), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = keyColor,
+                    Text(rich(k, null), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = keyColor,
                         modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(keyBg).padding(horizontal = 8.dp, vertical = 2.dp))
                     Spacer(Modifier.height(3.dp))
-                    Text(richInline(v, col), style = style, color = cs.onSurface)
+                    Text(rich(v, col), style = style, color = cs.onSurface)
                 }
             } else {
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                     Box(
                         Modifier.weight(0.36f).fillMaxHeight().background(keyBg).padding(horizontal = 10.dp, vertical = 8.dp),
                         contentAlignment = Alignment.CenterStart,
-                    ) { Text(richInline(k), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = keyColor) }
+                    ) { Text(rich(k, null), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = keyColor) }
                     Box(Modifier.weight(0.64f).fillMaxHeight().padding(horizontal = 10.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
-                        Text(richInline(v, col), style = style, color = cs.onSurface)
+                        Text(rich(v, col), style = style, color = cs.onSurface)
                     }
                 }
             }
@@ -314,14 +437,14 @@ private fun FsFacts(rows: List<Pair<String, String>>, col: Color, style: TextSty
 
 @Composable
 private fun FsBullets(items: List<String>, col: Color, style: TextStyle) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         items.forEach { t ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val lh = with(LocalDensity.current) { style.lineHeight.takeIf { it.isSp }?.toDp() ?: 20.dp }
                 Box(Modifier.padding(top = (lh - 7.dp) / 2).size(7.dp).clip(CircleShape).background(col))
                 // «key: value» inside a bullet: the key is bold
                 val k = factSplit(t)
-                val txt = if (k > 0 && !t.contains("**")) richInline("**" + t.substring(0, k + 1) + "**" + t.substring(k + 1), col) else richInline(t, col)
+                val txt = if (k > 0 && !t.contains("**") && !t.contains("==")) rich("**" + t.substring(0, k + 1) + "**" + t.substring(k + 1), col) else rich(t, col)
                 Text(txt, style = style, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             }
         }
@@ -341,6 +464,6 @@ private fun FsCallout(text: String, important: Boolean, style: TextStyle) {
     ) {
         Icon(if (important) Icons.Rounded.Warning else Icons.Rounded.Info, null, tint = col, modifier = Modifier.padding(top = 1.dp).size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(richInline(text, col), style = style, color = cs.onSurface, modifier = Modifier.weight(1f))
+        Text(rich(text, col), style = style, color = cs.onSurface, modifier = Modifier.weight(1f))
     }
 }

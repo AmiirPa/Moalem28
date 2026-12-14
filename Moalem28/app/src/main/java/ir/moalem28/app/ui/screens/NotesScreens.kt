@@ -225,7 +225,7 @@ private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
             if (inTitle || at >= 0) {
                 val snippet = if (at < 0) "" else {
                     val a = (at - 60).coerceAtLeast(0); val b = (at + q.length + 90).coerceAtMost(body.length)
-                    (if (a > 0) "…" else "") + body.substring(a, b).replace(Regex("[#*_>|`]+"), " ").replace(Regex("\\s+"), " ").trim() + (if (b < body.length) "…" else "")
+                    (if (a > 0) "…" else "") + body.substring(a, b).replace("==", " ").replace(Regex("[#*_>|`]+"), " ").replace(Regex("\\s+"), " ").trim() + (if (b < body.length) "…" else "")
                 }
                 out += NoteHit(n.subjectId, subj, i, l.title, snippet, inTitle)
             }
@@ -273,7 +273,7 @@ fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostContro
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.subjectPoolSize(id) }
     }.value
     val codes = remember(n) { n?.lessons?.sumOf { it.codes.size } ?: 0 }
-    val subtitle = remember(n?.summary) { n?.summary?.let { ir.moalem28.app.ui.components.plainOf(it) }?.let { if (it.length > 140) it.take(140) + "…" else it } ?: "" }
+    val subtitle = remember(n?.summary) { n?.summary?.let { ir.moalem28.app.ui.components.summaryLine(it) }?.let { if (it.length > 110) it.take(110).substringBeforeLast(' ') + "…" else it } ?: "" }
     ScreenList(title = "درسنامه $title", subtitle = subtitle.fa(), onBack = { nav.popBackStack() }, tint = col,
         trailing = { IconBadge(subjectIcon(id), col, 40.dp) }, header = {
         Spacer(Modifier.height(10.dp))
@@ -544,7 +544,7 @@ fun splitTables(blocks: List<MdBlock>): List<MdBlock> {
         val ncol = b.rows.maxOf { it.size }.coerceAtLeast(1)
         if (ncol > 4) { out.add(b); continue }
         val w = FloatArray(ncol) { c ->
-            val lens = b.rows.map { r -> r.getOrElse(c) { "" }.replace("**", "").length }
+            val lens = b.rows.map { r -> ir.moalem28.app.ui.components.stripInline(r.getOrElse(c) { "" }).length }
             val longestWord = b.rows.maxOf { r -> r.getOrElse(c) { "" }.split(' ').maxOfOrNull { it.length } ?: 0 }
             val avg = lens.average().toFloat()
             maxOf(avg, longestWord * 1.2f, 4f).coerceAtMost(60f)
@@ -556,7 +556,7 @@ fun splitTables(blocks: List<MdBlock>): List<MdBlock> {
 }
 
 @Composable
-private fun MdTableRow(b: MdBlock.TRow, mk: SpanStyle) {
+private fun MdTableRow(b: MdBlock.TRow, mk: ir.moalem28.app.ui.components.InlineMarks) {
     val cs = MaterialTheme.colorScheme
     val pr = LocalReadPrefs.current
     val cellAlign = when (pr.align) { "center" -> TextAlign.Center; "left" -> TextAlign.Left; "right" -> TextAlign.Right; else -> TextAlign.Start }
@@ -567,7 +567,7 @@ private fun MdTableRow(b: MdBlock.TRow, mk: SpanStyle) {
     )
     val bg = if (b.r == 0) cs.primaryContainer else if (b.r % 2 == 0) cs.surfaceContainerHigh else cs.surfaceContainer
     val line = cs.outlineVariant
-    val texts = remember(b, mk) { b.cells.map { if (b.r == 0) AnnotatedString(it.replace("**", "").replace("<br>", "\n").fa()) else inline(it, mk) } }
+    val texts = remember(b, mk) { b.cells.map { if (b.r == 0) AnnotatedString(ir.moalem28.app.ui.components.stripInline(it).replace("<br>", "\n").fa()) else inline(it, mk) } }
     val style = MaterialTheme.typography.bodyMedium.copy(textAlign = if (b.r == 0) TextAlign.Center else cellAlign)
     // Perf (v2.4): no IntrinsicSize.Min. Equal-height cells used to need an intrinsic pre-measure of every cell
     // (each Text laid out twice per row, on every row that scrolled in). The row now measures each cell once;
@@ -642,23 +642,17 @@ fun parseBlocks(body: String): List<MdBlock> {
     return out
 }
 
-fun inline(text: String, mark: SpanStyle = SpanStyle(fontWeight = FontWeight.Bold)): AnnotatedString = buildAnnotatedString {
-    val parts = text.replace("<br>", "\n").replace("<br/>", "\n").fa().split("**")
-    parts.forEachIndexed { k, p -> if (k % 2 == 1) withStyle(mark) { append(p) } else append(p) }
-}
+/** Lesson inline markup: **bold**, ==highlight==, __underline__ (see [ir.moalem28.app.ui.components.styledInline]). */
+fun inline(text: String, mark: ir.moalem28.app.ui.components.InlineMarks = ir.moalem28.app.ui.components.PlainMarks): AnnotatedString =
+    ir.moalem28.app.ui.components.styledInline(text.replace("<br>", "\n").replace("<br/>", "\n").fa(), mark)
 
-/** Style for important (bold) spans, following the reader's highlight colour / underline settings. */
+/**
+ * Marker styles for lesson text: **x** bold in the subject accent (with a soft tint of the reader's highlight
+ * colour when «هایلایت نکات مهم» is on), ==x== full highlight, __x__ accent underline (when «زیرخط» is on).
+ */
 @Composable
-fun markStyle(): SpanStyle {
-    val pr = LocalReadPrefs.current
-    val hl = currentHighlight()
-    return SpanStyle(
-        fontWeight = FontWeight.Black,
-        background = if (pr.highlight) hl.bg else Color.Unspecified,
-        color = if (pr.highlight) hl.fg else Color.Unspecified,
-        textDecoration = if (pr.underline) TextDecoration.Underline else null,
-    )
-}
+fun markStyle(): ir.moalem28.app.ui.components.InlineMarks =
+    ir.moalem28.app.ui.components.inlineMarks(LocalLessonAccent.current ?: MaterialTheme.colorScheme.primary, tintBold = true)
 
 /** Accent of the subject being read (lesson headings, bullets, table header). */
 val LocalLessonAccent = androidx.compose.runtime.compositionLocalOf<Color?> { null }
@@ -673,15 +667,23 @@ fun RenderBlock(b: MdBlock) {
     fun inline(t: String) = memo.getOrPut(t) { inline(t, mk) }
     val pad = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
     when (b) {
-        is MdBlock.H -> Row(pad.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(width = 5.dp, height = 22.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(accent, lerpColor(accent, cs.secondary, 0.5f)))))
-            Spacer(Modifier.width(8.dp))
-            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = cs.onBackground, textAlign = pr.textAlign)
+        is MdBlock.H -> {
+            // Section header in the subject colour (contrast-fixed), with a coloured bar and a faint tinted band.
+            val hcol = remember(accent, cs.background) { ir.moalem28.app.ui.theme.fixContrast(accent, cs.background, 4.5f) }
+            Row(
+                Modifier.padding(start = 14.dp, end = 14.dp, top = 22.dp, bottom = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = if (cs.isDark) 0.12f else 0.07f)).padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(width = 5.dp, height = 22.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(accent, lerpColor(accent, cs.secondary, 0.5f)))))
+                Spacer(Modifier.width(8.dp))
+                Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = hcol, textAlign = pr.textAlign)
+            }
         }
-        is MdBlock.P -> Text(inline(b.text), pad.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.25f)
-        is MdBlock.Li -> Row(pad) {
+        is MdBlock.P -> Text(inline(b.text), Modifier.padding(horizontal = 18.dp, vertical = 8.dp).fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.25f)
+        is MdBlock.Li -> Row(Modifier.padding(horizontal = 18.dp, vertical = 5.dp)) {
             Text("•  ", color = accent, fontWeight = FontWeight.Black)
-            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.12f)
         }
         is MdBlock.Quote -> {
             val hl = currentHighlight()
@@ -718,7 +720,7 @@ fun RenderBlock(b: MdBlock) {
  * (with a minimum), equal heights per row, horizontal scroll when wider than the screen (RTL order kept).
  */
 @Composable
-fun MdTableView(rows: List<List<String>>, mk: SpanStyle) {
+fun MdTableView(rows: List<List<String>>, mk: ir.moalem28.app.ui.components.InlineMarks) {
     if (rows.isEmpty()) return
     val cs = MaterialTheme.colorScheme
     val pr = LocalReadPrefs.current
@@ -748,7 +750,7 @@ fun MdTableView(rows: List<List<String>>, mk: SpanStyle) {
                                     contentAlignment = Alignment.CenterStart,
                                 ) {
                                     Text(
-                                        if (r == 0) AnnotatedString(cell.replace("**", "").replace("<br>", "\n").fa()) else inline(cell, mk),
+                                        if (r == 0) AnnotatedString(ir.moalem28.app.ui.components.stripInline(cell).replace("<br>", "\n").fa()) else inline(cell, mk),
                                         color = if (r == 0) headFg else cs.onSurface,
                                         fontWeight = if (r == 0) FontWeight.Black else null,
                                         style = MaterialTheme.typography.bodyMedium.copy(textAlign = if (r == 0) TextAlign.Center else cellAlign),
