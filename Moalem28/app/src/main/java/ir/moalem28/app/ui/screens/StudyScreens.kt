@@ -158,8 +158,25 @@ fun DomainsScreen(c: Content, st: UserState, nav: NavHostController) {
                     ?: if (d.id in Content.COMMON_DOMAINS) d.subjects.firstOrNull()?.let { Sharing.of(c, it.id) }?.takeIf { it.label.isNotBlank() } else null
                 domainShare?.let { sh -> Spacer(Modifier.height(6.dp)); ShareBadge(sh, big = sh.isAll) }
                 if (d.description.isNotBlank()) {
+                    // Collapsed: one clean summary line (no raw markup); tap to open the full colour-coded sheet.
+                    var open by rememberSaveable("desc_${d.id}") { mutableStateOf(false) }
+                    val line = remember(d.description) { ir.moalem28.app.ui.components.summaryLine(d.description) }
                     Spacer(Modifier.height(8.dp))
-                    FactSheet(d.description, dcol, style = MaterialTheme.typography.bodySmall)
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { open = !open }.padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            line.fa(), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (open) "بستن" else "جزئیات", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = dcol)
+                    }
+                    AnimatedVisibility(open) {
+                        Box(Modifier.padding(top = 6.dp)) { FactSheet(d.description, dcol, style = MaterialTheme.typography.bodySmall) }
+                    }
                 }
                 Spacer(Modifier.height(10.dp))
                 SmoothBar(if (total == 0) 0f else done.toFloat() / total, color = dcol)

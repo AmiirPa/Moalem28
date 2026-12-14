@@ -293,20 +293,13 @@ private fun HighlightPicker(st: UserState, vm: AppViewModel) {
         }
         Spacer(Modifier.height(10.dp))
         Text("پیش‌نمایش", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = cs.onSurfaceVariant)
-        val mark = SpanStyle(
-            fontWeight = FontWeight.Black,
-            background = if (st.highlight) hl.bg else Color.Unspecified,
-            color = if (st.highlight) hl.fg else Color.Unspecified,
-            textDecoration = if (st.underline) TextDecoration.Underline else null,
-        )
+        // Same marker styles as the lesson text: ==highlight==, **accent bold**, __accent underline__.
+        val marks = ir.moalem28.app.ui.components.inlineMarks(cs.primary, tintBold = true)
         Text(
-            buildAnnotatedString {
-                append("طبق نظریه پیاژه، کودک در مرحله ")
-                withStyle(mark) { append("عملیات عینی") }
-                append(" (حدود ${"7".fa()} تا ${"11".fa()} سالگی) به ")
-                withStyle(mark) { append("نگهداری ذهنی") }
-                append(" می‌رسد.")
-            },
+            ir.moalem28.app.ui.components.styledInline(
+                "طبق نظریه پیاژه، کودک در مرحله ==عملیات عینی== (حدود ${"7".fa()} تا ${"11".fa()} سالگی) به **نگهداری ذهنی** و __برگشت‌پذیری__ می‌رسد.",
+                marks,
+            ),
             style = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         )
         val boxBg = if (st.highlight) hl.soft else cs.primary.copy(alpha = 0.07f)

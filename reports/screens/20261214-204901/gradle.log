@@ -1,0 +1,134 @@
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest
+> Task :app:generateReleaseUnitTestConfig
+> Task :app:compileReleaseKotlin
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/Components.kt:606:58 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/MindMap.kt:169:153 'val Icons.Rounded.FormatListBulleted: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.FormatListBulleted.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/AdviceScreen.kt:56:60 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/HomeScreen.kt:144:47 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/InfoScreens.kt:95:49 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:203:64 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:239:148 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:285:81 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:393:94 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:842:61 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:269:40 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:303:65 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:331:41 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes
+
+> Task :app:testReleaseUnitTest
+
+ScreensDarkTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+ScreensDarkTest > screens FAILED
+    java.lang.IllegalArgumentException: Failed to parse qualifier string 'fa-rIR-ldrtl-w411dp-h891dp-port-420dpi-night'. Found unrecognized trailing qualifier segments night, . See https://developer.android.com/guide/topics/resources/providing-resources.html#QualifierRules for expected format.
+        at org.robolectric.android.QualifierParser.throwParseError(QualifierParser.java:315)
+        at org.robolectric.android.QualifierParser.parse(QualifierParser.java:307)
+        at org.robolectric.android.DeviceConfig.applyToConfiguration(DeviceConfig.java:104)
+        at org.robolectric.android.Bootstrap.applyQualifiers(Bootstrap.java:82)
+        at org.robolectric.android.internal.AndroidTestEnvironment.setUpApplicationState(AndroidTestEnvironment.java:244)
+        at org.robolectric.RobolectricTestRunner.beforeTest(RobolectricTestRunner.java:333)
+        at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:451)
+        at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:418)
+        at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:403)
+        at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+        at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:292)
+        at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:259)
+        at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:278)
+        at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:110)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+
+ScreensLightTest > screens FAILED
+    java.lang.IllegalArgumentException: Failed to parse qualifier string 'fa-rIR-ldrtl-w411dp-h891dp-port-420dpi-notnight'. Found unrecognized trailing qualifier segments notnight, . See https://developer.android.com/guide/topics/resources/providing-resources.html#QualifierRules for expected format.
+        at org.robolectric.android.QualifierParser.throwParseError(QualifierParser.java:315)
+        at org.robolectric.android.QualifierParser.parse(QualifierParser.java:307)
+        at org.robolectric.android.DeviceConfig.applyToConfiguration(DeviceConfig.java:104)
+        at org.robolectric.android.Bootstrap.applyQualifiers(Bootstrap.java:82)
+        at org.robolectric.android.internal.AndroidTestEnvironment.setUpApplicationState(AndroidTestEnvironment.java:244)
+        at org.robolectric.RobolectricTestRunner.beforeTest(RobolectricTestRunner.java:333)
+        at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:451)
+        at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:418)
+        at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:403)
+        at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+        at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:292)
+        at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:259)
+        at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:278)
+        at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:110)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+
+2 tests completed, 2 failed
+
+> Task :app:testReleaseUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///workspace/work/moalem2/Moalem28/app/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 40s
+27 actionable tasks: 9 executed, 18 up-to-date

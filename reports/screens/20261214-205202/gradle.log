@@ -1,0 +1,325 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:packageReleaseUnitTestForUnitTest
+> Task :app:generateReleaseUnitTestConfig
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+ScreensDarkTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+ScreensDarkTest > screens FAILED
+    java.lang.NoClassDefFoundError: android/companion/virtual/VirtualDeviceManager$VirtualDeviceListener
+        at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+        at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3404)
+        at java.base/java.lang.Class.getDeclaredMethods(Class.java:2506)
+        at org.robolectric.internal.bytecode.ShadowWrangler$ShadowMethods.<init>(ShadowWrangler.java:409)
+        at org.robolectric.internal.bytecode.ShadowWrangler$3.computeValue(ShadowWrangler.java:97)
+        at org.robolectric.internal.bytecode.ShadowWrangler$3.computeValue(ShadowWrangler.java:94)
+        at java.base/java.util.Map.computeIfAbsent(Map.java:1054)
+        at java.base/java.util.Collections$SynchronizedMap.computeIfAbsent(Collections.java:2761)
+        at org.robolectric.internal.bytecode.ClassValueMap.get(ClassValueMap.java:19)
+        at org.robolectric.internal.bytecode.ShadowWrangler.findShadowMethod(ShadowWrangler.java:374)
+        at org.robolectric.internal.bytecode.ShadowWrangler.pickShadowMethod(ShadowWrangler.java:355)
+        at org.robolectric.internal.bytecode.ShadowWrangler.lambda$findShadowMethodHandle$0(ShadowWrangler.java:183)
+        at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:65)
+        at org.robolectric.internal.bytecode.ShadowWrangler.findShadowMethodHandle(ShadowWrangler.java:177)
+        at org.robolectric.internal.bytecode.RobolectricInternals.findShadowMethodHandle(RobolectricInternals.java:31)
+        at org.robolectric.internal.bytecode.InvokeDynamicSupport.bindCallSite(InvokeDynamicSupport.java:184)
+        at org.robolectric.internal.bytecode.InvokeDynamicSupport.lambda$bootstrap$1(InvokeDynamicSupport.java:106)
+        at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:65)
+        at org.robolectric.internal.bytecode.InvokeDynamicSupport.bootstrap(InvokeDynamicSupport.java:94)
+        at java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:166)
+        at java.base/java.lang.invoke.CallSite.makeSite(CallSite.java:315)
+        at java.base/java.lang.invoke.MethodHandleNatives.linkCallSiteImpl(MethodHandleNatives.java:281)
+        at java.base/java.lang.invoke.MethodHandleNatives.linkCallSite(MethodHandleNatives.java:271)
+        at android.companion.virtual.VirtualDeviceManager.<init>(VirtualDeviceManager.java:148)
+        at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java:886)
+        at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java:876)
+        at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+        at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+        at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+        at org.robolectric.shadows.ShadowContextImpl$ContextImplReflector$$Reflector7.getSystemService(Unknown Source)
+        at org.robolectric.shadows.ShadowContextImpl.getSystemService(ShadowContextImpl.java:83)
+        at android.app.ContextImpl.getSystemService(ContextImpl.java)
+        at android.content.Context.getSystemService(Context.java:4420)
+        at android.app.ContextImpl.updateDeviceIdIfChanged(ContextImpl.java:3084)
+        at android.app.ContextImpl.setDisplay(ContextImpl.java:2810)
+        at android.app.ContextImpl.updateDisplay(ContextImpl.java:3074)
+        at com.android.internal.policy.DecorContext.__constructor__(DecorContext.java:59)
+        at com.android.internal.policy.DecorContext.<init>(DecorContext.java:50)
+        at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2396)
+        at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2762)
+        at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java:2154)
+        at androidx.activity.EdgeToEdge.enable(EdgeToEdge.kt:75)
+        at androidx.activity.EdgeToEdge.enable$default(EdgeToEdge.kt:71)
+        at ir.moalem28.app.MainActivity.onCreate(MainActivity.kt:32)
+        at android.app.Activity.performCreate(Activity.java:8595)
+        at android.app.Activity.performCreate(Activity.java:8573)
+        at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:385)
+        at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:134)
+        at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:260)
+        at org.robolectric.android.controller.ActivityController.create(ActivityController.java:133)
+        at org.robolectric.android.controller.ActivityController.create(ActivityController.java:142)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.lambda$startActivitySyncInternal$0(RoboMonitoringInstrumentation.java:143)
+        at org.robolectric.shadows.ShadowInstrumentation.runOnMainSyncNoIdle(ShadowInstrumentation.java:1205)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.startActivitySyncInternal(RoboMonitoringInstrumentation.java:135)
+        at org.robolectric.android.internal.LocalActivityInvoker.startActivity(LocalActivityInvoker.java:38)
+        at org.robolectric.android.internal.LocalActivityInvoker.startActivity(LocalActivityInvoker.java:43)
+        at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+        at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+        at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+        at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+        at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:272)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:271)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:505)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:333)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:385)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:332)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:359)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:331)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:372)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:330)
+        at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt:52)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:329)
+        at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:155)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:328)
+        at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:146)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:327)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:271)
+        at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+        at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:547)
+        at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:427)
+        at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:453)
+        at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:418)
+        at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:403)
+        at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+        at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:292)
+        at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:259)
+        at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:278)
+        at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:110)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+
+        Caused by:
+        java.lang.ClassNotFoundException: android.companion.virtual.VirtualDeviceManager$VirtualDeviceListener
+            at org.robolectric.internal.bytecode.SandboxClassLoader.getByteCode(SandboxClassLoader.java:289)
+            at org.robolectric.internal.bytecode.SandboxClassLoader.maybeInstrumentClass(SandboxClassLoader.java:263)
+            at org.robolectric.internal.bytecode.SandboxClassLoader.lambda$loadClass$0(SandboxClassLoader.java:234)
+            at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:65)
+            at org.robolectric.internal.bytecode.SandboxClassLoader.loadClass(SandboxClassLoader.java:234)
+            at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+            at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+            at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3404)
+            at java.base/java.lang.Class.getDeclaredMethods(Class.java:2506)
+            at org.robolectric.internal.bytecode.ShadowWrangler$ShadowMethods.<init>(ShadowWrangler.java:409)
+            at org.robolectric.internal.bytecode.ShadowWrangler$3.computeValue(ShadowWrangler.java:97)
+            at org.robolectric.internal.bytecode.ShadowWrangler$3.computeValue(ShadowWrangler.java:94)
+            at java.base/java.util.Map.computeIfAbsent(Map.java:1054)
+            at java.base/java.util.Collections$SynchronizedMap.computeIfAbsent(Collections.java:2761)
+            at org.robolectric.internal.bytecode.ClassValueMap.get(ClassValueMap.java:19)
+            at org.robolectric.internal.bytecode.ShadowWrangler.findShadowMethod(ShadowWrangler.java:374)
+            at org.robolectric.internal.bytecode.ShadowWrangler.pickShadowMethod(ShadowWrangler.java:355)
+            at org.robolectric.internal.bytecode.ShadowWrangler.lambda$findShadowMethodHandle$0(ShadowWrangler.java:183)
+            at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:65)
+            at org.robolectric.internal.bytecode.ShadowWrangler.findShadowMethodHandle(ShadowWrangler.java:177)
+            at org.robolectric.internal.bytecode.RobolectricInternals.findShadowMethodHandle(RobolectricInternals.java:31)
+            at org.robolectric.internal.bytecode.InvokeDynamicSupport.bindCallSite(InvokeDynamicSupport.java:184)
+            at org.robolectric.internal.bytecode.InvokeDynamicSupport.lambda$bootstrap$1(InvokeDynamicSupport.java:106)
+            at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:65)
+            at org.robolectric.internal.bytecode.InvokeDynamicSupport.bootstrap(InvokeDynamicSupport.java:94)
+            at java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:166)
+            at java.base/java.lang.invoke.CallSite.makeSite(CallSite.java:315)
+            at java.base/java.lang.invoke.MethodHandleNatives.linkCallSiteImpl(MethodHandleNatives.java:281)
+            at java.base/java.lang.invoke.MethodHandleNatives.linkCallSite(MethodHandleNatives.java:271)
+            at android.companion.virtual.VirtualDeviceManager.<init>(VirtualDeviceManager.java:148)
+            at android.app.SystemServiceRegistry$68.$$robo$$android_app_SystemServiceRegistry_68$createService(SystemServiceRegistry.java:886)
+            at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java)
+            at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java:876)
+            at android.app.SystemServiceRegistry$CachedServiceFetcher.$$robo$$android_app_SystemServiceRegistry_CachedServiceFetcher$getService(SystemServiceRegistry.java:1971)
+            at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java)
+            at android.app.SystemServiceRegistry.$$robo$$android_app_SystemServiceRegistry$getSystemService(SystemServiceRegistry.java:1645)
+            at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java)
+            at android.app.ContextImpl.$$robo$$android_app_ContextImpl$getSystemService(ContextImpl.java:2212)
+            at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+            at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+            at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+            at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+            at org.robolectric.shadows.ShadowContextImpl$ContextImplReflector$$Reflector7.getSystemService(Unknown Source)
+            at org.robolectric.shadows.ShadowContextImpl.getSystemService(ShadowContextImpl.java:83)
+            at android.app.ContextImpl.getSystemService(ContextImpl.java)
+            at android.content.Context.$$robo$$android_content_Context$getSystemService(Context.java:4420)
+            at android.content.Context.getSystemService(Context.java)
+            at android.app.ContextImpl.$$robo$$android_app_ContextImpl$updateDeviceIdIfChanged(ContextImpl.java:3084)
+            at android.app.ContextImpl.updateDeviceIdIfChanged(ContextImpl.java)
+            at android.app.ContextImpl.$$robo$$android_app_ContextImpl$setDisplay(ContextImpl.java:2810)
+            at android.app.ContextImpl.setDisplay(ContextImpl.java)
+            at android.app.ContextImpl.$$robo$$android_app_ContextImpl$updateDisplay(ContextImpl.java:3074)
+            at android.app.ContextImpl.updateDisplay(ContextImpl.java)
+            at com.android.internal.policy.DecorContext.$$robo$$com_android_internal_policy_DecorContext$__constructor__(DecorContext.java:59)
+            at com.android.internal.policy.DecorContext.<init>(DecorContext.java:50)
+            at com.android.internal.policy.PhoneWindow.$$robo$$com_android_internal_policy_PhoneWindow$generateDecor(PhoneWindow.java:2396)
+            at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java)
+            at com.android.internal.policy.PhoneWindow.$$robo$$com_android_internal_policy_PhoneWindow$installDecor(PhoneWindow.java:2762)
+            at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java)
+            at com.android.internal.policy.PhoneWindow.$$robo$$com_android_internal_policy_PhoneWindow$getDecorView(PhoneWindow.java:2154)
+            at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java)
+            at androidx.activity.EdgeToEdge.enable(EdgeToEdge.kt:75)
+            at androidx.activity.EdgeToEdge.enable$default(EdgeToEdge.kt:71)
+            at ir.moalem28.app.MainActivity.onCreate(MainActivity.kt:32)
+            at android.app.Activity.$$robo$$android_app_Activity$performCreate(Activity.java:8595)
+            at android.app.Activity.performCreate(Activity.java)
+            at android.app.Activity.$$robo$$android_app_Activity$performCreate(Activity.java:8573)
+            at android.app.Activity.performCreate(Activity.java)
+            at android.app.Instrumentation.$$robo$$android_app_Instrumentation$callActivityOnCreate(Instrumentation.java:1456)
+            at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java)
+            ... 53 more
+
+ScreensLightTest > screens FAILED
+    java.lang.NoClassDefFoundError: android/companion/virtual/VirtualDeviceManager$VirtualDeviceListener
+        at android.companion.virtual.VirtualDeviceManager.<init>(VirtualDeviceManager.java:148)
+        at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java:886)
+        at android.app.SystemServiceRegistry$68.createService(SystemServiceRegistry.java:876)
+        at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+        at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+        at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+        at org.robolectric.shadows.ShadowContextImpl$ContextImplReflector$$Reflector7.getSystemService(Unknown Source)
+        at org.robolectric.shadows.ShadowContextImpl.getSystemService(ShadowContextImpl.java:83)
+        at android.app.ContextImpl.getSystemService(ContextImpl.java)
+        at android.content.Context.getSystemService(Context.java:4420)
+        at android.app.ContextImpl.updateDeviceIdIfChanged(ContextImpl.java:3084)
+        at android.app.ContextImpl.setDisplay(ContextImpl.java:2810)
+        at android.app.ContextImpl.updateDisplay(ContextImpl.java:3074)
+        at com.android.internal.policy.DecorContext.__constructor__(DecorContext.java:59)
+        at com.android.internal.policy.DecorContext.<init>(DecorContext.java:50)
+        at com.android.internal.policy.PhoneWindow.generateDecor(PhoneWindow.java:2396)
+        at com.android.internal.policy.PhoneWindow.installDecor(PhoneWindow.java:2762)
+        at com.android.internal.policy.PhoneWindow.getDecorView(PhoneWindow.java:2154)
+        at androidx.activity.EdgeToEdge.enable(EdgeToEdge.kt:75)
+        at androidx.activity.EdgeToEdge.enable$default(EdgeToEdge.kt:71)
+        at ir.moalem28.app.MainActivity.onCreate(MainActivity.kt:32)
+        at android.app.Activity.performCreate(Activity.java:8595)
+        at android.app.Activity.performCreate(Activity.java:8573)
+        at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:385)
+        at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:134)
+        at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:260)
+        at org.robolectric.android.controller.ActivityController.create(ActivityController.java:133)
+        at org.robolectric.android.controller.ActivityController.create(ActivityController.java:142)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.lambda$startActivitySyncInternal$0(RoboMonitoringInstrumentation.java:143)
+        at org.robolectric.shadows.ShadowInstrumentation.runOnMainSyncNoIdle(ShadowInstrumentation.java:1205)
+        at org.robolectric.android.internal.RoboMonitoringInstrumentation.startActivitySyncInternal(RoboMonitoringInstrumentation.java:135)
+        at org.robolectric.android.internal.LocalActivityInvoker.startActivity(LocalActivityInvoker.java:38)
+        at org.robolectric.android.internal.LocalActivityInvoker.startActivity(LocalActivityInvoker.java:43)
+        at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+        at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+        at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+        at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+        at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:272)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:271)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:505)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:333)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:385)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:332)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:359)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:331)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:372)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:219)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:330)
+        at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt:52)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:329)
+        at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:155)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:328)
+        at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:146)
+        at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:327)
+        at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:271)
+        at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+        at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:547)
+        at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:427)
+        at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:453)
+        at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:418)
+        at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:403)
+        at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+        at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+        at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:292)
+        at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:259)
+        at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:278)
+        at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:110)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+
+2 tests completed, 2 failed
+
+> Task :app:testReleaseUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///workspace/work/moalem2/Moalem28/app/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 23s
+27 actionable tasks: 5 executed, 22 up-to-date

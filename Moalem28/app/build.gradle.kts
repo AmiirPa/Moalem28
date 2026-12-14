@@ -13,8 +13,8 @@ android {
         applicationId = "ir.moalem28.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 19
-        versionName = "2.3.5"
+        versionCode = 20
+        versionName = "2.4"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -52,6 +52,21 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+    // JVM screenshot + smoke tests (Robolectric native graphics; tools/screens.sh). Test-only: nothing here
+    // reaches the release APK.
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { t ->
+                t.maxHeapSize = "2g"
+                t.systemProperty("robolectric.graphicsMode", "NATIVE")
+                t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                (project.findProperty("screensDir") as String?)?.let { t.systemProperty("screens.dir", it) }
+                t.testLogging { events("passed", "failed", "skipped"); showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+                t.outputs.upToDateWhen { false }
+            }
+        }
+    }
 }
 
 dependencies {
@@ -74,4 +89,12 @@ dependencies {
     // Installs the bundled baseline profiles (Compose, app) at install/first launch: smoother first runs.
     implementation("androidx.profileinstaller:profileinstaller:1.3.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // --- tests only (tools/screens.sh): not on the release/debug runtime classpath ---
+    testImplementation(composeBom)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core-ktx:1.6.1")
+    testImplementation("androidx.test.ext:junit-ktx:1.2.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
 }

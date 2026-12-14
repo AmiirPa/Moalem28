@@ -1,0 +1,99 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:compileReleaseKotlin
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/Components.kt:606:58 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/MindMap.kt:169:153 'val Icons.Rounded.FormatListBulleted: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.FormatListBulleted.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/AdviceScreen.kt:56:60 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/HomeScreen.kt:144:47 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/InfoScreens.kt:95:49 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:203:64 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:239:148 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:285:81 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:393:94 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:842:61 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:269:40 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:303:65 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:331:41 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:compileReleaseUnitTestKotlin UP-TO-DATE
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+SmokeTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+SmokeTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeTest > tabsAndAllRoutes PASSED
+
+BUILD SUCCESSFUL in 1m 27s
+27 actionable tasks: 4 executed, 23 up-to-date

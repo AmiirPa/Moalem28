@@ -1,0 +1,111 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+ScreensDarkTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+ScreensDarkTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/01_home_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/02_subject_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/03_notes_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/04_lesson_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/05_mindmap_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/06_planner_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/07_advice_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/08_quiz_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/09_more_dark.png 1078x2338
+
+ScreensDarkTest > screens PASSED
+
+ScreensLightTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/01_home_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/02_subject_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/03_notes_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/04_lesson_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/05_mindmap_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/06_planner_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/07_advice_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/08_quiz_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261214-210055/09_more_light.png 1078x2338
+
+ScreensLightTest > screens PASSED
+
+SmokeTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeTest > tabsAndAllRoutes PASSED
+
+BUILD SUCCESSFUL in 50s
+27 actionable tasks: 2 executed, 25 up-to-date
