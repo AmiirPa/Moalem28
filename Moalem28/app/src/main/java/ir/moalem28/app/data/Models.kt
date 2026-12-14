@@ -497,11 +497,24 @@ object ContentRepo {
     var warnings: List<String> = emptyList()
         private set
 
-    fun load(context: Context): Content {
-        val warn = mutableListOf<String>()
+    /**
+     * true once notes.json / past.json are in the content. Small-screen mode shows the app after the small
+     * content.json alone (≈0.7 MB instead of ≈20 MB on an MT6737 / 2 GB phone) and adds the rest in the background;
+     * screens that need notes show «در حال بارگذاری…» until then.
+     */
+    val fullLoaded = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /** content.json only (jobs, subjects, authored questions, tips): fast first screen. */
+    fun loadBase(context: Context): Content {
         val raw = text(context, "content.json") ?: error("فایل content.json در برنامه پیدا نشد")
         val base = json.decodeFromString(Content.serializer(), raw)
         require(base.jobs.isNotEmpty()) { "فهرست رشته‌ها در content.json خالی است" }
+        return base
+    }
+
+    fun load(context: Context, preloaded: Content? = null): Content {
+        val warn = mutableListOf<String>()
+        val base = preloaded ?: loadBase(context)
         val notes = stream(context, "notes.json", ListSerializer(SubjectNotes.serializer()))
             ?.onFailure { warn += "درسنامه‌ها بارگذاری نشد" }?.getOrNull() ?: emptyList()
         val past = stream(context, "past.json", ListSerializer(PastExam.serializer()))

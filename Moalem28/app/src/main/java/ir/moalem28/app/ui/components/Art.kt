@@ -96,6 +96,7 @@ private fun starPath(c: Offset, r: Float, rotDeg: Float = 0f): Path {
 /** Open book with a turning page, sparkles and a pencil. */
 @Composable
 fun BookArt(size: Dp = 96.dp, modifier: Modifier = Modifier) {
+    if (Compact.on) return // decorative art is skipped on small screens
     val flipA = loopFloat(0f, 1f, 2600, still = 0f)
     val twA = loopFloat(0.4f, 1f, 900, reverse = true, still = 0.8f)
     val primary = MaterialTheme.colorScheme.primary
@@ -140,6 +141,7 @@ fun BookArt(size: Dp = 96.dp, modifier: Modifier = Modifier) {
 /** Trophy with bursting confetti, for results. */
 @Composable
 fun TrophyArt(size: Dp = 90.dp, modifier: Modifier = Modifier) {
+    if (Compact.on) return // decorative art is skipped on small screens
     val pA = loopFloat(0f, 1f, 2200, linear = true, still = 0.5f)
     val bobA = loopFloat(-1f, 1f, 1400, reverse = true, still = 0f)
     Canvas(modifier.size(size)) {
@@ -188,6 +190,18 @@ fun EmptyState(
     color: Color = MaterialTheme.colorScheme.primary,
     modifier: Modifier = Modifier,
 ) {
+    if (Compact.on) {
+        // Small screens: icon + text only (no 112dp decorative canvas).
+        androidx.compose.foundation.layout.Row(modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            androidx.compose.material3.Icon(icon, null, tint = color, modifier = Modifier.size(24.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                androidx.compose.material3.Text(title.fa(), style = MaterialTheme.typography.titleSmall)
+                if (hint.isNotBlank()) androidx.compose.material3.Text(hint.fa(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        return
+    }
     val rotA = loopFloat(0f, 360f, 16000, linear = true, still = 20f)
     val bobA = loopFloat(-1f, 1f, 2200, reverse = true, still = 0f)
     // The looping values are read only in the draw / layer phase: reading them here recomposed the whole
@@ -211,7 +225,7 @@ fun EmptyState(
             }
             androidx.compose.foundation.layout.Box(
                 Modifier.graphicsLayer { translationY = bobA.value * 3.dp.toPx() }.size(54.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
-                    .background(Brush.linearGradient(listOf(color, lerpColor(color, Color.White, 0.35f)))).shimmer(),
+                    .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(color, lerpColor(color, Color.White, 0.35f))), color)).shimmer(),
                 contentAlignment = androidx.compose.ui.Alignment.Center,
             ) { androidx.compose.material3.Icon(icon, null, tint = ir.moalem28.app.ui.theme.readableOn(color), modifier = Modifier.size(30.dp)) }
         }

@@ -5,7 +5,8 @@
 #
 # Usage: tools/screens.sh            # screenshots (light + dark) + smoke test
 #        tools/screens.sh shots      # screenshots only
-#        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash)
+#        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash), normal + small mode
+#        tools/screens.sh small      # small-screen mode only: small keypad phone (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
 # Test deps are testImplementation only: the release APK (tools/build_apk.sh) is unaffected.
 # Uses the RELEASE unit-test variant so it reuses the classes compiled by assembleRelease (no separate debug compile).
 set -e
@@ -20,7 +21,9 @@ out=/workspace/work/moalem2/reports/screens/$ts
 mkdir -p "$out"
 case "${1:-all}" in
   shots) filt=(--tests 'ir.moalem28.app.ScreensLightTest' --tests 'ir.moalem28.app.ScreensDarkTest') ;;
-  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest') ;;
+  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest') ;;
+  small1) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest') ;;
+  small) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest' --tests 'ir.moalem28.app.ScreensSmallPhoneDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest') ;;
   *)     filt=() ;;
 esac
 echo "sdk.dir=/tmp/tc/sdk" > local.properties
@@ -29,7 +32,7 @@ set +e
 /tmp/tc/gradle-8.9/bin/gradle --no-daemon testReleaseUnitTest "${filt[@]}" \
   -Pkotlin.compiler.execution.strategy=in-process -Pandroid.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2 \
   -PscreensDir="$out" -Dorg.gradle.jvmargs="-Xmx1536m -Dfile.encoding=UTF-8" 2>&1 | tee "$out/gradle.log" \
-  | grep --line-buffered -E '(SCREEN|WARN|TAB ok|ROUTE ok|PASSED|FAILED|SKIPPED|BUILD|Exception:|Error:|^e: )'
+  | grep --line-buffered -E '(SCREEN|WARN|DPAD|TAB ok|ROUTE ok|PASSED|FAILED|SKIPPED|BUILD|Exception:|Error:|^e: )'
 rc=${PIPESTATUS[0]}
 set -e
 cp -r app/build/reports/tests/testReleaseUnitTest "$out/test-report" 2>/dev/null || true

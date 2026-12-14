@@ -233,9 +233,12 @@ fun HeroHeader(
     onBack: (() -> Unit)? = null,
     tint: Color = MaterialTheme.colorScheme.primary,
     trailing: (@Composable () -> Unit)? = null,
+    /** Title lines in small-screen mode (a header with tabs below it keeps the title to one line). */
+    compactTitleLines: Int = 2,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val cs = MaterialTheme.colorScheme
+    if (Compact.on) { CompactHeader(title, subtitle, modifier, onBack, tint, trailing, content, compactTitleLines); return }
     val dark = cs.background.luminance() < 0.5f
     val grad = listOf(tint.copy(alpha = if (dark) 0.34f else 0.26f), cs.secondary.copy(alpha = if (dark) 0.18f else 0.12f), cs.tertiary.copy(alpha = 0.06f), cs.background)
     val bottomGrad = Brush.horizontalGradient(listOf(tint, cs.secondary, cs.tertiary))
@@ -265,7 +268,7 @@ fun HeroHeader(
                         Text(title.fa(), color = cs.onBackground, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         if (subtitle.isNotBlank()) Text(subtitle.fa(), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
-                    trailing?.invoke()
+                    if (trailing != null) { Spacer(Modifier.width(10.dp)); trailing() }
                 }
                 content()
             }
@@ -275,6 +278,44 @@ fun HeroHeader(
     }
 }
 
+
+/**
+ * Small-screen header: one plain bar (no gradient, stars or rainbow), a small back button, a 1–2 line title,
+ * a one-line subtitle and a thin accent rule. Saves ~60% of the hero's height on a 320px-tall screen.
+ */
+@Composable
+private fun CompactHeader(
+    title: String, subtitle: String, modifier: Modifier, onBack: (() -> Unit)?, tint: Color,
+    trailing: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit, titleLines: Int = 2,
+) {
+    val cs = MaterialTheme.colorScheme
+    Column(modifier.fillMaxWidth().background(cs.surfaceContainer)) {
+        Column(
+            Modifier.fillMaxWidth().statusBarsPadding()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                .padding(horizontal = 6.dp, vertical = 3.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onBack != null) {
+                    val src = remember { MutableInteractionSource() }
+                    Box(
+                        Modifier.size(36.dp).focusRing(src, CircleShape).clip(CircleShape)
+                            .clickable(interactionSource = src, indication = androidx.compose.material3.ripple(), onClick = onBack),
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "بازگشت", tint = cs.onBackground, modifier = Modifier.size(22.dp)) }
+                    Spacer(Modifier.width(2.dp))
+                }
+                Column(Modifier.weight(1f).padding(start = if (onBack == null) 4.dp else 0.dp)) {
+                    Text(title.fa(), color = cs.onBackground, style = MaterialTheme.typography.titleMedium, maxLines = titleLines, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    if (subtitle.isNotBlank()) Text(subtitle.fa(), color = cs.onSurfaceVariant, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                }
+                if (trailing != null) { Spacer(Modifier.width(6.dp)); trailing() }
+            }
+            content()
+        }
+        Box(Modifier.fillMaxWidth().height(2.dp).background(tint))
+    }
+}
 
 fun lerpColor(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t)
 
@@ -293,14 +334,17 @@ fun ScreenList(
     body: LazyListScope.() -> Unit,
 ) {
     val start = remember { System.currentTimeMillis() }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    if (Compact.on) RegisterKeyScroll(listState)
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
-            contentPadding = PaddingValues(bottom = 28.dp),
+            state = listState,
+            contentPadding = PaddingValues(bottom = if (Compact.on) 8.dp else 28.dp),
         ) {
             item(key = "__hero") { HeroHeader(title, subtitle, onBack = onBack, tint = tint, trailing = trailing, content = header) }
             val centred = CenteredListScope(this, start)
-            centred.item(key = "__gap") { Spacer(Modifier.height(8.dp)) }
+            centred.item(key = "__gap") { Spacer(Modifier.height(if (Compact.on) 3.dp else 8.dp)) }
             centred.body()
             item(key = "__insets") {
                 Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars.union(WindowInsets.ime)))
@@ -325,6 +369,10 @@ fun StatusBarScrim(modifier: Modifier = Modifier) {
 fun Modifier.pressable(onClick: (() -> Unit)?, scaleTo: Float = 0.965f): Modifier {
     if (onClick == null) return this
     val src = remember { MutableInteractionSource() }
+    if (Compact.on) {
+        // Small screens: no scale animation (no graphics layer), and a clear D-pad focus ring.
+        return this.focusRing(src).clickable(interactionSource = src, indication = androidx.compose.material3.ripple(), onClick = onClick)
+    }
     val pressed by src.collectIsPressedAsState()
     val s by animateFloatAsState(if (pressed && !Motion.reduce) scaleTo else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium), label = "press")
     return this.graphicsLayer { scaleX = s; scaleY = s }
@@ -343,6 +391,29 @@ fun FancyCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
+    if (Compact.on) {
+        // Small screens: a plain bordered row-card, thin accent edge, tight padding, focus ring when selected by D-pad.
+        val shape = RoundedCornerShape(10.dp)
+        val src = remember { MutableInteractionSource() }
+        Column(
+            modifier
+                .padding(horizontal = 6.dp, vertical = 3.dp)
+                .fillMaxWidth()
+                .then(if (onClick != null) Modifier.focusRing(src, shape) else Modifier)
+                .clip(shape)
+                .background(cs.surfaceContainerLow)
+                .drawWithCache {
+                    val w = 3.dp.toPx()
+                    val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - w else 0f
+                    onDrawBehind { drawRect(accent, topLeft = Offset(x, 0f), size = Size(w, size.height)) }
+                }
+                .border(1.dp, cs.outline.copy(alpha = 0.6f), shape)
+                .then(if (onClick != null) Modifier.clickable(interactionSource = src, indication = androidx.compose.material3.ripple(), onClick = onClick) else Modifier)
+                .padding(start = 10.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
+            content = content,
+        )
+        return
+    }
     val shape = RoundedCornerShape(18.dp)
     Column(
         modifier
@@ -414,7 +485,7 @@ fun ProgressRing(
             val sz = Size(size.width - s, size.height - s)
             drawArc(track, startAngle = 0f, sweepAngle = 360f, useCenter = false, topLeft = tl, size = sz, style = Stroke(s, cap = StrokeCap.Round))
             rotate(-90f) {
-                drawArc(Brush.sweepGradient(listOf(color, c2, color)), startAngle = 0f, sweepAngle = 360f * anim, useCenter = false, topLeft = tl, size = sz, style = Stroke(s, cap = StrokeCap.Round))
+                drawArc(compactBrush(Brush.sweepGradient(listOf(color, c2, color)), color), startAngle = 0f, sweepAngle = 360f * anim, useCenter = false, topLeft = tl, size = sz, style = Stroke(s, cap = StrokeCap.Round))
             }
         }
         center()
@@ -433,7 +504,7 @@ fun SmoothBar(progress: Float, color: Color = MaterialTheme.colorScheme.primary,
             val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
             val x = if (rtl) size.width - w else 0f
             drawRoundRect(
-                Brush.horizontalGradient(if (rtl) listOf(end, color) else listOf(color, end), startX = x, endX = x + w),
+                compactBrush(Brush.horizontalGradient(if (rtl) listOf(end, color) else listOf(color, end), startX = x, endX = x + w), color),
                 topLeft = Offset(x, 0f), size = Size(w, size.height),
                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2, size.height / 2),
             )
@@ -443,8 +514,12 @@ fun SmoothBar(progress: Float, color: Color = MaterialTheme.colorScheme.primary,
 
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary) {
+    if (Compact.on) {
+        Text(text.fa(), modifier.padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 2.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+        return
+    }
     Row(modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(width = 14.dp, height = 6.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(color, MaterialTheme.colorScheme.secondary))))
+        Box(Modifier.size(width = 14.dp, height = 6.dp).clip(CircleShape).background(ir.moalem28.app.ui.components.compactBrush(Brush.horizontalGradient(listOf(color, MaterialTheme.colorScheme.secondary)), color)))
         Spacer(Modifier.width(8.dp))
         Text(text.fa(), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

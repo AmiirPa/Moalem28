@@ -124,7 +124,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
                             val aq = animatedInt(avgQuiz?.toInt() ?: 0)
                             Text("این هفته ${wm.fa()} دقیقه مطالعه" + (avgQuiz?.let { " • میانگین تست ${aq.fa()}٪" } ?: ""), style = MaterialTheme.typography.bodySmall)
                         }
-                        if (roomy) ir.moalem28.app.ui.components.BookArt(76.dp)
+                        if (roomy && !ir.moalem28.app.ui.components.Compact.on) ir.moalem28.app.ui.components.BookArt(76.dp)
                         Spacer(Modifier.width(6.dp))
                         ProgressRing(progress, modifier = Modifier.size(ring), stroke = 7.dp) {
                             Text("${animatedInt((progress * 100).toInt(), 1300).fa()}٪", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -144,7 +144,8 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
                 Triple("منابع", Icons.Rounded.MenuBook, "books"),
                 Triple("ظاهر", Icons.Rounded.Palette, "settings"),
             )
-            AdaptiveGrid(tiles.size, minCell = 72.dp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp), spacing = 6.dp, maxColumns = 8) { i ->
+            val small = ir.moalem28.app.ui.components.Compact.on
+            AdaptiveGrid(tiles.size, minCell = if (small) 60.dp else 72.dp, modifier = Modifier.padding(horizontal = if (small) 6.dp else 12.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 6.dp, maxColumns = 8) { i ->
                 val (l, ic, r) = tiles[i]
                 QuickTile(l, ic, ir.moalem28.app.ui.theme.harmony(i), Modifier.fillMaxWidth()) { nav.go(r) }
             }
@@ -262,11 +263,12 @@ private fun QuickTile(label: String, icon: ImageVector, color: Color, modifier: 
         modifier.fillMaxHeight().staggerIn().pressable(onClick).clip(RoundedCornerShape(18.dp))
             .background(cs.surfaceContainer)
             .border(1.dp, cs.outlineVariant, RoundedCornerShape(18.dp))
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+            .padding(vertical = if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 12.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        IconBadge(icon, c)
-        Spacer(Modifier.height(6.dp))
+        val small = ir.moalem28.app.ui.components.Compact.on
+        IconBadge(icon, c, if (small) 28.dp else 40.dp)
+        Spacer(Modifier.height(if (small) 2.dp else 6.dp))
         Text(label.fa(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
     }
 }

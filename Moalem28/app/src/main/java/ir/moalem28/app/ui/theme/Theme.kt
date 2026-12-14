@@ -202,6 +202,48 @@ private fun typography(ff: FontFamily, bold: Boolean, align: androidx.compose.ui
     )
 }
 
+/**
+ * Small-screen mode (240×320 keypad phones): tighter line heights, smaller headings, and no thin weights:
+ * body text is Medium (SemiBold with «متن پررنگ»), headings Bold.
+ */
+private fun compactTypography(ff: FontFamily, bold: Boolean, align: androidx.compose.ui.text.style.TextAlign): Typography {
+    val body = if (bold) FontWeight.SemiBold else FontWeight.Medium
+    fun s(size: Int, line: Int, w: FontWeight = body) =
+        TextStyle(fontFamily = ff, fontSize = size.sp, lineHeight = line.sp, fontWeight = w)
+    val b = FontWeight.Bold
+    return Typography(
+        displayLarge = s(30, 38, b),
+        displayMedium = s(26, 34, b),
+        displaySmall = s(23, 31, b),
+        headlineLarge = s(21, 29, b),
+        headlineMedium = s(19, 27, b),
+        headlineSmall = s(18, 26, b),
+        titleLarge = s(16, 24, b),
+        titleMedium = s(15, 22, b),
+        titleSmall = s(14, 21, b),
+        bodyLarge = s(15, 25).copy(textAlign = align),
+        bodyMedium = s(14, 23).copy(textAlign = align),
+        bodySmall = s(13, 21).copy(textAlign = align),
+        labelLarge = s(14, 19, b),
+        labelMedium = s(12, 17, b),
+        labelSmall = s(11, 15, FontWeight.Medium),
+    )
+}
+
+/** Higher contrast for small, dim TFT screens: pure background, darker secondary text, stronger borders. */
+private fun highContrast(c: ColorScheme, dark: Boolean): ColorScheme {
+    val bg = if (dark) Color.Black else Color.White
+    val ink = if (dark) Color.White else Color(0xFF0B0C0B)
+    return c.copy(
+        background = bg, surface = bg, onBackground = ink, onSurface = ink,
+        onSurfaceVariant = lerp(c.onSurfaceVariant, ink, 0.6f),
+        surfaceContainerLow = lerp(bg, c.primary, if (dark) 0.10f else 0.05f),
+        surfaceContainer = lerp(bg, c.primary, if (dark) 0.13f else 0.07f),
+        outline = lerp(c.outline, ink, 0.45f),
+        outlineVariant = lerp(c.outlineVariant, ink, 0.35f),
+    )
+}
+
 private val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),
@@ -217,6 +259,7 @@ fun Moalem28Theme(
     paletteId: String = "firooze",
     customColor: Long = 0xFF00897BL,
     prefs: ReadPrefs = ReadPrefs(),
+    compact: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val d = LocalDensity.current
@@ -225,7 +268,7 @@ fun Moalem28Theme(
     // Perf: the scheme and typography are rebuilt only when their inputs change. They used to be new objects on
     // every recomposition of the root (every saved setting / progress tick), which made MaterialTheme invalidate
     // every Text and colour reader in the whole app.
-    val scheme = remember(dark, paletteId, customColor, ctx) { when {
+    val scheme0 = remember(dark, paletteId, customColor, ctx) { when {
         paletteId == "dynamic" && android.os.Build.VERSION.SDK_INT >= 31 ->
             (if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)).let {
                 // Keep the dynamic scheme in one family too: no unrelated tertiary hue.
@@ -244,6 +287,7 @@ fun Moalem28Theme(
             tinted(base, if (dark) p.dark else p.light, dark)
         }
     } }
+    val scheme = remember(scheme0, compact, dark) { if (compact) highContrast(scheme0, dark) else scheme0 }
     // Publish the harmony for drawing code (Vivid) and match the system bar icons to the theme.
     val harmonyNow = remember(scheme.primary, scheme.surfaceContainer, dark) { harmonyList(scheme.primary, dark, scheme.surfaceContainer) }
     if (Harmony.colors != harmonyNow) Harmony.colors = harmonyNow
@@ -268,12 +312,23 @@ fun Moalem28Theme(
     ) {
         MaterialTheme(
             colorScheme = scheme,
-            typography = remember(fontFamily, prefs.bold, prefs.textAlign) { typography(fontFamily, prefs.bold, prefs.textAlign) },
+            typography = remember(fontFamily, prefs.bold, prefs.textAlign, compact) {
+                if (compact) compactTypography(fontFamily, prefs.bold, prefs.textAlign) else typography(fontFamily, prefs.bold, prefs.textAlign)
+            },
             shapes = AppShapes,
         ) {
             // Text outside a Surface (e.g. the first-run job picker) inherits this colour,
             // so it stays readable in dark mode instead of defaulting to black.
-            CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides scheme.onBackground, content = content)
+            // Keypad phones: a strong focus highlight on every Material button / item (D-pad focus must be obvious).
+            @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+            CompositionLocalProvider(
+                androidx.compose.material3.LocalContentColor provides scheme.onBackground,
+                androidx.compose.material3.LocalRippleConfiguration provides
+                    if (compact) androidx.compose.material3.RippleConfiguration(rippleAlpha = CompactRipple) else androidx.compose.material3.RippleConfiguration(),
+                content = content,
+            )
         }
     }
 }
+
+private val CompactRipple = androidx.compose.material.ripple.RippleAlpha(draggedAlpha = 0.16f, focusedAlpha = 0.42f, hoveredAlpha = 0.08f, pressedAlpha = 0.24f)

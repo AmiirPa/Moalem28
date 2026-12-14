@@ -622,7 +622,7 @@ fun HourlyPlannerScreen(c: Content, st: UserState, vm: AppViewModel, nav: NavHos
             Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).height(IntrinsicSize.Min), verticalAlignment = Alignment.Top) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(26.dp).fillMaxHeight()) {
                     Box(Modifier.padding(top = 4.dp).size(14.dp).clip(CircleShape).background(kindColor(b.kind)))
-                    Box(Modifier.width(2.dp).weight(1f).background(Brush.verticalGradient(listOf(kindColor(b.kind).copy(alpha = 0.5f), kindColor(b.kind).copy(alpha = 0.1f)))))
+                    Box(Modifier.width(2.dp).weight(1f).background(ir.moalem28.app.ui.components.compactBrush(Brush.verticalGradient(listOf(kindColor(b.kind).copy(alpha = 0.5f), kindColor(b.kind).copy(alpha = 0.1f))), kindColor(b.kind).copy(alpha = 0.5f))))
                 }
                 Column(
                     Modifier.weight(1f).clip(RoundedCornerShape(18.dp))

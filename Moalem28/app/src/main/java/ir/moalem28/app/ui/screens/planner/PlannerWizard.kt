@@ -101,6 +101,8 @@ fun PlannerWizard(initial: PlannerConfig, c: Content, st: UserState, onDone: (Pl
                             value = text, onValueChange = { text = it; cfg = cfg.copy(examDate = it.trim()) },
                             label = { Text("تاریخ رسمی (مثل ۱۴۰۶/۰۵/۰۲)") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                             isError = Jalali.parse(text) == null,
+                            // Persian digits on screen whatever was typed or stored (was «1406/۰۵/۲۰»: Latin year, Persian rest).
+                            visualTransformation = ir.moalem28.app.ui.components.DigitsTransformation,
                             supportingText = { Text(Jalali.parse(text)?.let { Jalali.format(it).fa() } ?: "تاریخ شمسی معتبر وارد کن") },
                         )
                     } else {
@@ -108,10 +110,12 @@ fun PlannerWizard(initial: PlannerConfig, c: Content, st: UserState, onDone: (Pl
                             value = ph, onValueChange = { ph = it; cfg = cfg.copy(placeholderDate = it.trim()) },
                             label = { Text("تاریخ فرضی برای برنامه‌ریزی") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                             isError = Jalali.parse(ph) == null,
+                            // Persian digits on screen whatever was typed or stored (was «1406/۰۵/۲۰»: Latin year, Persian rest).
+                            visualTransformation = ir.moalem28.app.ui.components.DigitsTransformation,
                             supportingText = { Text(Jalali.parse(ph)?.let { "فرضی: " + Jalali.format(it).fa() } ?: "تاریخ شمسی معتبر وارد کن") },
                         )
                         if (Jalali.parse(st.target) != null) TextButton(onClick = { ph = st.target; cfg = cfg.copy(placeholderDate = st.target) }) {
-                            Text("استفاده از تاریخ هدف تنظیمات اپ (${st.target})".fa())
+                            Text("استفاده از تاریخ هدف تنظیمات اپ (${st.target})".fa(), textAlign = androidx.compose.ui.text.style.TextAlign.Start)
                         }
                     }
                 }

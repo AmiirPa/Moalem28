@@ -13,8 +13,8 @@ android {
         applicationId = "ir.moalem28.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 20
-        versionName = "2.4"
+        versionCode = 21
+        versionName = "2.4.1"
         vectorDrawables { useSupportLibrary = true }
     }
 

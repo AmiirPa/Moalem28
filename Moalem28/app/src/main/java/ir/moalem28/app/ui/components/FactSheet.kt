@@ -359,6 +359,29 @@ private fun FsTable(rows: List<List<String>>, col: Color, style: TextStyle) {
     val shape = RoundedCornerShape(14.dp)
     val cols = rows.firstOrNull()?.size ?: 0
     if (cols == 0) return
+    if (Compact.on && rows.size > 1 && cols > 1) {
+        // Small screens: one card per row, «header: value» lines (the first cell is the card's title).
+        val heads = rows[0]
+        Column(Modifier.fillMaxWidth(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
+            rows.drop(1).forEach { r ->
+                val sh = RoundedCornerShape(8.dp)
+                Column(Modifier.fillMaxWidth().clip(sh).border(1.dp, cs.outline.copy(alpha = 0.7f), sh).background(cs.surfaceContainer).padding(horizontal = 8.dp, vertical = 5.dp)) {
+                    r.forEachIndexed { ci, cell ->
+                        if (cell.isBlank()) return@forEachIndexed
+                        if (ci == 0) Text(rich(cell, null), style = MaterialTheme.typography.titleSmall, color = cs.onSurface)
+                        else Text(
+                            androidx.compose.ui.text.buildAnnotatedString {
+                                pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Black, color = cs.primary)); append(stripInline(heads.getOrElse(ci) { "" }).fa()); append(": "); pop()
+                                append(rich(cell, col))
+                            },
+                            style = style, color = cs.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     // Narrow screens / big fonts: more than 3 columns scroll sideways inside the box instead of crushing.
     val screen = LocalConfiguration.current.screenWidthDp.dp
     val fs = LocalDensity.current.fontScale

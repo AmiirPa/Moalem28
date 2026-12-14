@@ -163,7 +163,7 @@ fun QuizHomeScreen(c: Content, st: UserState, nav: NavHostController) {
         }
         item { SectionTitle("تست هر درس (تألیفی + ادوار)") }
         item {
-            AdaptiveGrid(withQ.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp), spacing = 10.dp, maxColumns = 3) { i ->
+            AdaptiveGrid(withQ.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vertical = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp), spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
                 val s = withQ[i]
                 val last = st.quiz.firstOrNull { it.subjectId == s.id || it.subjectId.startsWith("sub:${s.id}|") }
                 SubjectTile(

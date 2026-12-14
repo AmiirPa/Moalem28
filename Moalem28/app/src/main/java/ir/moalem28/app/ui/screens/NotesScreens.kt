@@ -99,6 +99,10 @@ import ir.moalem28.app.ui.components.AppChip
 import ir.moalem28.app.ui.components.AssetImage
 import ir.moalem28.app.ui.components.FancyCard
 import ir.moalem28.app.ui.components.HeroHeader
+import ir.moalem28.app.ui.components.dpadBlock
+import ir.moalem28.app.ui.components.focusRing
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import ir.moalem28.app.ui.components.IconBadge
 import ir.moalem28.app.ui.components.MindMapView
 import ir.moalem28.app.ui.components.Pill
@@ -184,7 +188,7 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
                 val head = when (d.id) { "general" -> "عمومی (همه رشته‌ها)"; "shared" -> "تخصصی مشترک"; else -> "تخصصی ${c.job(st.jobId)?.title ?: ""}" }
                 item(key = "h_${d.id}") { SectionTitle(head) }
                 item(key = "g_${d.id}") {
-                    AdaptiveGrid(subs.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp), spacing = 10.dp, maxColumns = 3) { i ->
+                    AdaptiveGrid(subs.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vertical = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp), spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
                         val s = subs[i]
                         val n = c.notesFor(s.id)!!
                         val col = subjectColor(s.id)
@@ -200,7 +204,8 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
                 }
             }
         }
-        if (c.notes.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "درسنامه‌ای بارگذاری نشده است", "با به‌روزرسانی برنامه، درسنامه‌ها اضافه می‌شوند.") }
+        if (c.notes.isEmpty() && !ir.moalem28.app.data.ContentRepo.fullLoaded.value) item { Text("در حال بارگذاری درسنامه‌ها…", Modifier.padding(12.dp)) }
+        else if (c.notes.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "درسنامه‌ای بارگذاری نشده است", "با به‌روزرسانی برنامه، درسنامه‌ها اضافه می‌شوند.") }
     }
 }
 
@@ -238,17 +243,18 @@ private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
 @Composable
 fun SubjectTile(title: String, color: Color, line: String, progress: Float?, icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Rounded.MenuBook, share: ir.moalem28.app.data.SubjectShare? = null, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(if (ir.moalem28.app.ui.components.Compact.on) 10.dp else 20.dp)
     Column(
         Modifier.fillMaxSize().entryAnim().pressable(onClick).clip(shape)
             .background(cs.surfaceContainerLow)
-            .background(Brush.linearGradient(listOf(color.copy(alpha = if (cs.isDark) 0.32f else 0.20f), color.copy(alpha = 0.04f))))
-            .border(1.dp, color.copy(alpha = 0.35f), shape)
-            .padding(14.dp),
+            .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(color.copy(alpha = if (cs.isDark) 0.32f else 0.20f), color.copy(alpha = 0.04f))), color.copy(alpha = if (cs.isDark) 0.32f else 0.20f)))
+            .border(1.dp, color.copy(alpha = if (ir.moalem28.app.ui.components.Compact.on) 0.8f else 0.35f), shape)
+            .padding(if (ir.moalem28.app.ui.components.Compact.on) 8.dp else 14.dp),
     ) {
+        val small = ir.moalem28.app.ui.components.Compact.on
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(icon, color, 42.dp)
-            Spacer(Modifier.width(12.dp))
+            IconBadge(icon, color, if (small) 30.dp else 42.dp)
+            Spacer(Modifier.width(if (small) 8.dp else 12.dp))
             Column(Modifier.weight(1f)) {
                 Text(title.fa(), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall)
                 Text(line.fa(), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
@@ -257,8 +263,8 @@ fun SubjectTile(title: String, color: Color, line: String, progress: Float?, ico
         }
         if (progress != null) {
             Spacer(Modifier.weight(1f))
-            Spacer(Modifier.height(10.dp))
-            SmoothBar(progress, color = color, height = 7.dp)
+            Spacer(Modifier.height(if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 10.dp))
+            SmoothBar(progress, color = color, height = if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 7.dp)
         }
     }
 }
@@ -282,6 +288,7 @@ fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostContro
             if (codes > 0) OutlinedButton(onClick = { nav.go("codes/$id") }) { Icon(Icons.Rounded.AutoAwesome, null, tint = col); Spacer(Modifier.width(6.dp)); Text("همه کدینگ‌ها (${codes.fa()})") }
         }
     }) {
+        if (n == null && !ir.moalem28.app.data.ContentRepo.fullLoaded.value) { item { Text("در حال بارگذاری درسنامه‌ها…", Modifier.padding(12.dp)) }; return@ScreenList }
         if (n == null || n.lessons.isEmpty()) { item { EmptyState(Icons.Rounded.MenuBook, "برای این درس هنوز درسنامه نیست", "", col) }; return@ScreenList }
         // A long or structured summary also gets its own tidy card (the subtitle only shows its start).
         if (n.summary.length > 140 || n.summary.contains('\n')) item(key = "summary") {
@@ -382,11 +389,16 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
             onBack = { nav.popBackStack() },
             tint = col,
             trailing = { IconButton(onClick = { nav.go("settings") }) { Icon(Icons.Rounded.TextFields, "تنظیم متن", tint = col) } },
+            compactTitleLines = 1,
         ) {
-            Spacer(Modifier.height(6.dp))
-            SmoothBar((pager.currentPage + 1f) / n.lessons.size, color = col)
+            val compact = ir.moalem28.app.ui.components.Compact.on
+            // Small screens: the subtitle already says «فصل x از n»; the progress bar is dropped to save height.
+            if (!compact) {
+                Spacer(Modifier.height(6.dp))
+                SmoothBar((pager.currentPage + 1f) / n.lessons.size, color = col)
+            }
             if (curModes.size > 1) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(if (compact) 3.dp else 10.dp))
                 // Segmented tabs with a sliding indicator (درسنامه / کدینگ / مایند مپ).
                 SlidingTabs(
                     labels = curModes.map { it.label },
@@ -450,13 +462,27 @@ private fun LessonNotes(
         Box(Modifier.fillMaxSize().padding(24.dp)) { ir.moalem28.app.ui.components.ShimmerBlock(height = 18.dp) }
         return
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 6.dp, bottom = 28.dp)) {
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val compact = ir.moalem28.app.ui.components.Compact.on
+    // Keypad phones: each text block takes D-pad focus (ring); a block taller than the screen is scrolled through
+    // first, and «down» past the last block scrolls the list (MainActivity → KeyScroll).
+    val vp = remember { arrayOf<androidx.compose.ui.geometry.Rect?>(null) }
+    if (compact) ir.moalem28.app.ui.components.RegisterKeyScroll(listState)
+    LazyColumn(
+        Modifier.fillMaxSize().then(if (compact) Modifier.onGloballyPositioned { vp[0] = it.boundsInWindow() } else Modifier),
+        state = listState,
+        contentPadding = PaddingValues(top = if (compact) 2.dp else 6.dp, bottom = if (compact) 8.dp else 28.dp),
+    ) {
         centered {
-            items(blocks.size, contentType = { blocks[it].type }) { i -> androidx.compose.runtime.CompositionLocalProvider(LocalLessonAccent provides col) { RenderBlock(blocks[i]) } }
+            items(blocks.size, contentType = { blocks[it].type }) { i ->
+                androidx.compose.runtime.CompositionLocalProvider(LocalLessonAccent provides col) {
+                    if (compact) Box(Modifier.dpadBlock(listState) { vp[0] }) { RenderBlock(blocks[i]) } else RenderBlock(blocks[i])
+                }
+            }
             item {
                 val isDone = lid in st.planDone
                 Row(
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                    Modifier.padding(horizontal = if (compact) 6.dp else 16.dp, vertical = if (compact) 4.dp else 8.dp).fillMaxWidth().focusRing(RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
                         .background(if (isDone) col.copy(alpha = 0.20f) else col.copy(alpha = 0.09f))
                         .border(1.dp, col.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
                         .clickable { vm.markLesson(lid, !isDone) }.padding(6.dp),
@@ -467,7 +493,7 @@ private fun LessonNotes(
                 }
             }
             item {
-                WrapRow(Modifier.padding(16.dp), spacing = 10.dp) {
+                WrapRow(Modifier.padding(if (compact) 6.dp else 16.dp), spacing = if (compact) 6.dp else 10.dp) {
                     if (lessonQs > 0) Button(onClick = { nav.go(quizRoute("lesson:$lid", 0)) }, colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) {
                         Icon(Icons.Rounded.Quiz, null); Spacer(Modifier.width(6.dp)); Text("تست این فصل (${lessonQs.fa()})")
                     }
@@ -475,7 +501,7 @@ private fun LessonNotes(
                     if (page < count - 1) OutlinedButton(onClick = { goTo(page + 1) }) { Text("فصل بعد") }
                 }
             }
-            item { Text("برای رفتن به فصل بعد یا قبل، صفحه را به چپ و راست بکش.", Modifier.padding(horizontal = 22.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (!compact) item { Text("برای رفتن به فصل بعد یا قبل، صفحه را به چپ و راست بکش.", Modifier.padding(horizontal = 22.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }
@@ -490,14 +516,14 @@ fun CodeCard(m: Mnemonic, color: Color) {
     Column(
         Modifier.padding(horizontal = 16.dp, vertical = 6.dp).entryAnim().fillMaxWidth().clip(shape)
             .background(cs.surfaceContainerLow)
-            .background(Brush.linearGradient(listOf(c.copy(alpha = 0.16f), Color.Transparent)))
+            .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c.copy(alpha = 0.16f), Color.Transparent)), c.copy(alpha = 0.16f)))
             .border(1.5.dp, c.copy(alpha = 0.5f), shape).padding(14.dp),
     ) {
         if (m.title.isNotBlank()) Text(inline(m.title, mk), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = cs.onSurface)
         Spacer(Modifier.height(8.dp))
         Box(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                .background(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.25f))))
+                .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.25f))), c))
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -528,7 +554,7 @@ sealed class MdBlock {
     data class Quote(val text: String) : MdBlock()
     data class Table(val rows: List<List<String>>) : MdBlock()
     /** One row of a big table, rendered as its own lazy item (weights shared by the whole table). */
-    class TRow(val cells: List<String>, val r: Int, val last: Boolean, val weights: FloatArray) : MdBlock()
+    class TRow(val cells: List<String>, val r: Int, val last: Boolean, val weights: FloatArray, val head: List<String> = emptyList()) : MdBlock()
 }
 
 /**
@@ -550,7 +576,8 @@ fun splitTables(blocks: List<MdBlock>): List<MdBlock> {
             maxOf(avg, longestWord * 1.2f, 4f).coerceAtMost(60f)
         }
         val sum = w.sum(); for (c in w.indices) w[c] = w[c] / sum
-        b.rows.forEachIndexed { r, row -> out.add(MdBlock.TRow(List(ncol) { row.getOrElse(it) { "" } }, r, r == b.rows.size - 1, w)) }
+        val head = List(ncol) { b.rows[0].getOrElse(it) { "" } }
+        b.rows.forEachIndexed { r, row -> out.add(MdBlock.TRow(List(ncol) { row.getOrElse(it) { "" } }, r, r == b.rows.size - 1, w, head)) }
     }
     return out
 }
@@ -666,24 +693,26 @@ fun RenderBlock(b: MdBlock) {
     val memo = remember(b, mk) { HashMap<String, AnnotatedString>() }
     fun inline(t: String) = memo.getOrPut(t) { inline(t, mk) }
     val pad = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
+    val compact = ir.moalem28.app.ui.components.Compact.on
+    val hp = if (compact) 8.dp else 18.dp
     when (b) {
         is MdBlock.H -> {
             // Section header in the subject colour (contrast-fixed), with a coloured bar and a faint tinted band.
             val hcol = remember(accent, cs.background) { ir.moalem28.app.ui.theme.fixContrast(accent, cs.background, 4.5f) }
             Row(
-                Modifier.padding(start = 14.dp, end = 14.dp, top = 22.dp, bottom = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                Modifier.padding(start = if (compact) 6.dp else 14.dp, end = if (compact) 6.dp else 14.dp, top = if (compact) 10.dp else 22.dp, bottom = if (compact) 2.dp else 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
                     .background(accent.copy(alpha = if (cs.isDark) 0.12f else 0.07f)).padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(width = 5.dp, height = 22.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(accent, lerpColor(accent, cs.secondary, 0.5f)))))
+                Box(Modifier.size(width = 5.dp, height = 22.dp).clip(CircleShape).background(ir.moalem28.app.ui.components.compactBrush(Brush.verticalGradient(listOf(accent, lerpColor(accent, cs.secondary, 0.5f))), accent)))
                 Spacer(Modifier.width(8.dp))
                 Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = hcol, textAlign = pr.textAlign)
             }
         }
-        is MdBlock.P -> Text(inline(b.text), Modifier.padding(horizontal = 18.dp, vertical = 8.dp).fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.25f)
-        is MdBlock.Li -> Row(Modifier.padding(horizontal = 18.dp, vertical = 5.dp)) {
-            Text("•  ", color = accent, fontWeight = FontWeight.Black)
-            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.12f)
+        is MdBlock.P -> Text(inline(b.text), Modifier.padding(horizontal = hp, vertical = if (compact) 4.dp else 8.dp).fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * if (compact) 1.08f else 1.25f)
+        is MdBlock.Li -> Row(Modifier.padding(horizontal = hp, vertical = if (compact) 3.dp else 5.dp)) {
+            Text(if (compact) "• " else "•  ", color = accent, fontWeight = FontWeight.Black)
+            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * if (compact) 1.0f else 1.12f)
         }
         is MdBlock.Quote -> {
             val hl = currentHighlight()
@@ -691,8 +720,8 @@ fun RenderBlock(b: MdBlock) {
             val stroke = if (pr.highlight) hl.stroke else cs.primary.copy(alpha = 0.5f)
             val titleCol = if (!pr.highlight) cs.primary else if (cs.isDark) hl.stroke else lerpColor(hl.stroke, Color.Black, 0.35f)
             Column(
-                Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                    .background(boxBg).border(1.5.dp, stroke, RoundedCornerShape(14.dp)).padding(12.dp),
+                Modifier.padding(horizontal = if (compact) 6.dp else 16.dp, vertical = if (compact) 4.dp else 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                    .background(boxBg).border(if (compact) 2.dp else 1.5.dp, stroke, RoundedCornerShape(14.dp)).padding(if (compact) 7.dp else 12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.Lightbulb, null, tint = titleCol, modifier = Modifier.size(18.dp))
@@ -710,8 +739,42 @@ fun RenderBlock(b: MdBlock) {
                 }
             }
         }
-        is MdBlock.Table -> MdTableView(b.rows, mk)
-        is MdBlock.TRow -> MdTableRow(b, mk)
+        is MdBlock.Table -> if (compact) StackedTable(b.rows.firstOrNull().orEmpty(), b.rows.drop(1), mk) else MdTableView(b.rows, mk)
+        is MdBlock.TRow -> if (compact) { if (b.r > 0) StackedTable(b.head, listOf(b.cells), mk) } else MdTableRow(b, mk)
+    }
+}
+
+/**
+ * Small-screen tables: every row becomes a card of «header: value» lines (the first column as the card's title),
+ * so nothing scrolls sideways on a 240px-wide screen.
+ */
+@Composable
+fun StackedTable(head: List<String>, rows: List<List<String>>, mk: ir.moalem28.app.ui.components.InlineMarks) {
+    val cs = MaterialTheme.colorScheme
+    val heads = remember(head) { head.map { ir.moalem28.app.ui.components.stripInline(it).replace("<br>", " ").fa() } }
+    Column(Modifier.padding(horizontal = 6.dp, vertical = 3.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        rows.forEach { row ->
+            val shape = RoundedCornerShape(8.dp)
+            Column(Modifier.fillMaxWidth().clip(shape).background(cs.surfaceContainer).border(1.dp, cs.outline.copy(alpha = 0.7f), shape).padding(horizontal = 8.dp, vertical = 5.dp)) {
+                row.forEachIndexed { c, cell ->
+                    if (cell.isBlank()) return@forEachIndexed
+                    val h = heads.getOrElse(c) { "" }
+                    val text = remember(cell, h, c, mk) {
+                        androidx.compose.ui.text.buildAnnotatedString {
+                            if (h.isNotBlank() && !(c == 0 && heads.size > 1)) {
+                                pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Black, color = cs.primary)); append(h); append(": "); pop()
+                            }
+                            append(inline(cell, mk))
+                        }
+                    }
+                    Text(
+                        text, Modifier.fillMaxWidth().padding(vertical = 1.dp),
+                        style = if (c == 0 && heads.size > 1) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
+                        color = cs.onSurface,
+                    )
+                }
+            }
+        }
     }
 }
 

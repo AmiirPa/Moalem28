@@ -88,6 +88,10 @@ data class UserState(
     val wrongIds: Set<String> = emptySet(),
     /** «کاهش حرکت»: disables decorative motion and shortens transitions. */
     val reduceMotion: Boolean = false,
+    /** «حالت صفحه کوچک»: 0 auto, 1 on, 2 off. */
+    val smallMode: Int = 0,
+    /** Text size used while small-screen mode is on (0.85..1.3). */
+    val smallTextScale: Float = 1f,
     /** false only for the placeholder emitted before DataStore has been read. */
     val loaded: Boolean = false,
 )
@@ -125,6 +129,8 @@ private object K {
     val books = stringPreferencesKey("books")
     val wrong = stringSetPreferencesKey("wrongIds")
     val reduceMotion = booleanPreferencesKey("reduceMotion")
+    val smallMode = intPreferencesKey("smallMode")
+    val smallText = floatPreferencesKey("smallText")
 }
 
 class AppViewModel(private val app: Application) : AndroidViewModel(app) {
@@ -161,7 +167,16 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            runCatching { withContext(Dispatchers.IO) { ContentRepo.load(app) } }
+            // Small-screen mode (small keypad phones): show the app from content.json first, then add the
+            // 18 MB of lesson notes and past exams in the background. Normal mode loads everything at once, as before.
+            val quick = runCatching {
+                val mode = withContext(Dispatchers.IO) { app.dataStore.data.catch { emit(emptyPreferences()) }.first()[K.smallMode] ?: 0 }
+                ir.moalem28.app.ui.components.Compact.resolve(mode, app)
+            }.getOrDefault(false)
+            val base = if (quick) runCatching { withContext(Dispatchers.IO) { ContentRepo.loadBase(app) } }.getOrNull() else null
+            if (base != null) _content.value = base
+            runCatching { withContext(Dispatchers.IO) { ContentRepo.load(app, base) } }
+                .also { ContentRepo.fullLoaded.value = true }
                 .onSuccess { c ->
                     _content.value = c
                     // Perf (v2.4): warm the de-duplicated past-question cache in the background, so the first open
@@ -213,6 +228,8 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
         planTasks = this[K.planTasks] ?: emptySet(),
         wrongIds = this[K.wrong] ?: emptySet(),
         reduceMotion = this[K.reduceMotion] ?: false,
+        smallMode = this[K.smallMode] ?: 0,
+        smallTextScale = this[K.smallText] ?: 1f,
         loaded = true,
         plan = PlanSettings(
             capacity = this[K.planCap]?.let { x -> runCatching { json.decodeFromString(intListSer, x) }.getOrNull() }?.takeIf { it.size == 7 }
@@ -249,6 +266,8 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
     fun setThursday(v: Boolean) = edit { it[K.thursday] = v }
     fun setTarget(v: String) = edit { it[K.target] = v.latinDigits() }
     fun setReduceMotion(v: Boolean) = edit { it[K.reduceMotion] = v }
+    fun setSmallMode(v: Int) = edit { it[K.smallMode] = v }
+    fun setSmallTextScale(v: Float) = edit { it[K.smallText] = v.coerceIn(0.85f, 1.3f) }
     fun setJob(id: String) = edit { it[K.job] = id; it[K.jobChosen] = true }
 
     // ---------- progress ----------

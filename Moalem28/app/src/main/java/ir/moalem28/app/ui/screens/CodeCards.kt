@@ -163,7 +163,7 @@ private fun CueChip(cue: String, color: Color, big: Boolean = false) {
         }
     }
     Box(
-        Modifier.clip(RoundedCornerShape(12.dp)).background(Brush.verticalGradient(listOf(lerpColor(color, Color.White, 0.15f), color)))
+        Modifier.clip(RoundedCornerShape(12.dp)).background(ir.moalem28.app.ui.components.compactBrush(Brush.verticalGradient(listOf(lerpColor(color, Color.White, 0.15f), color)), lerpColor(color, Color.White, 0.15f)))
             .padding(horizontal = if (big) 12.dp else 8.dp, vertical = if (big) 6.dp else 3.dp),
     ) { Text(txt, color = fg, style = if (big) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
 }
@@ -220,7 +220,7 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
     ) {
         // header
         Row(
-            Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.30f))))
+            Modifier.fillMaxWidth().background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.30f))), c))
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -276,7 +276,7 @@ private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.u
     if (m.code.isNotBlank() || p.acronym) {
         Column(
             Modifier.fillMaxWidth().staggerIn().clip(box)
-                .background(Brush.linearGradient(listOf(c.copy(alpha = if (dark) 0.30f else 0.16f), c.copy(alpha = if (dark) 0.12f else 0.05f))))
+                .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c.copy(alpha = if (dark) 0.30f else 0.16f), c.copy(alpha = if (dark) 0.12f else 0.05f))), c.copy(alpha = if (dark) 0.30f else 0.16f)))
                 .border(1.5.dp, c.copy(alpha = 0.55f), box)
                 .padding(horizontal = 14.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

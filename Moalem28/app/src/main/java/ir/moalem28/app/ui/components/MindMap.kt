@@ -10,6 +10,11 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -163,12 +168,15 @@ private val EmojiHints = listOf(
  */
 @Composable
 fun MindMapView(root: MindNode, accent: Color, modifier: Modifier = Modifier, icon: ImageVector? = null) {
-    var view by rememberSaveable { mutableIntStateOf(0) } // 0 tree, 1 radial, 2 outline
+    // Small-screen mode opens the readable outline first; the graphic map is one tap away.
+    var view by rememberSaveable { mutableIntStateOf(if (Compact.on) 2 else 0) } // 0 tree, 1 radial, 2 outline
     Column(modifier) {
-        WrapRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-            listOf(Triple(0, "درختی", Icons.Rounded.AccountTree), Triple(1, "شعاعی", Icons.Rounded.BubbleChart), Triple(2, "نمای فهرستی", Icons.Rounded.FormatListBulleted)).forEach { (k, l, ic) ->
+        val opts = if (Compact.on) listOf(Triple(2, "فهرست", null), Triple(0, "نقشه درختی", null), Triple(1, "شعاعی", null))
+            else listOf(Triple(0, "درختی", Icons.Rounded.AccountTree), Triple(1, "شعاعی", Icons.Rounded.BubbleChart), Triple(2, "نمای فهرستی", Icons.Rounded.FormatListBulleted))
+        WrapRow(Modifier.fillMaxWidth().padding(horizontal = if (Compact.on) 6.dp else 16.dp, vertical = if (Compact.on) 2.dp else 6.dp), spacing = if (Compact.on) 4.dp else 8.dp) {
+            opts.forEach { (k, l, ic) ->
                 AppChip(selected = view == k, onClick = { view = k }, color = accent,
-                    label = { Row(verticalAlignment = Alignment.CenterVertically) { Icon(ic, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(l) } })
+                    label = { Row(verticalAlignment = Alignment.CenterVertically) { if (ic != null) { Icon(ic, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)) }; Text(l) } })
             }
         }
         if (view == 2) MindOutline(root, accent, Modifier.weight(1f).fillMaxWidth())
@@ -247,21 +255,62 @@ private fun MindCanvas(root: MindNode, accent: Color, radial: Boolean, icon: Ima
         if (Motion.reduce) t.snapTo(1f) else { t.snapTo(0f); t.animateTo(1f, tween(if (drawn.isEmpty()) 900 else 520, easing = FastOutSlowInEasing)) }
     }
 
-    fun fit() {
+    // Room taken by the hint (top): the fitted map is centred below it. ctrlW only marks that the control strip
+    // under the map has been laid out (the canvas then has its final size).
+    var ctrlW by remember { mutableIntStateOf(0) }
+    var hintH by remember { mutableIntStateOf(0) }
+    /** [readable]: never start below a zoom where leaf labels are legible; then centre on the root instead. */
+    fun fit(readable: Boolean = false) {
         if (viewSize.width == 0 || viewSize.height == 0) return
         val b = layout.bounds
-        val margin = with(density) { 28.dp.toPx() }
-        val z = min((viewSize.width - margin) / b.width, (viewSize.height - margin) / b.height).coerceIn(0.2f, 1.2f)
-        zoom = z
-        pan = Offset(viewSize.width / 2f - b.center.x * z, viewSize.height / 2f - b.center.y * z)
+        val margin = with(density) { 16.dp.toPx() }
+        val left = 0f
+        val right = viewSize.width.toFloat()
+        val top = hintH.toFloat()
+        val availW = (right - left - margin).coerceAtLeast(1f)
+        val availH = (viewSize.height - top - margin).coerceAtLeast(1f)
+        val fitZ = min(availW / b.width, availH / b.height).coerceIn(0.2f, 1.2f)
+        val minRead = if (Compact.on) 0.85f else 0.7f
+        val cx = (left + right) / 2f; val cy = top + (viewSize.height - top) / 2f
+        if (readable && fitZ < minRead) {
+            val r = layout.nodes.firstOrNull { it.depth == 0 }
+            val fx = r?.cx ?: b.center.x; val fy = r?.cy ?: b.center.y
+            zoom = minRead
+            // RTL: start from the right-hand side of the map (where reading starts) when the root still fits on
+            // screen, else centre on the root. The rest is one pan / D-pad press away.
+            val alignRight = right - margin / 2 - b.right * minRead
+            val rootX = fx * minRead + alignRight
+            val px = if (rootX > left + margin) alignRight else cx - fx * minRead
+            pan = Offset(px, cy - fy * minRead)
+        } else {
+            zoom = fitZ
+            pan = Offset(cx - b.center.x * fitZ, cy - b.center.y * fitZ)
+        }
     }
-    LaunchedEffect(viewSize, layout) { if (!fitted && viewSize.width > 0) { fit(); fitted = true } }
+    LaunchedEffect(viewSize, layout, ctrlW) { if (!fitted && viewSize.width > 0 && ctrlW > 0) { fit(readable = true); fitted = true } }
 
-    Box(modifier) {
+    // Zoom controls sit in their own strip under the map (they used to float over it and hide bubbles).
+    Column(modifier) {
+    Box(Modifier.weight(1f).fillMaxWidth()) {
         Canvas(
             Modifier.fillMaxSize()
-                .background(Brush.radialGradient(listOf(accent.copy(alpha = if (dark) 0.14f else 0.08f), cs.background)))
+                .clipToBounds() // a zoomed / panned map must never draw over the header and the view chips
+                .background(ir.moalem28.app.ui.components.compactBrush(Brush.radialGradient(listOf(accent.copy(alpha = if (dark) 0.14f else 0.08f), cs.background)), accent.copy(alpha = if (dark) 0.14f else 0.08f)))
                 .onSizeChanged { viewSize = it }
+                // Keypad phones: the map takes D-pad focus; arrows pan by a quarter screen.
+                .onPreviewKeyEvent { e ->
+                    if (e.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    val sx = viewSize.width * 0.25f; val sy = viewSize.height * 0.25f
+                    when (e.key) {
+                        androidx.compose.ui.input.key.Key.DirectionLeft -> { pan += Offset(sx, 0f); true }
+                        androidx.compose.ui.input.key.Key.DirectionRight -> { pan -= Offset(sx, 0f); true }
+                        androidx.compose.ui.input.key.Key.DirectionUp -> { pan += Offset(0f, sy); true }
+                        androidx.compose.ui.input.key.Key.DirectionDown -> { pan -= Offset(0f, sy); true }
+                        else -> false
+                    }
+                }
+                .focusRing(RoundedCornerShape(4.dp))
+                .focusable()
                 .semantics { contentDescription = "نقشه ذهنی: ${root.t}. برای فهرست قابل‌خواندن، «نمای فهرستی» را بزن." }
                 .pointerInput(radial) {
                     detectTransformGestures { centroid, p, z, _ ->
@@ -313,17 +362,22 @@ private fun MindCanvas(root: MindNode, accent: Color, radial: Boolean, icon: Ima
                 }
             }
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalIconButton(onClick = { val c = Offset(viewSize.width / 2f, viewSize.height / 2f); val nz = (zoom * 1.25f).coerceAtMost(4f); pan = c - (c - pan) * (nz / zoom); zoom = nz }) { Icon(Icons.Rounded.Add, "بزرگ‌نمایی") }
-            FilledTonalIconButton(onClick = { val c = Offset(viewSize.width / 2f, viewSize.height / 2f); val nz = (zoom / 1.25f).coerceAtLeast(0.15f); pan = c - (c - pan) * (nz / zoom); zoom = nz }) { Icon(Icons.Rounded.Remove, "کوچک‌نمایی") }
-            FilledTonalIconButton(onClick = { fit() }) { Icon(Icons.Rounded.CenterFocusStrong, "نمای کامل") }
-            FilledTonalIconButton(onClick = { if (!exporting) { exporting = true; exportScope.launch { try { exportMap(ctx, layout, colors, painter, density, root.t, cs.background) } finally { exporting = false } } } }) { Icon(Icons.Rounded.Share, "ذخیره و اشتراک تصویر نقشه") }
-        }
         Text(
-            "دو انگشت: بزرگ‌نمایی و جابه‌جایی • روی شاخه بزن تا جمع/باز شود",
-            Modifier.align(Alignment.TopCenter).padding(6.dp).clip(CircleShape).background(cs.surface.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 3.dp),
+            if (Compact.on) "جهت‌ها: جابه‌جایی • + و −: بزرگ‌نمایی" else "دو انگشت: بزرگ‌نمایی و جابه‌جایی • روی شاخه بزن تا جمع/باز شود",
+            Modifier.align(Alignment.TopCenter).onSizeChanged { hintH = it.height }.padding(if (Compact.on) 2.dp else 6.dp).clip(CircleShape).background(cs.surface.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 3.dp),
             style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant,
         )
+    }
+        Row(
+            Modifier.fillMaxWidth().onSizeChanged { ctrlW = it.height.coerceAtLeast(1) }
+                .padding(horizontal = 8.dp, vertical = if (Compact.on) 2.dp else 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (Compact.on) 6.dp else 12.dp, Alignment.CenterHorizontally),
+        ) {
+            FilledTonalIconButton(modifier = if (Compact.on) Modifier.size(34.dp) else Modifier, onClick = { val c = Offset(viewSize.width / 2f, viewSize.height / 2f); val nz = (zoom * 1.25f).coerceAtMost(4f); pan = c - (c - pan) * (nz / zoom); zoom = nz }) { Icon(Icons.Rounded.Add, "بزرگ‌نمایی") }
+            FilledTonalIconButton(modifier = if (Compact.on) Modifier.size(34.dp) else Modifier, onClick = { val c = Offset(viewSize.width / 2f, viewSize.height / 2f); val nz = (zoom / 1.25f).coerceAtLeast(0.15f); pan = c - (c - pan) * (nz / zoom); zoom = nz }) { Icon(Icons.Rounded.Remove, "کوچک‌نمایی") }
+            FilledTonalIconButton(modifier = if (Compact.on) Modifier.size(34.dp) else Modifier, onClick = { fit() }) { Icon(Icons.Rounded.CenterFocusStrong, "نمای کامل") }
+            FilledTonalIconButton(modifier = if (Compact.on) Modifier.size(34.dp) else Modifier, onClick = { if (!exporting) { exporting = true; exportScope.launch { try { exportMap(ctx, layout, colors, painter, density, root.t, cs.background) } finally { exporting = false } } } }) { Icon(Icons.Rounded.Share, "ذخیره و اشتراک تصویر نقشه") }
+        }
     }
 }
 
@@ -684,12 +738,14 @@ private fun MindOutline(root: MindNode, accent: Color, modifier: Modifier) {
             val anim = if (Motion.reduce) Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null) else Modifier.animateItem()
             Row(
                 anim.contentWidth()
-                    .padding(start = (12 + 18 * row.depth).dp, end = 12.dp, top = 3.dp, bottom = 3.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .padding(start = if (Compact.on) (4 + 10 * row.depth).dp else (12 + 18 * row.depth).dp, end = if (Compact.on) 4.dp else 12.dp, top = if (Compact.on) 2.dp else 3.dp, bottom = if (Compact.on) 2.dp else 3.dp)
+                    .focusRing(RoundedCornerShape(if (Compact.on) 8.dp else 14.dp))
+                    .clip(RoundedCornerShape(if (Compact.on) 8.dp else 14.dp))
                     .background(shade)
                     .border(1.dp, col.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
-                    .clickable(enabled = row.hasKids) { open = if (isOpen) open - row.path else open + row.path }
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    // Every row takes D-pad focus (so a keypad can walk the whole outline); rows with children fold.
+                    .then(if (row.hasKids) Modifier.clickable { open = if (isOpen) open - row.path else open + row.path } else Modifier.focusable())
+                    .padding(horizontal = if (Compact.on) 6.dp else 10.dp, vertical = if (Compact.on) 5.dp else 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(10.dp).clip(CircleShape).background(col))
