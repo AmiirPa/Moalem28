@@ -1,0 +1,360 @@
+{
+ "codes": [
+  {
+   "title": "تراز در Word",
+   "code": "«L چپ (Left)، R راست (Right)، E وسطِ cEnter، J دوطرفه (Justify)»",
+   "explain": "Ctrl + L چپ‌چین، Ctrl + R راست‌چین، Ctrl + E وسط‌چین، Ctrl + J تراز دوطرفه. دام: Ctrl + E جست‌وجو نیست؛ جست‌وجو Ctrl + F و جایگزینی Ctrl + H است.",
+   "kind": "سرواژه",
+   "keys": [
+    [
+     "L",
+     "Ctrl + L چپ‌چین"
+    ],
+    [
+     "R",
+     "Ctrl + R راست‌چین"
+    ],
+    [
+     "cEnter",
+     "Ctrl + E وسط‌چین"
+    ],
+    [
+     "J",
+     "Ctrl + J دوطرفه"
+    ]
+   ],
+   "emoji": "↔️"
+  },
+  {
+   "title": "سه شکست با Enter",
+   "code": "«شیفت خط را می‌شکند، کنترل صفحه را، هر دو با هم ستون را»",
+   "explain": "Shift + Enter شکست خط (Line Break)، Ctrl + Enter شکست صفحه، Ctrl + Shift + Enter شکست ستون. برای تغییر جهت فقط یک صفحه Section Break لازم است نه Page Break.",
+   "kind": "قافیه/شعر",
+   "keys": [
+    [
+     "شیفت",
+     "Shift + Enter = خط"
+    ],
+    [
+     "کنترل",
+     "Ctrl + Enter = صفحه"
+    ],
+    [
+     "هر دو",
+     "Ctrl + Shift + Enter = ستون"
+    ]
+   ],
+   "emoji": "⏎"
+  },
+  {
+   "title": "کتابدارِ References",
+   "code": "«کتابدارِ References: فهرست مطالب، پاورقی پای صفحه، پی‌نوشت تهِ کتاب، Caption زیر عکس»",
+   "explain": "در زبانه References: Table of Contents (فقط از عنوان‌های دارای سبک Heading)، Footnote پایین همان صفحه، Endnote پایان سند، Caption و Citation. Bookmark در Insert است.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "فهرست مطالب",
+     "Table of Contents از Heading"
+    ],
+    [
+     "پاورقی پای صفحه",
+     "Footnote"
+    ],
+    [
+     "پی‌نوشت تهِ کتاب",
+     "Endnote"
+    ],
+    [
+     "Caption",
+     "عنوان تصویر و جدول"
+    ]
+   ],
+   "emoji": "📚"
+  },
+  {
+   "title": "Mail Merge: یک نامه، سی ولی",
+   "code": "«یک قالبِ ثابت + یک لیستِ اکسل + جاهای خالیِ نام = سی دعوت‌نامه»",
+   "explain": "ادغام پستی در زبانه Mailings سه جزء دارد: سند اصلی (متن مشترک)، منبع داده (Excel یا Access) و فیلدهای ادغام (جاهایی که از منبع پر می‌شوند).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "قالبِ ثابت",
+     "Main Document"
+    ],
+    [
+     "لیستِ اکسل",
+     "Data Source"
+    ],
+    [
+     "جاهای خالیِ نام",
+     "Merge Fields"
+    ]
+   ],
+   "emoji": "✉️"
+  },
+  {
+   "title": "Page Break یا Section Break",
+   "code": "«Page Break فقط ورق می‌زند؛ Section Break دیوار می‌کشد تا آن طرف حاشیه و جهت دیگری باشد»",
+   "explain": "Section Break سند را به بخش‌هایی با حاشیه، جهت، ستون یا سرصفحه متفاوت تقسیم می‌کند (مثلاً یک صفحه افقی میان صفحه‌های عمودی).",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "ورق می‌زند",
+     "Page Break = صفحه بعد"
+    ],
+    [
+     "دیوار می‌کشد",
+     "Section Break = بخش مستقل"
+    ]
+   ],
+   "emoji": "🧱"
+  },
+  {
+   "title": "میانبرهای خاص Word",
+   "code": "«متن از هفت‌خوانِ غلط‌یابی (F7) می‌گذرد؛ آخرِ کار با آخرین کلیدِ ردیف (F12) «با نام دیگر» ذخیره می‌شود؛ linK با K؛ Find روی F است و جایگزینی دو خانه آن‌طرف‌تر روی H»",
+   "explain": "F7 غلط‌یابی املایی و دستوری (مثل گذشتن رستم از هفت‌خوان)؛ F12 آخرین کلید ردیف F است و Save As (ذخیره با نام، محل یا قالب دیگر) هم کار آخر است؛ Ctrl + K درج Hyperlink (K حرف آخر linK)؛ Ctrl + F جست‌وجو و Ctrl + H جایگزینی (H روی همان ردیف، دو کلید بعد از F). Shift + F12 ذخیره و Ctrl + F12 باز کردن است.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "هفت‌خوانِ غلط‌یابی",
+     "F7 = Spelling & Grammar"
+    ],
+    [
+     "آخرین کلید ردیف F",
+     "F12 = Save As"
+    ],
+    [
+     "linK با K",
+     "Ctrl + K = Hyperlink"
+    ],
+    [
+     "Find روی F",
+     "Ctrl + F = جست‌وجو"
+    ],
+    [
+     "دو خانه آن‌طرف‌تر روی H",
+     "Ctrl + H = Replace"
+    ]
+   ],
+   "emoji": "⌨️"
+  },
+  {
+   "title": "پاورقی و پی‌نوشت با صفحه‌کلید",
+   "code": "«F برای Footnote (پای صفحه)، D برای enD (ته سند)؛ هر دو با Ctrl + Alt»",
+   "explain": "Ctrl + Alt + F پاورقی (Footnote) را پایین همان صفحه درج می‌کند و Ctrl + Alt + D پی‌نوشت (Endnote) را در پایان سند یا بخش. هر دو در زبانه References هستند.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "F = Footnote",
+     "Ctrl + Alt + F پاورقی"
+    ],
+    [
+     "D = enD",
+     "Ctrl + Alt + D پی‌نوشت"
+    ]
+   ],
+   "emoji": "🦶"
+  },
+  {
+   "title": "فاصله خطوط",
+   "code": "«یک یعنی تک، دو یعنی دوتایی، پنج یعنی یک‌ونیم (۱٫۵)»",
+   "explain": "Ctrl + 1 فاصله خطوط تکی، Ctrl + 2 دوتایی و Ctrl + 5 فاصله ۱٫۵ خط. (عدد ۵ همان ۰٫۵ اضافه در ۱٫۵ است.)",
+   "kind": "عدد-تصویر",
+   "keys": [
+    [
+     "یک",
+     "Ctrl + 1 = تکی"
+    ],
+    [
+     "دو",
+     "Ctrl + 2 = دوتایی"
+    ],
+    [
+     "پنج",
+     "Ctrl + 5 = ۱٫۵"
+    ]
+   ],
+   "emoji": "📏"
+  },
+  {
+   "title": "x یا m در پسوند",
+   "code": "«x یعنی خالی از ماکرو، m یعنی ماکرو دارد؛ t در dot یعنی الگو (Template)»",
+   "explain": "‎.docx سند بدون ماکرو (پیش‌فرض از 2007)، ‎.docm سند دارای ماکرو، ‎.dotx الگو، ‎.dotm الگوی دارای ماکرو، ‎.doc و ‎.dot قالب‌های قدیمی Word 97 تا 2003.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "x",
+     "بدون ماکرو: docx، dotx"
+    ],
+    [
+     "m",
+     "دارای ماکرو: docm، dotm"
+    ],
+    [
+     "dot",
+     "الگو (Template)"
+    ]
+   ],
+   "emoji": "📄"
+  },
+  {
+   "title": "چهار نوع Section Break",
+   "code": "«بخش تازه یا از صفحه بعد شروع می‌شود، یا همین‌جا ادامه دارد، یا منتظر صفحه زوج می‌ماند، یا صفحه فرد»",
+   "explain": "Next Page از صفحه بعد، Continuous در همان صفحه (برای تغییر تعداد ستون‌ها)، Even Page از صفحه زوج بعدی و Odd Page از صفحه فرد بعدی. مسیر: Layout ← Breaks.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "صفحه بعد",
+     "Next Page"
+    ],
+    [
+     "همین‌جا ادامه",
+     "Continuous"
+    ],
+    [
+     "صفحه زوج",
+     "Even Page"
+    ],
+    [
+     "صفحه فرد",
+     "Odd Page"
+    ]
+   ],
+   "emoji": "📑"
+  }
+ ],
+ "mindmap": {
+  "t": "واژه‌پرداز Word",
+  "e": "📝",
+  "c": [
+   {
+    "t": "زبانه‌ها",
+    "e": "🎛️",
+    "c": [
+     {
+      "t": "Home: قالب و Styles"
+     },
+     {
+      "t": "Insert: جدول، Bookmark"
+     },
+     {
+      "t": "Layout: حاشیه و جهت"
+     },
+     {
+      "t": "References و Mailings"
+     },
+     {
+      "t": "Review: Track Changes"
+     }
+    ]
+   },
+   {
+    "t": "قالب‌بندی",
+    "e": "🎨",
+    "c": [
+     {
+      "t": "نویسه",
+      "c": [
+       {
+        "t": "Ctrl + B، I، U"
+       }
+      ]
+     },
+     {
+      "t": "پاراگراف",
+      "c": [
+       {
+        "t": "Ctrl + L، E، R، J"
+       }
+      ]
+     },
+     {
+      "t": "Format Painter"
+     },
+     {
+      "t": "Styles"
+     }
+    ]
+   },
+   {
+    "t": "ارجاع‌ها",
+    "e": "📚",
+    "c": [
+     {
+      "t": "فهرست مطالب خودکار"
+     },
+     {
+      "t": "Footnote: پایین صفحه"
+     },
+     {
+      "t": "Endnote: پایان سند"
+     },
+     {
+      "t": "Caption"
+     }
+    ]
+   },
+   {
+    "t": "شکست‌ها",
+    "e": "⏎",
+    "c": [
+     {
+      "t": "Shift + Enter: خط"
+     },
+     {
+      "t": "Ctrl + Enter: صفحه"
+     },
+     {
+      "t": "Section Break"
+     }
+    ]
+   },
+   {
+    "t": "Mail Merge",
+    "e": "✉️",
+    "c": [
+     {
+      "t": "سند اصلی"
+     },
+     {
+      "t": "منبع داده"
+     },
+     {
+      "t": "فیلدهای ادغام"
+     }
+    ]
+   },
+   {
+    "t": "جدول و تصویر",
+    "e": "🖼️",
+    "c": [
+     {
+      "t": "Merge و Split Cells"
+     },
+     {
+      "t": "Tab در آخرین سلول"
+     },
+     {
+      "t": "Text Wrapping"
+     }
+    ]
+   },
+   {
+    "t": "ذخیره",
+    "e": "💾",
+    "c": [
+     {
+      "t": "Save"
+     },
+     {
+      "t": "Save As: F12"
+     },
+     {
+      "t": "الگو: dotx"
+     }
+    ]
+   }
+  ]
+ },
+ "body": "Word واژه‌پرداز مجموعه Office است. پرتکرارترین سؤال‌ها: **زبانه هر فرمان**، **میانبرها**، شکست‌ها، پاورقی، فهرست مطالب و ادغام پستی.\n\n### زبانه‌های اصلی (Ribbon)\n\n| زبانه | کارهای مهم |\n| File | ذخیره، Save As، چاپ، باز کردن، گزینه‌ها (Options) |\n| Home | قلم، اندازه، پررنگ و کج، تراز، فاصله خطوط، Styles، Find و Replace، Format Painter، تنظیم Tabs |\n| Insert (اشیا) | جدول، تصویر، شکل (Shapes)، نمودار، Text Box، WordArt، Symbol، معادله (Equation) |\n| Insert (صفحه و پیوند) | سرصفحه و پاصفحه، شماره صفحه، Page Break، **Hyperlink**، **Bookmark** |\n| Design (2013 به بعد) | Page Borders (کادر دور صفحه) و تم سند |\n| Layout (در 2007 و 2010: Page Layout) | حاشیه (Margins)، جهت صفحه (Orientation)، اندازه کاغذ، ستون‌ها، Breaks |\n| References | **فهرست مطالب**، پاورقی و پی‌نوشت، **Caption**، Citation |\n| Mailings | **Mail Merge** (ادغام پستی)، پاکت و برچسب |\n| Review | غلط‌یاب (Spelling & Grammar)، **Track Changes**، **Comment**، شمارش کلمات |\n| View | نماهای سند، بزرگ‌نمایی، خط‌کش |\n\n- **Page Borders** در Word 2007 و 2010 در زبانه Page Layout (گروه Page Background) و از 2013 به بعد در زبانه **Design** است.\n- **تنظیم Tab:** Home ← گروه Paragraph ← پنجره Paragraph ← دکمه Tabs.\n\n> Bookmark در زبانه Insert و برای ارجاع درونی است؛ در کلید استثنایی ۱۴۰۴ «Tools - سفارشی‌سازی» آمده که غلط است (کلید آموزگاری ۱۴۰۴ درست است).\n> فهرست مطالب در زبانه References است (نه Insert) و Mail Merge در زبانه Mailings.\n\n### کلیدهای دسترسی زبانه‌ها (Key Tips)\nبا زدن **Alt** (یا **F10**) روی هر زبانه یک حرف ظاهر می‌شود؛ Alt و سپس آن حرف، همان زبانه را باز می‌کند (طبق راهنمای میانبرهای Word در سایت مایکروسافت).\n\n| کلید | زبانه یا کار |\n| Alt، F | صفحه File (نمای Backstage) |\n| Alt، H | Home |\n| Alt، N | Insert |\n| Alt، G | Design (تم، رنگ‌ها و کادر صفحه) |\n| Alt، P | Layout (حاشیه، جهت صفحه، تورفتگی و فاصله) |\n| Alt، S | References (فهرست مطالب، پاورقی، فهرست منابع) |\n| Alt، M | Mailings (ادغام پستی، پاکت و برچسب) |\n| Alt، R | Review (غلط‌یابی، زبان، Track Changes) |\n| Alt، W | View (نماها، بزرگ‌نمایی، چند پنجره) |\n| Alt، Q | کادر جست‌وجو یا Tell Me |\n| Ctrl + F1 | باز و بسته کردن (جمع کردن) نوار Ribbon |\n| Shift + F10 | منوی میانبر (همان کلیک راست) |\n\n### قالب‌های فایل Word\nاز Word 2007 قالب پیش‌فرض بر پایه **XML** است. حرف آخر پسوند معنا دارد: **x** یعنی فایل XML **بدون ماکرو** و **m** یعنی فایل **دارای ماکرو** (VBA).\n\n| پسوند | نوع فایل |\n| ‎.docx | سند Word؛ **پیش‌فرض** از Word 2007 به بعد |\n| ‎.docm | سند دارای ماکرو (Macro-enabled) |\n| ‎.dotx | الگو (Template) |\n| ‎.dotm | الگوی دارای ماکرو |\n| ‎.doc | سند Word 97 تا 2003 (قالب دودویی قدیمی) |\n| ‎.dot | الگوی Word 97 تا 2003 |\n\n- فایل‌های با پسوند x (مثل docx) **نمی‌توانند** ماکرو VBA نگه دارند؛ فقط پسوندهای m (مثل docm) ماکرو دارند.\n- الگو (dotx) محتوا و تنظیماتی مثل سبک‌ها، چیدمان صفحه، AutoText و میانبرهای سفارشی را برای ساختن سندهای تازه نگه می‌دارد.\n\n### قالب‌بندی نویسه و پاراگراف\n\n| نوع قالب‌بندی | شامل |\n| نویسه | قلم، اندازه، رنگ، پررنگ، کج، زیرخط |\n| پاراگراف | تراز، تورفتگی، فاصله خطوط، فاصله قبل و بعد پاراگراف |\n\n| میانبر | کار |\n| Ctrl + B | پررنگ (Bold) |\n| Ctrl + I | کج یا مورب (Italic) |\n| Ctrl + U | زیرخط (Underline) |\n| Ctrl + L | چپ‌چین (Left) |\n| Ctrl + E | **وسط‌چین** (cEnter) |\n| Ctrl + R | راست‌چین (Right) |\n| Ctrl + J | تراز دوطرفه (Justify) |\n| Ctrl + ] و Ctrl + [ | بزرگ و کوچک کردن قلم به‌اندازه یک واحد |\n\n| میانبر قالب پاراگراف | کار |\n| Ctrl + M / Ctrl + Shift + M | تورفتگی پاراگراف / حذف تورفتگی |\n| Ctrl + T / Ctrl + Shift + T | تورفتگی آویزان (Hanging) / حذف آن |\n| Ctrl + Q | حذف قالب‌بندی پاراگراف |\n| Ctrl + 1 / Ctrl + 2 / Ctrl + 5 | فاصله خطوط تکی / دوتایی / ۱٫۵ |\n| Ctrl + Alt + 1، 2، 3 | سبک Heading 1، Heading 2، Heading 3 |\n| Ctrl + Shift + N | سبک Normal |\n| Ctrl + Shift + S | پنجره Apply Styles |\n\n| میانبر قالب نویسه | کار |\n| Ctrl + D یا Ctrl + Shift + F | پنجره Font (قلم) |\n| Ctrl + Shift + > / Ctrl + Shift + < | بزرگ / کوچک کردن اندازه قلم (پله‌ای) |\n| Shift + F3 | چرخش بین حروف بزرگ، کوچک و حرف اول بزرگ (Change Case) |\n| Ctrl + Shift + A | همه حروف بزرگ (All Caps) |\n| Ctrl + Shift + D | زیرخط دوتایی (Double Underline) |\n| Ctrl + Shift + W | زیرخط فقط زیر کلمه‌ها، نه فاصله‌ها |\n| Ctrl + Shift + K | Small Caps |\n| Ctrl + Shift + H | پنهان کردن متن انتخاب‌شده (Hidden) |\n| Ctrl + Spacebar | حذف قالب‌بندی دستی نویسه |\n| Ctrl + Shift + L | فهرست گلوله‌دار (Bullet) |\n| Ctrl + Shift + 8 | نمایش نویسه‌های چاپ‌نشدنی (¶)، با رقم ۸ بالای حروف نه صفحه‌کلید عددی |\n\n- **کپی قالب با صفحه‌کلید:** Ctrl + Alt + C قالب متن را کپی و Ctrl + Alt + V آن را روی متن انتخاب‌شده می‌چسباند (کار Format Painter).\n\n- **Format Painter** (قلم‌موی قالب‌بندی): **فقط قالب** یک متن را روی متن دیگر کپی می‌کند، نه خود متن.\n- با **دوبار کلیک** روی Format Painter می‌توان چند بار پیاپی از آن استفاده کرد.\n- **Styles (سبک‌ها):** مجموعه‌ای از قالب‌ها با یک نام (مثل Heading 1). تغییر یک سبک، همه متن‌های آن سبک را یک‌جا تغییر می‌دهد.\n\n| درج نویسه خاص | میانبر |\n| فاصله نشکن (Nonbreaking Space) | Ctrl + Shift + Spacebar |\n| خط تیره نشکن | Shift + Alt + منها |\n| علامت ® / ™ | Ctrl + Alt + R / Ctrl + Alt + T |\n| سه‌نقطه (…) | Ctrl + Alt + نقطه |\n| © | تایپ (C) پشت سر هم |\n\n> Ctrl + E در Word وسط‌چین است، نه جست‌وجو؛ جست‌وجو Ctrl + F و جایگزینی Ctrl + H است.\n> Format Painter فقط قالب را کپی می‌کند، نه متن را.\n\n### فهرست مطالب خودکار\n1. عنوان‌ها را با سبک‌های **Heading** بنویس.\n2. از زبانه **References ← Table of Contents** فهرست بساز.\n3. بعد از تغییر سند، با **Update Table** آن را به‌روز کن.\n\n- فهرست خودکار **فقط** از عنوان‌هایی ساخته می‌شود که سبک Heading دارند.\n- سبک‌های Heading 1 تا 3 را می‌توان با **Ctrl + Alt + 1، 2، 3** داد؛ پس فهرست مطالب از همین سطح‌ها ساخته می‌شود.\n- **Alt + Shift + O** یک مدخل فهرست مطالب را دستی علامت می‌زند و **Alt + Shift + X** یک مدخل نمایه (Index) را.\n\n### سرصفحه، پاصفحه، پاورقی و ارجاع‌ها\n\n| ابزار | جای قرار گرفتن | زبانه |\n| Header (سرصفحه) | بالای **هر** صفحه تکرار می‌شود | Insert |\n| Footer (پاصفحه) | پایین **هر** صفحه تکرار می‌شود (مثل شماره صفحه) | Insert |\n| Footnote (پاورقی) | پایین **همان صفحه** | References |\n| Endnote (پی‌نوشت) | **پایان سند** یا بخش | References |\n| Caption | عنوان و توضیح زیر یا بالای تصویر، جدول و نمودار | References |\n| Bookmark | نشانه برای **ارجاع درونی** و پرش به نقطه‌ای از سند | Insert (گروه Links) |\n| Comment | یادداشت یا بازخورد در حاشیه؛ متن را تغییر نمی‌دهد | Review |\n\n- در Word 2003، Footnote از منوی Insert ← Reference درج می‌شد.\n\n| میانبر ارجاع | کار |\n| Ctrl + Alt + F | درج پاورقی (Footnote) |\n| Ctrl + Alt + D | درج پی‌نوشت (Endnote) |\n| Alt + Shift + > / < | رفتن به پاورقی بعدی / قبلی |\n| Ctrl + Shift + F5 | پنجره Bookmark |\n| Ctrl + G یا F5 | پنجره Go To: رفتن به صفحه، Bookmark، پاورقی، جدول، Comment یا تصویر |\n\n### شکست‌ها (Breaks)\n\n| شکست | میانبر | کار |\n| Line Break (شکست خط) | **Shift + Enter** | رفتن به خط بعد **بدون** شروع پاراگراف تازه |\n| Page Break (شکست صفحه) | **Ctrl + Enter** | ادامه متن از صفحه بعد |\n| Column Break (شکست ستون) | **Ctrl + Shift + Enter** | ادامه متن از ستون بعد |\n| Section Break (شکست بخش) | از Layout ← Breaks | بخش‌هایی با حاشیه، جهت، ستون یا سرصفحه **متفاوت** |\n\n- **مثال Section Break:** یک صفحه **افقی** در میان صفحه‌های عمودی.\n\n| نوع Section Break (Layout ← Breaks) | بخش تازه از کجا شروع می‌شود |\n| Next Page | از **صفحه بعد** |\n| Continuous (پیوسته) | در **همان صفحه**؛ برای تغییر تعداد ستون‌ها بدون صفحه تازه |\n| Even Page | از صفحه **زوج** بعدی (پایان صفحه ۳ ← شروع از صفحه ۴) |\n| Odd Page | از صفحه **فرد** بعدی (پایان صفحه ۳ ← شروع از صفحه ۵) |\n\n- هر بخش می‌تواند ستون‌ها، سرصفحه و پاصفحه و کادر صفحه (Page Border) جداگانه داشته باشد.\n- Word نسخه وب می‌تواند Page Break بگذارد اما Section Break را نه.\n\n> برای تغییر جهت فقط یک صفحه، به Section Break نیاز داری، نه Page Break.\n> Shift + Enter شکست خط، Ctrl + Enter شکست صفحه و Ctrl + Shift + Enter شکست ستون است.\n\n### Track Changes، غلط‌یابی و AutoCorrect\n- **Track Changes** (زبانه Review): همه تغییرات را با رنگ نشان می‌دهد تا نویسنده آن‌ها را بپذیرد (**Accept**) یا رد کند (**Reject**).\n- **Spelling & Grammar** (زبانه Review، کلید **F7**): غلط‌یابی املایی و دستوری.\n- **AutoCorrect:** اصلاح **خودکار** واژه‌های غلط **هنگام تایپ**.\n- **میانبرها:** Ctrl + Shift + E روشن و خاموش کردن Track Changes؛ Ctrl + Alt + M درج Comment؛ Shift + F7 پنجره Thesaurus (واژه‌های هم‌معنا)؛ Alt + F7 رفتن به غلط املایی یا دستوری بعدی.\n- **زبان غلط‌یابی:** از زبانه Review ← Language (کلید Alt، R، U، L) زبان بررسی املای بخشی از متن تعیین می‌شود.\n\n### ادغام پستی (Mail Merge)\nبرای ساختن نامه، دعوت‌نامه یا کارنامه برای گیرندگان زیاد با یک متن ثابت (زبانه **Mailings**):\n\n| جزء | نقش |\n| سند اصلی (Main Document) | متن مشترک |\n| منبع داده (Data Source) | فهرست نام‌ها و مشخصات (مثلاً جدول Excel یا Access) |\n| فیلدهای ادغام (Merge Fields) | جاهایی از متن که از منبع داده پر می‌شوند |\n\n- **مثال کلاسی:** معلم برای ۳۰ ولی دانش‌آموز دعوت‌نامه جلسه می‌فرستد؛ متن یکی است و فقط نام دانش‌آموز و ولی از فایل Excel جایگزین می‌شود.\n\n| نوع سند ادغام پستی | توضیح |\n| Letters (نامه) | نامه با خطاب شخصی؛ هر نامه روی یک برگه جدا چاپ می‌شود |\n| E-mail Messages | هر گیرنده تنها نشانی خط To است و ایمیل از خود Word فرستاده می‌شود |\n| Envelopes (پاکت) | نام و نشانی از منبع داده روی پاکت |\n| Labels (برچسب) | برگه‌های برچسب پستی |\n| Directory (فهرست یا کاتالوگ) | همه اقلام منبع داده در یک سند؛ مثل فهرست دانش‌آموزان هر کلاس |\n\n- **منبع داده رایج:** کاربرگ Excel و فهرست مخاطبان Outlook؛ اگر منبعی نداری، می‌توانی همان‌جا در Word فهرست بسازی.\n- **ترتیب کار:** انتخاب نوع سند ← انتخاب گیرندگان (منبع داده) ← درج فیلدهای ادغام ← پیش‌نمایش ← پایان و ادغام.\n\n| میانبر ادغام پستی (زبانه Mailings با Alt + M) | کار |\n| Alt + Shift + K | پیش‌نمایش ادغام |\n| Alt + Shift + N | ادغام سند |\n| Alt + Shift + M | چاپ سند ادغام‌شده |\n| Alt + Shift + E | ویرایش منبع داده |\n| Alt + Shift + F | درج فیلد ادغام |\n\n### جدول در Word\n- درج از **Insert ← Table**.\n- ادغام سلول‌ها با **Merge Cells** و تقسیم با **Split Cells**.\n- در **آخرین سلول** جدول، کلید **Tab** یک سطر جدید می‌سازد.\n- **Convert Text to Table:** متن جداشده با Tab یا کاما به جدول تبدیل می‌شود.\n\n| کلید در جدول Word | کار |\n| Tab / Shift + Tab | رفتن به سلول بعد / قبل و انتخاب محتوای آن |\n| Alt + Home / Alt + End | اولین / آخرین سلول همان سطر |\n| Alt + Page Up / Alt + Page Down | اولین / آخرین سلول همان ستون |\n| Enter | پاراگراف تازه داخل همان سلول |\n| Ctrl + Tab | درج نویسه Tab داخل سلول (چون Tab تنها به سلول بعد می‌رود) |\n\n### چیدمان تصویر و متن (Text Wrapping)\n\n| گزینه | رفتار |\n| In Line with Text | تصویر مثل یک نویسه در همان خط متن |\n| Square | متن دور کادر مستطیلی تصویر می‌چرخد |\n| Tight / Through | متن به لبه‌های خود شکل نزدیک می‌شود |\n| Top and Bottom | متن فقط بالا و پایین تصویر |\n| Behind Text / In Front of Text | تصویر پشت یا روی متن |\n\n### میانبرهای خاص Word\n\n| میانبر | کار |\n| F7 | غلط‌یابی املایی و دستوری |\n| F12 | Save As |\n| Ctrl + F | جست‌وجو (پنجره Navigation) |\n| Ctrl + H | Find and Replace؛ جایگزینی متنی که چند بار تکرار شده |\n| Ctrl + K | درج پیوند (Hyperlink) |\n| Ctrl + Home / Ctrl + End | رفتن به ابتدای / انتهای سند |\n| Ctrl + پیکان چپ/راست | پرش کلمه‌به‌کلمه (در متن فارسی جهت پیکان برعکس دیده می‌شود) |\n\n### میانبرهای عمومی پرتکرار Word\n\n| میانبر | کار |\n| Ctrl + N / Ctrl + O | سند تازه / باز کردن سند |\n| Ctrl + S / Ctrl + W | ذخیره / بستن سند |\n| Ctrl + P / Ctrl + Alt + I | چاپ / پیش‌نمایش چاپ |\n| Ctrl + X / C / V | برش / کپی / چسباندن |\n| Ctrl + Shift + V | چسباندن فقط متن (بدون قالب) |\n| Ctrl + A | انتخاب همه سند |\n| Ctrl + Z / Ctrl + Y | واگرد (Undo) / انجام دوباره (Redo) |\n| Ctrl + Backspace / Ctrl + Delete | حذف یک کلمه به چپ / به راست |\n| Ctrl + Page Down / Ctrl + Page Up | بالای صفحه بعد / قبل |\n| Ctrl + پیکان بالا یا پایین | یک پاراگراف بالا یا پایین |\n| Ctrl + Plus / Ctrl + Minus / Ctrl + 0 | بزرگ‌نمایی / کوچک‌نمایی / بازگشت به ۱۰۰٪ |\n| Ctrl + Alt + S | تقسیم پنجره سند (Split) |\n| Esc | لغو فرمان |\n\n### کلیدهای تابعی (F1 تا F12) در Word\n\n| کلید | تنها | با Shift یا Ctrl یا Alt |\n| F1 | راهنما | Ctrl + F1 جمع و باز کردن Ribbon؛ Shift + F1 نمایش قالب‌بندی (Reveal Formatting) |\n| F2 | جابه‌جا کردن متن انتخاب‌شده | Shift + F2 کپی متن به جای دیگر |\n| F3 | — | Shift + F3 تغییر حالت حروف؛ Ctrl + F3 برش به Spike؛ Ctrl + Shift + F3 چسباندن Spike |\n| F4 | تکرار آخرین فرمان | Ctrl + F4 بستن سند؛ Alt + F4 بستن Word |\n| F5 | پنجره Go To | Shift + F5 رفتن به آخرین تغییر؛ Ctrl + Shift + F5 پنجره Bookmark |\n| F6 | جابه‌جایی بین سند، Ribbon، نوار وضعیت و پنل | Ctrl + F6 پنجره سند بعدی |\n| F7 | غلط‌یابی (Editor) | Shift + F7 Thesaurus؛ Alt + F7 غلط بعدی |\n| F8 | گسترش انتخاب | Shift + F8 کاهش انتخاب؛ Alt + F8 پنجره Macro |\n| F9 | به‌روزرسانی فیلدها | Shift + F9 نمایش کد فیلد؛ Ctrl + F9 درج فیلد خالی |\n| F10 | روشن و خاموش کردن Key Tips | Shift + F10 منوی میانبر |\n| F11 | رفتن به فیلد بعدی | Alt + F11 ویرایشگر VBA |\n| F12 | **Save As** | Shift + F12 ذخیره؛ Ctrl + F12 باز کردن؛ Ctrl + Shift + F12 چاپ |\n\n- **F8 پشت‌سرهم** انتخاب را پله‌پله بزرگ می‌کند: کلمه ← جمله ← پاراگراف ← بخش (Section) ← کل سند؛ Esc از حالت گسترش بیرون می‌آورد.\n- **Ctrl + Shift + F8** انتخاب ستونی (عمودی) متن است.\n- **Spike** (سیخ): با Ctrl + F3 چند تکه متن پشت‌سرهم بریده و جمع می‌شوند و با Ctrl + Shift + F3 یک‌جا چسبانده می‌شوند.\n- **فیلدها:** Alt + Shift + D تاریخ، Alt + Shift + T ساعت، Alt + Shift + P شماره صفحه درج می‌کند؛ F9 فیلد را به‌روز می‌کند.\n\n### نماهای سند (زبانه View)\n\n| نما | کاربرد |\n| Print Layout | نمای چاپی؛ **پیش‌فرض** |\n| Read Mode | خواندن |\n| Web Layout | نمایش مثل صفحه وب |\n| Outline | طرح کلی برای سازمان‌دهی عنوان‌ها |\n| Draft | پیش‌نویس؛ بدون نمایش سرصفحه و تصاویر شناور |\n\n| میانبر نما | نما |\n| Ctrl + Alt + P | Print Layout |\n| Ctrl + Alt + O | Outline |\n| Ctrl + Alt + N | Draft |\n| Alt، W، F | Read Mode (خروج با Esc) |\n\n- در نمای **Outline**، Alt + Shift + پیکان چپ یا راست سطح عنوان را بالا یا پایین می‌برد و Alt + Shift + 1 فقط عنوان‌های Heading 1 را نشان می‌دهد.\n\n### Save و Save As\n\n| فرمان | کار |\n| Save (Ctrl + S) | ذخیره با **همان** نام و محل؛ اولین ذخیره کادر Save As را باز می‌کند |\n| Save As (F12) | ذخیره با نام، محل یا **قالب دیگر** (مثلاً PDF یا ‎.doc) |\n| الگو (Template) | پسوند **‎.dotx** |\n\n### پرسش‌های پرتکرار همین درس\n\n| پرسش | پاسخ |\n| Ctrl + E در Word؟ | **وسط‌چین** |\n| میانبر جایگزینی (Replace)؟ | **Ctrl + H** |\n| پاورقی کجا قرار می‌گیرد؟ | **پایین همان صفحه** |\n| فهرست مطالب خودکار از کدام عنوان‌ها؟ | **عنوان‌هایی با سبک Heading** |\n| فهرست مطالب در کدام زبانه؟ | **References** |\n| Mail Merge در کدام زبانه؟ | **Mailings** |\n| افقی کردن فقط یک صفحه؟ | **Section Break** |\n\n### نکات تستی کامل\n\n| نکته | پاسخ درست / دام تستی |\n| زبانه File | Save، Save As، چاپ، باز کردن، Options |\n| زبانه Home | قلم، تراز، فاصله خطوط، Styles، Find و Replace، Format Painter، تنظیم Tabs |\n| زبانه Insert | جدول، تصویر، Shapes، نمودار، Header/Footer، شماره صفحه، Page Break، Hyperlink، Bookmark، Text Box، WordArt، Symbol، Equation |\n| زبانه Layout (در 2007 و 2010: Page Layout) | Margins، Orientation، اندازه کاغذ، ستون‌ها، Breaks |\n| زبانه References | فهرست مطالب، Footnote و Endnote، Caption، Citation |\n| زبانه Mailings | Mail Merge، پاکت و برچسب |\n| زبانه Review | Spelling & Grammar، Track Changes، Comment، شمارش کلمات |\n| زبانه View | نماهای سند، بزرگ‌نمایی، خط‌کش |\n| Page Borders | 2007 و 2010: Page Layout (گروه Page Background)؛ 2013 به بعد: Design |\n| تنظیم Tab | Home ← Paragraph ← پنجره Paragraph ← دکمه Tabs |\n| Bookmark | Insert (گروه Links)؛ ارجاع درونی؛ کلید استثنایی ۱۴۰۴ «Tools» زده که غلط است |\n| فهرست مطالب در کدام زبانه؟ | References (دام: Insert نیست) |\n| قالب‌بندی نویسه در برابر پاراگراف | نویسه: قلم، اندازه، رنگ، B/I/U؛ پاراگراف: تراز، تورفتگی، فاصله خطوط و پاراگراف |\n| Ctrl + B / I / U | پررنگ / کج / زیرخط |\n| Ctrl + L / E / R / J | چپ‌چین / وسط‌چین / راست‌چین / دوطرفه |\n| Ctrl + E در Word | وسط‌چین؛ دام: جست‌وجو Ctrl + F و جایگزینی Ctrl + H است |\n| Ctrl + ] و Ctrl + [ | بزرگ و کوچک کردن قلم یک واحد |\n| Format Painter | فقط قالب را کپی می‌کند، نه متن؛ دوبار کلیک برای استفاده چندباره |\n| Styles | مجموعه قالب با یک نام (Heading 1)؛ تغییر سبک همه متن‌های آن را یک‌جا عوض می‌کند |\n| فهرست مطالب خودکار | فقط از عنوان‌های دارای سبک Heading؛ References ← Table of Contents |\n| به‌روزرسانی فهرست مطالب | Update Table |\n| Header و Footer | بالا و پایین هر صفحه تکرار می‌شوند؛ زبانه Insert |\n| Footnote در برابر Endnote | Footnote پایین همان صفحه؛ Endnote پایان سند یا بخش؛ زبانه References |\n| Caption | عنوان زیر یا بالای تصویر، جدول و نمودار؛ References |\n| Comment | یادداشت در حاشیه؛ متن را تغییر نمی‌دهد؛ Review |\n| Footnote در Word 2003 | منوی Insert ← Reference |\n| Shift + Enter | شکست خط؛ خط بعد بدون پاراگراف تازه |\n| Ctrl + Enter | شکست صفحه (Page Break) |\n| Ctrl + Shift + Enter | شکست ستون |\n| Section Break | بخش با حاشیه، جهت، ستون یا سرصفحه متفاوت؛ از Layout ← Breaks |\n| افقی کردن فقط یک صفحه | Section Break (دام: Page Break کافی نیست) |\n| Track Changes | Review؛ تغییرات رنگی برای Accept یا Reject |\n| Spelling & Grammar | Review، کلید F7 |\n| AutoCorrect | اصلاح خودکار واژه غلط هنگام تایپ |\n| اجزای Mail Merge | سند اصلی (متن مشترک)، منبع داده (Excel یا Access)، فیلدهای ادغام |\n| کاربرد Mail Merge | نامه یا دعوت‌نامه با متن ثابت برای گیرندگان زیاد؛ زبانه Mailings |\n| درج جدول | Insert ← Table |\n| Merge Cells / Split Cells | ادغام سلول‌ها / تقسیم سلول |\n| Tab در آخرین سلول جدول | یک سطر جدید می‌سازد |\n| Convert Text to Table | متن جداشده با Tab یا کاما به جدول تبدیل می‌شود |\n| Text Wrapping: In Line with Text | تصویر مثل یک نویسه در همان خط |\n| Text Wrapping: Square / Tight / Top and Bottom | متن دور کادر / نزدیک لبه شکل / فقط بالا و پایین |\n| Behind Text / In Front of Text | تصویر پشت متن / روی متن |\n| F7 / F12 | غلط‌یابی / Save As |\n| Ctrl + H / Ctrl + K | Find and Replace / درج Hyperlink |\n| Ctrl + Home / Ctrl + End | ابتدای / انتهای سند |\n| Ctrl + پیکان چپ یا راست | پرش کلمه‌به‌کلمه (در متن فارسی جهت برعکس دیده می‌شود) |\n| نمای پیش‌فرض Word | Print Layout |\n| نماهای دیگر | Read Mode خواندن، Web Layout مثل وب، Outline طرح کلی، Draft بدون سرصفحه و تصویر شناور |\n| Save (Ctrl + S) در برابر Save As (F12) | Save همان نام و محل (اولین بار Save As باز می‌شود)؛ Save As نام، محل یا قالب دیگر (PDF، doc) |\n| پسوند الگوی Word | ‎.dotx |\n| Alt، F / Alt، H / Alt، N | File / Home / Insert |\n| Alt، G / Alt، P | Design / Layout |\n| Alt، S / Alt، M / Alt، R / Alt، W | References / Mailings / Review / View |\n| Alt، Q | کادر جست‌وجو یا Tell Me |\n| نمایش Key Tips | Alt یا F10 |\n| Ctrl + F1 | جمع و باز کردن Ribbon |\n| Shift + F10 | منوی میانبر (کلیک راست) |\n| پسوند پیش‌فرض Word 2007 به بعد | ‎.docx (XML)؛ Word 97 تا 2003: ‎.doc |\n| ‎.docm / ‎.dotm | سند دارای ماکرو / الگوی دارای ماکرو |\n| ‎.dot | الگوی Word 97 تا 2003 (الگوی جدید dotx) |\n| حرف x و m در پسوند | x بدون ماکرو؛ m دارای ماکرو VBA |\n| Ctrl + M / Ctrl + Shift + M | تورفتگی / حذف تورفتگی پاراگراف |\n| Ctrl + T | تورفتگی آویزان (Hanging Indent) |\n| Ctrl + Q | حذف قالب‌بندی پاراگراف |\n| Ctrl + 1 / Ctrl + 2 / Ctrl + 5 | فاصله خطوط تکی / دوتایی / ۱٫۵ |\n| Ctrl + Alt + 1، 2، 3 | سبک‌های Heading 1، 2، 3 |\n| Ctrl + Shift + N | سبک Normal |\n| Ctrl + D | پنجره Font (همچنین Ctrl + Shift + F) |\n| Shift + F3 | تغییر حالت حروف (بزرگ، کوچک، حرف اول بزرگ) |\n| Ctrl + Shift + A | همه حروف بزرگ |\n| Ctrl + Shift + D / Ctrl + Shift + W | زیرخط دوتایی / زیرخط فقط زیر کلمه‌ها |\n| Ctrl + Shift + > و < | بزرگ و کوچک کردن پله‌ای اندازه قلم |\n| Ctrl + Spacebar | حذف قالب‌بندی دستی نویسه |\n| Ctrl + Shift + L | فهرست گلوله‌دار |\n| Ctrl + Shift + 8 | نمایش نویسه‌های چاپ‌نشدنی (¶) |\n| Ctrl + Alt + C / Ctrl + Alt + V | کپی قالب / چسباندن قالب (Format Painter با صفحه‌کلید) |\n| فاصله نشکن | Ctrl + Shift + Spacebar |\n| Ctrl + Alt + R / Ctrl + Alt + T | ® / ™ |\n| Ctrl + Alt + F / Ctrl + Alt + D | درج Footnote / درج Endnote |\n| Alt + Shift + O / Alt + Shift + X | علامت‌گذاری مدخل فهرست مطالب / مدخل نمایه |\n| Ctrl + G یا F5 | Go To: صفحه، Bookmark، پاورقی، جدول، Comment |\n| Ctrl + Shift + F5 | پنجره Bookmark |\n| انواع Section Break | Next Page، Continuous، Even Page، Odd Page |\n| Continuous Section Break | بخش تازه در همان صفحه؛ تغییر تعداد ستون بدون صفحه تازه |\n| Odd Page پس از صفحه ۳ | بخش تازه از صفحه ۵ (Even Page: صفحه ۴) |\n| Ctrl + Shift + E | روشن و خاموش کردن Track Changes |\n| Ctrl + Alt + M | درج Comment |\n| Shift + F7 / Alt + F7 | Thesaurus (هم‌معناها) / غلط بعدی |\n| انواع سند Mail Merge | Letters، E-mail Messages، Envelopes، Labels، Directory |\n| Directory در Mail Merge | همه اقلام منبع داده در یک سند (کاتالوگ) |\n| منبع داده رایج Mail Merge | Excel و مخاطبان Outlook؛ یا فهرست ساخته‌شده در Word |\n| Alt + Shift + K / N / F (Mailings) | پیش‌نمایش ادغام / ادغام / درج فیلد ادغام |\n| Tab / Shift + Tab در جدول | سلول بعد / قبل |\n| Ctrl + Tab در سلول جدول | درج نویسه Tab (Tab تنها به سلول بعد می‌رود) |\n| Enter در سلول جدول | پاراگراف تازه در همان سلول |\n| Alt + Home / Alt + End در جدول | اولین / آخرین سلول سطر |\n| Ctrl + N / Ctrl + O / Ctrl + W | سند تازه / باز کردن / بستن سند |\n| Ctrl + Shift + V | چسباندن فقط متن |\n| Ctrl + Z / Ctrl + Y | Undo / Redo |\n| Ctrl + Alt + I | پیش‌نمایش چاپ |\n| Ctrl + 0 | بازگشت بزرگ‌نمایی به ۱۰۰٪ |\n| F4 در Word | تکرار آخرین فرمان (Ctrl + F4 بستن سند، Alt + F4 بستن Word) |\n| Shift + F5 | رفتن به آخرین تغییر |\n| F8 پشت‌سرهم | گسترش انتخاب: کلمه، جمله، پاراگراف، بخش، کل سند |\n| Alt + F8 / Alt + F11 | پنجره Macro / ویرایشگر VBA |\n| F9 / Shift + F9 / Ctrl + F9 | به‌روزرسانی فیلد / نمایش کد فیلد / فیلد خالی |\n| Shift + F12 / Ctrl + F12 | ذخیره (Save) / باز کردن (Open) |\n| Ctrl + F3 / Ctrl + Shift + F3 | برش به Spike / چسباندن همه محتوای Spike |\n| Alt + Shift + D / T / P | درج فیلد تاریخ / ساعت / شماره صفحه |\n| Ctrl + Alt + P / O / N | نمای Print Layout / Outline / Draft |\n| Read Mode | Alt، W، F؛ خروج با Esc |\n\n### جمع‌بندی در یک نگاه\n\n| موضوع | نکته کلیدی |\n| زبانه‌ها | Insert: جدول، Bookmark، Hyperlink؛ References: فهرست، پاورقی، Caption؛ Review: غلط‌یاب، Track Changes، Comment |\n| تراز | Ctrl + L، E، R، J |\n| نویسه | Ctrl + B، I، U |\n| Format Painter و Styles | فقط قالب را کپی می‌کند؛ تغییر سبک همه متن‌های آن را عوض می‌کند |\n| فهرست مطالب | از سبک Heading؛ References؛ Update Table |\n| پاورقی و پی‌نوشت | Footnote پایین همان صفحه، Endnote پایان سند |\n| شکست‌ها | Shift + Enter خط، Ctrl + Enter صفحه، Ctrl + Shift + Enter ستون، Section Break بخش |\n| Mail Merge | سند اصلی + منبع داده + فیلدهای ادغام؛ Mailings |\n| جدول | Merge و Split Cells؛ Tab در آخرین سلول = سطر جدید |\n| میانبرها | F7 غلط‌یابی، F12 Save As، Ctrl + H جایگزینی، Ctrl + K پیوند |\n| نماها | Print Layout پیش‌فرض؛ Draft بدون سرصفحه |\n| ذخیره | Save همان فایل؛ Save As نام یا قالب دیگر؛ الگو dotx |\n"
+}

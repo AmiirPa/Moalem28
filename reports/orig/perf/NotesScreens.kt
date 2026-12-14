@@ -1,0 +1,774 @@
+package ir.moalem28.app.ui.screens
+
+import ir.moalem28.app.data.Sharing
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Close
+import ir.moalem28.app.ui.components.Motion
+import ir.moalem28.app.ui.components.ShareBadge
+import ir.moalem28.app.ui.components.SlidingTabs
+import ir.moalem28.app.ui.components.smoothSize
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.tween
+
+import android.net.Uri
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import ir.moalem28.app.data.AppViewModel
+import ir.moalem28.app.data.Content
+import ir.moalem28.app.data.Lesson
+import ir.moalem28.app.data.Mnemonic
+import ir.moalem28.app.data.UserState
+import ir.moalem28.app.ui.components.AdaptiveGrid
+import ir.moalem28.app.ui.components.AppChip
+import ir.moalem28.app.ui.components.AssetImage
+import ir.moalem28.app.ui.components.FancyCard
+import ir.moalem28.app.ui.components.HeroHeader
+import ir.moalem28.app.ui.components.IconBadge
+import ir.moalem28.app.ui.components.MindMapView
+import ir.moalem28.app.ui.components.Pill
+import ir.moalem28.app.ui.components.ScreenList
+import ir.moalem28.app.ui.components.SectionTitle
+import ir.moalem28.app.ui.components.SmoothBar
+import ir.moalem28.app.ui.components.Vivid
+import ir.moalem28.app.ui.components.WrapRow
+import ir.moalem28.app.ui.components.centered
+import ir.moalem28.app.ui.components.entryAnim
+import ir.moalem28.app.ui.components.fa
+import ir.moalem28.app.ui.components.lerpColor
+import ir.moalem28.app.ui.components.pressable
+import ir.moalem28.app.ui.go
+import ir.moalem28.app.ui.components.EmptyState
+import ir.moalem28.app.ui.components.subjectIcon
+import androidx.compose.material3.ButtonDefaults
+import ir.moalem28.app.ui.theme.LocalReadPrefs
+import ir.moalem28.app.ui.theme.currentHighlight
+import ir.moalem28.app.ui.theme.isDark
+import ir.moalem28.app.ui.theme.readableOn
+import ir.moalem28.app.ui.theme.subjectColor
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlin.math.max
+
+fun quizRoute(key: String, n: Int) = "quizrun/${Uri.encode(key)}/$n"
+
+/** All subjects that have notes, grouped by domain, as an adaptive grid of colourful tiles. */
+@Composable
+fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val q = ir.moalem28.app.data.normFa(query).lowercase()
+    // Full-text search over every lesson (titles first), run off the main thread: the notes are several MB.
+    val hits by androidx.compose.runtime.produceState<List<NoteHit>?>(null, q, c) {
+        if (q.length < 2) { value = null; return@produceState }
+        kotlinx.coroutines.delay(250) // debounce typing
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { searchNotes(c, q) }
+    }
+    ScreenList(
+        title = "درسنامه‌ها",
+        subtitle = "${c.notes.size.fa()} درس • ${c.notes.sumOf { it.lessons.size }.fa()} فصل",
+        header = {
+            if (c.notes.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                androidx.compose.material3.OutlinedTextField(
+                    value = query, onValueChange = { query = it }, singleLine = true,
+                    leadingIcon = { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.primary) },
+                    trailingIcon = { if (query.isNotEmpty()) androidx.compose.material3.IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, "پاک کردن جست‌وجو") } },
+                    placeholder = { Text("جست‌وجو در درسنامه‌ها", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = MaterialTheme.colorScheme.onBackground, unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
+                        focusedBorderColor = MaterialTheme.colorScheme.onBackground, unfocusedBorderColor = MaterialTheme.colorScheme.outline, cursorColor = MaterialTheme.colorScheme.onBackground,
+                    ),
+                )
+            }
+        },
+    ) {
+        val h = hits
+        if (q.length >= 2) {
+            if (h == null) item(key = "s_wait") { Text("در حال جست‌وجو…", Modifier.padding(20.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            else if (h.isEmpty()) item(key = "s_none") { EmptyState(Icons.Rounded.Search, "چیزی پیدا نشد", "کلمه دیگری را امتحان کن.") }
+            else {
+                item(key = "s_head") { SectionTitle("${h.size.fa()} نتیجه" + if (h.size >= SEARCH_LIMIT) " (اولین‌ها)" else "") }
+                h.forEach { hit ->
+                    item(key = "s_${hit.subjectId}_${hit.index}") {
+                        val col = subjectColor(hit.subjectId)
+                        FancyCard(onClick = { nav.go("lesson/${hit.subjectId}/${hit.index}") }, accent = col) {
+                            Text(hit.title.fa(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                            Text(hit.subject.fa(), style = MaterialTheme.typography.labelMedium, color = col)
+                            if (hit.snippet.isNotBlank()) Text(hit.snippet.fa(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
+                        }
+                    }
+                }
+            }
+            return@ScreenList
+        }
+        c.domainsFor(st.jobId).forEach { d ->
+            val subs = d.subjects.filter { c.notesFor(it.id) != null }
+            if (subs.isNotEmpty()) {
+                val head = when (d.id) { "general" -> "عمومی (همه رشته‌ها)"; "shared" -> "تخصصی مشترک"; else -> "تخصصی ${c.job(st.jobId)?.title ?: ""}" }
+                item(key = "h_${d.id}") { SectionTitle(head) }
+                item(key = "g_${d.id}") {
+                    AdaptiveGrid(subs.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp), spacing = 10.dp, maxColumns = 3) { i ->
+                        val s = subs[i]
+                        val n = c.notesFor(s.id)!!
+                        val col = subjectColor(s.id)
+                        val read = n.lessons.count { it.id in st.planDone }
+                        val codes = n.lessons.sumOf { it.codes.size }
+                        SubjectTile(
+                            title = s.title, color = col, icon = subjectIcon(s.id),
+                            line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
+                            progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
+                            share = Sharing.of(c, s.id),
+                        ) { nav.go("notes/${s.id}") }
+                    }
+                }
+            }
+        }
+        if (c.notes.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "درسنامه‌ای بارگذاری نشده است", "با به‌روزرسانی برنامه، درسنامه‌ها اضافه می‌شوند.") }
+    }
+}
+
+private const val SEARCH_LIMIT = 60
+
+private data class NoteHit(val subjectId: String, val subject: String, val index: Int, val title: String, val snippet: String, val inTitle: Boolean)
+
+/**
+ * Lessons whose title or text contains [q] (already normalised + lowercased); title matches first.
+ * Checks for cancellation per lesson: a search made stale by the next keystroke stops instead of
+ * finishing a full pass over several MB of notes (searches used to pile up on the CPU while typing).
+ */
+private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
+    val out = ArrayList<NoteHit>()
+    for (n in c.notes) {
+        val subj = c.subject(n.subjectId)?.title ?: n.title
+        n.lessons.forEachIndexed { i, l ->
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            val inTitle = ir.moalem28.app.data.normFa(l.title).lowercase().contains(q)
+            val body = ir.moalem28.app.data.normFa(l.body).lowercase() // same string for match and snippet
+            val at = body.indexOf(q)
+            if (inTitle || at >= 0) {
+                val snippet = if (at < 0) "" else {
+                    val a = (at - 60).coerceAtLeast(0); val b = (at + q.length + 90).coerceAtMost(body.length)
+                    (if (a > 0) "…" else "") + body.substring(a, b).replace(Regex("[#*_>|`]+"), " ").replace(Regex("\\s+"), " ").trim() + (if (b < body.length) "…" else "")
+                }
+                out += NoteHit(n.subjectId, subj, i, l.title, snippet, inTitle)
+            }
+        }
+    }
+    return out.sortedByDescending { it.inTitle }.take(SEARCH_LIMIT)
+}
+
+/** Colourful subject tile used in grids: icon, title, a line of info and a progress bar. */
+@Composable
+fun SubjectTile(title: String, color: Color, line: String, progress: Float?, icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Rounded.MenuBook, share: ir.moalem28.app.data.SubjectShare? = null, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        Modifier.fillMaxSize().entryAnim().pressable(onClick).clip(shape)
+            .background(cs.surfaceContainerLow)
+            .background(Brush.linearGradient(listOf(color.copy(alpha = if (cs.isDark) 0.32f else 0.20f), color.copy(alpha = 0.04f))))
+            .border(1.dp, color.copy(alpha = 0.35f), shape)
+            .padding(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(icon, color, 42.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title.fa(), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall)
+                Text(line.fa(), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                if (share != null && share.label.isNotBlank()) ShareBadge(share, Modifier.padding(top = 4.dp))
+            }
+        }
+        if (progress != null) {
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(10.dp))
+            SmoothBar(progress, color = color, height = 7.dp)
+        }
+    }
+}
+
+@Composable
+fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostController) {
+    val n = c.notesFor(id)
+    val title = c.subject(id)?.title ?: n?.title ?: ""
+    val col = subjectColor(id)
+    val poolSize = remember(id) { c.subjectPoolSize(id) }
+    val codes = n?.lessons?.sumOf { it.codes.size } ?: 0
+    ScreenList(title = "درسنامه $title", subtitle = n?.summary?.let { ir.moalem28.app.ui.components.plainOf(it) }?.let { if (it.length > 140) it.take(140) + "…" else it }?.fa() ?: "", onBack = { nav.popBackStack() }, tint = col,
+        trailing = { IconBadge(subjectIcon(id), col, 40.dp) }, header = {
+        Spacer(Modifier.height(10.dp))
+        WrapRow {
+            if (poolSize > 0) Button(onClick = { nav.go("quizset/$id") }, colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) { Icon(Icons.Rounded.Quiz, null); Spacer(Modifier.width(6.dp)); Text("تست درس (${poolSize.fa()})") }
+            if (codes > 0) OutlinedButton(onClick = { nav.go("codes/$id") }) { Icon(Icons.Rounded.AutoAwesome, null, tint = col); Spacer(Modifier.width(6.dp)); Text("همه کدینگ‌ها (${codes.fa()})") }
+        }
+    }) {
+        if (n == null || n.lessons.isEmpty()) { item { EmptyState(Icons.Rounded.MenuBook, "برای این درس هنوز درسنامه نیست", "", col) }; return@ScreenList }
+        // A long or structured summary also gets its own tidy card (the subtitle only shows its start).
+        if (n.summary.length > 140 || n.summary.contains('\n')) item(key = "summary") {
+            FancyCard(accent = col) { ir.moalem28.app.ui.components.FactSheet(n.summary, col, style = MaterialTheme.typography.bodySmall) }
+        }
+        items(n.lessons.withIndex().toList(), key = { "${it.index}:${it.value.id}" }) { (i, l) ->
+            val done = l.id in st.planDone
+            FancyCard(onClick = { nav.go("lesson/$id/$i") }, accent = col) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(34.dp).clip(CircleShape).background(if (done) col else col.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {
+                        if (done) Icon(Icons.Rounded.CheckCircle, null, tint = readableOn(col), modifier = Modifier.size(20.dp))
+                        else Text((i + 1).fa(), color = col, fontWeight = FontWeight.Black)
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(l.title.fa(), fontWeight = FontWeight.Bold)
+                        val tags = listOfNotNull(
+                            if (l.codes.isNotEmpty()) "${l.codes.size.fa()} کدینگ" else null,
+                            if (l.hasMindmap) "مایند مپ" else null,
+                        )
+                        if (tags.isNotEmpty()) Text(tags.joinToString(" • "), style = MaterialTheme.typography.labelSmall, color = col)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Every mnemonic of a subject, grouped by lesson: illustrated flip cards as a list or a swipeable deck. */
+@Composable
+fun SubjectCodesScreen(c: Content, id: String, nav: NavHostController) {
+    val n = c.notesFor(id)
+    val title = c.subject(id)?.title ?: n?.title ?: ""
+    val col = subjectColor(id)
+    val withCodes = n?.lessons?.withIndex()?.filter { it.value.codes.isNotEmpty() }.orEmpty()
+    var pager by rememberSaveable { mutableStateOf(false) }
+    var reveal by rememberSaveable { mutableStateOf(true) }
+    ScreenList(title = "همه کدینگ‌ها", subtitle = "$title • ${withCodes.sumOf { it.value.codes.size }.fa()} کد", onBack = { nav.popBackStack() }, tint = col) {
+        if (withCodes.isEmpty()) { item { EmptyState(Icons.Rounded.AutoAwesome, "برای این درس هنوز کدینگی ثبت نشده است", "کدهای حفظی هر فصل به‌مرور اضافه می‌شوند.", col) }; return@ScreenList }
+        item(key = "modebar") { CodesModeBar(pager, { pager = it }, reveal, { reveal = it }, col) }
+        if (pager) {
+            item(key = "deck") {
+                val all = remember(id) { withCodes.flatMap { (i, l) -> l.codes.map { m -> "فصل ${(i + 1)}: ${l.title}" to m } } }
+                CodesPager(all, col, "s_$id")
+            }
+            return@ScreenList
+        }
+        withCodes.forEach { (i, l) ->
+            item(key = "t_${l.id}_$i") {
+                Row(
+                    Modifier.fillMaxWidth().clickable { nav.go("lessonm/$id/$i/1") }.padding(end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SectionTitle("فصل ${(i + 1).fa()}: ${l.title}", Modifier.weight(1f), color = col)
+                    Text("باز کردن فصل", style = MaterialTheme.typography.labelMedium, color = col, modifier = Modifier.padding(top = 12.dp))
+                }
+            }
+            items(l.codes.withIndex().toList(), key = { "c_${l.id}_$i" + "_" + it.index }) { (k, m) ->
+                RichCodeCard(m, lerpColor(col, Vivid[(i + k) % Vivid.size], 0.22f), stateKey = "c_${l.id}_${i}_$k", startRevealed = reveal)
+            }
+        }
+    }
+}
+
+private enum class LessonMode(val label: String) { NOTES("درسنامه"), CODES("کدینگ"), MAP("مایند مپ") }
+
+private fun Lesson.modes(): List<LessonMode> = buildList {
+    add(LessonMode.NOTES)
+    if (codes.isNotEmpty()) add(LessonMode.CODES)
+    if (hasMindmap) add(LessonMode.MAP)
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: Int, nav: NavHostController, initialMode: Int = 0) {
+    val n = c.notesFor(id)
+    if (n == null || n.lessons.isEmpty()) { NotFoundScreen(nav, "این درسنامه پیدا نشد"); return }
+    val pager = rememberPagerState(initialPage = idx.coerceIn(0, n.lessons.size - 1)) { n.lessons.size }
+    val scope = rememberCoroutineScope()
+    val cur = n.lessons[pager.currentPage]
+    val col = subjectColor(id)
+    var modeIdx by rememberSaveable { mutableIntStateOf(initialMode.coerceIn(0, 2)) }
+    val wanted = LessonMode.entries[modeIdx]
+    val curModes = cur.modes()
+    val mode = if (wanted in curModes) wanted else LessonMode.NOTES
+    var codesPager by rememberSaveable { mutableStateOf(false) }
+    var codesReveal by rememberSaveable { mutableStateOf(true) }
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).navigationBarsPadding()) {
+        HeroHeader(
+            title = cur.title.fa(),
+            subtitle = "${c.subject(id)?.title ?: n.title} • فصل ${(pager.currentPage + 1).fa()} از ${n.lessons.size.fa()}",
+            onBack = { nav.popBackStack() },
+            tint = col,
+            trailing = { IconButton(onClick = { nav.go("settings") }) { Icon(Icons.Rounded.TextFields, "تنظیم متن", tint = col) } },
+        ) {
+            Spacer(Modifier.height(6.dp))
+            SmoothBar((pager.currentPage + 1f) / n.lessons.size, color = col)
+            if (curModes.size > 1) {
+                Spacer(Modifier.height(10.dp))
+                // Segmented tabs with a sliding indicator (درسنامه / کدینگ / مایند مپ).
+                SlidingTabs(
+                    labels = curModes.map { it.label },
+                    icons = curModes.map { m -> when (m) { LessonMode.NOTES -> Icons.Rounded.MenuBook; LessonMode.CODES -> Icons.Rounded.AutoAwesome; LessonMode.MAP -> Icons.Rounded.AccountTree } },
+                    selected = curModes.indexOf(mode).coerceAtLeast(0), color = col,
+                ) { i -> modeIdx = curModes[i].ordinal }
+            }
+        }
+        HorizontalPager(
+            state = pager, modifier = Modifier.weight(1f).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+            // Index in the key: a duplicated lesson id in notes.json must not crash the pager ("key already used").
+            beyondViewportPageCount = 1, key = { "$it:" + n.lessons[it].id },
+            userScrollEnabled = mode != LessonMode.MAP && !(mode == LessonMode.CODES && codesPager),
+        ) { page ->
+            val l = n.lessons[page]
+            val pm = if (wanted in l.modes()) wanted else LessonMode.NOTES
+            AnimatedContent(
+                pm, label = "mode",
+                transitionSpec = {
+                    if (Motion.reduce) fadeIn(tween(100)) togetherWith fadeOut(tween(80))
+                    else {
+                        // RTL: a tab further along (to the left) slides in from the left.
+                        val fwd = targetState.ordinal > initialState.ordinal
+                        (slideInHorizontally(tween(320)) { w -> if (fwd) -w / 5 else w / 5 } + fadeIn(tween(260))) togetherWith
+                            (slideOutHorizontally(tween(260)) { w -> if (fwd) w / 5 else -w / 5 } + fadeOut(tween(180)))
+                    }
+                },
+            ) { m ->
+                when (m) {
+                    LessonMode.MAP -> MindMapView(l.mindmap!!, col, Modifier.fillMaxSize(), icon = subjectIcon(id))
+                    LessonMode.CODES -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = 28.dp)) {
+                        centered {
+                            item { Text("کدهای حفظی این فصل؛ اول از خودت بپرس «یادت هست؟»، بعد کارت را برگردان.", Modifier.padding(horizontal = 20.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            item { CodesModeBar(codesPager, { codesPager = it }, codesReveal, { codesReveal = it }, col) }
+                            if (codesPager) item { CodesPager(l.codes.map { "" to it }, col, "l_${l.id}_$page") }
+                            else items(l.codes.size) { k -> RichCodeCard(l.codes[k], lerpColor(col, Vivid[k % Vivid.size], 0.22f), stateKey = "l_${l.id}_${page}_$k", startRevealed = codesReveal) }
+                        }
+                    }
+                    LessonMode.NOTES -> LessonNotes(c, st, vm, id, page, l, n.lessons.size, col, nav) { target -> scope.launch { pager.animateScrollToPage(target) } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonNotes(
+    c: Content, st: UserState, vm: AppViewModel, id: String, page: Int, l: Lesson, count: Int, col: Color,
+    nav: NavHostController, goTo: (Int) -> Unit,
+) {
+    val blocks = remember(l.id, l.body) { parseBlocks(l.body) }
+    val lid = l.id.ifBlank { "${id}_$page" }
+    val lessonQs = remember(lid) { c.lessonPool(lid).size }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 6.dp, bottom = 28.dp)) {
+        centered {
+            items(blocks.size) { i -> androidx.compose.runtime.CompositionLocalProvider(LocalLessonAccent provides col) { RenderBlock(blocks[i]) } }
+            item {
+                val isDone = lid in st.planDone
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                        .background(if (isDone) col.copy(alpha = 0.20f) else col.copy(alpha = 0.09f))
+                        .border(1.dp, col.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
+                        .clickable { vm.markLesson(lid, !isDone) }.padding(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    androidx.compose.material3.Checkbox(checked = isDone, onCheckedChange = { vm.markLesson(lid, it) })
+                    Text(if (isDone) "این فصل را خواندم ✓ (مرورهایش در پلنر آمده)" else "این فصل را خواندم", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                }
+            }
+            item {
+                WrapRow(Modifier.padding(16.dp), spacing = 10.dp) {
+                    if (lessonQs > 0) Button(onClick = { nav.go(quizRoute("lesson:$lid", 0)) }, colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) {
+                        Icon(Icons.Rounded.Quiz, null); Spacer(Modifier.width(6.dp)); Text("تست این فصل (${lessonQs.fa()})")
+                    }
+                    if (page > 0) OutlinedButton(onClick = { goTo(page - 1) }) { Text("فصل قبل") }
+                    if (page < count - 1) OutlinedButton(onClick = { goTo(page + 1) }) { Text("فصل بعد") }
+                }
+            }
+            item { Text("برای رفتن به فصل بعد یا قبل، صفحه را به چپ و راست بکش.", Modifier.padding(horizontal = 22.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+}
+
+/** A colourful mnemonic card: what is memorised, the code (big, highlighted), and how it maps. */
+@Composable
+fun CodeCard(m: Mnemonic, color: Color) {
+    val cs = MaterialTheme.colorScheme
+    val c = if (cs.isDark) lerpColor(color, Color.White, 0.15f) else color
+    val mk = markStyle()
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        Modifier.padding(horizontal = 16.dp, vertical = 6.dp).entryAnim().fillMaxWidth().clip(shape)
+            .background(cs.surfaceContainerLow)
+            .background(Brush.linearGradient(listOf(c.copy(alpha = 0.16f), Color.Transparent)))
+            .border(1.5.dp, c.copy(alpha = 0.5f), shape).padding(14.dp),
+    ) {
+        if (m.title.isNotBlank()) Text(inline(m.title, mk), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = cs.onSurface)
+        Spacer(Modifier.height(8.dp))
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                .background(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.25f))))
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(m.code.fa(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = readableOn(c), textAlign = TextAlign.Center)
+        }
+        if (m.explain.isNotBlank()) {
+            Spacer(Modifier.height(8.dp))
+            Text(inline(m.explain, mk), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+        }
+    }
+}
+
+// ---------- tiny markdown subset renderer ----------
+sealed class MdBlock {
+    data class H(val text: String) : MdBlock()
+    data class P(val text: String) : MdBlock()
+    data class Li(val text: String) : MdBlock()
+    data class Quote(val text: String) : MdBlock()
+    data class Table(val rows: List<List<String>>) : MdBlock()
+}
+
+private val sepCell = Regex("^:?-{2,}:?$")
+
+/** Splits a `| a | b |` row into cells (tolerates missing outer pipes). */
+private fun tableCells(line: String): List<String> {
+    var t = line.trim()
+    if (t.startsWith("|")) t = t.substring(1)
+    if (t.endsWith("|")) t = t.dropLast(1)
+    return t.split("|").map { it.trim() }
+}
+
+fun parseBlocks(body: String): List<MdBlock> {
+    val out = mutableListOf<MdBlock>()
+    val lines = body.lines()
+    var i = 0
+    while (i < lines.size) {
+        val t = lines[i].trim()
+        when {
+            t.isEmpty() -> i++
+            t.startsWith("|") -> {
+                val rows = mutableListOf<List<String>>()
+                while (i < lines.size && lines[i].trim().startsWith("|")) {
+                    val cells = tableCells(lines[i])
+                    // skip any |---|:--:| separator row, wherever it appears
+                    if (!cells.filter { it.isNotEmpty() }.let { it.isNotEmpty() && it.all { c -> c.replace(" ", "").matches(sepCell) } }) rows.add(cells)
+                    i++
+                }
+                if (rows.isNotEmpty()) out.add(MdBlock.Table(rows))
+            }
+            t.startsWith("#") -> { out.add(MdBlock.H(t.trimStart('#').trim())); i++ }
+            t.startsWith("- ") || t.startsWith("* ") || t.startsWith("• ") -> { out.add(MdBlock.Li(t.substring(2).trim())); i++ }
+            t.matches(Regex("^[0-9۰-۹]+[.)]\\s.*")) -> { out.add(MdBlock.Li(t)); i++ }
+            t.startsWith(">") -> {
+                val q = mutableListOf<String>()
+                while (i < lines.size && lines[i].trim().startsWith(">")) { val x = lines[i].trim().trimStart('>').trim().removePrefix("نکته تستی:").trim(); if (x.isNotEmpty()) q.add(x); i++ }
+                out.add(MdBlock.Quote(q.joinToString("\n")))
+            }
+            else -> { out.add(MdBlock.P(t)); i++ }
+        }
+    }
+    return out
+}
+
+fun inline(text: String, mark: SpanStyle = SpanStyle(fontWeight = FontWeight.Bold)): AnnotatedString = buildAnnotatedString {
+    val parts = text.replace("<br>", "\n").replace("<br/>", "\n").fa().split("**")
+    parts.forEachIndexed { k, p -> if (k % 2 == 1) withStyle(mark) { append(p) } else append(p) }
+}
+
+/** Style for important (bold) spans, following the reader's highlight colour / underline settings. */
+@Composable
+fun markStyle(): SpanStyle {
+    val pr = LocalReadPrefs.current
+    val hl = currentHighlight()
+    return SpanStyle(
+        fontWeight = FontWeight.Black,
+        background = if (pr.highlight) hl.bg else Color.Unspecified,
+        color = if (pr.highlight) hl.fg else Color.Unspecified,
+        textDecoration = if (pr.underline) TextDecoration.Underline else null,
+    )
+}
+
+/** Accent of the subject being read (lesson headings, bullets, table header). */
+val LocalLessonAccent = androidx.compose.runtime.compositionLocalOf<Color?> { null }
+
+@Composable
+fun RenderBlock(b: MdBlock) {
+    val accent = LocalLessonAccent.current ?: MaterialTheme.colorScheme.primary
+    val cs = MaterialTheme.colorScheme
+    val pr = LocalReadPrefs.current
+    val mk = markStyle()
+    fun inline(t: String) = inline(t, mk)
+    val pad = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
+    when (b) {
+        is MdBlock.H -> Row(pad.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(width = 5.dp, height = 22.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(accent, lerpColor(accent, cs.secondary, 0.5f)))))
+            Spacer(Modifier.width(8.dp))
+            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = cs.onBackground, textAlign = pr.textAlign)
+        }
+        is MdBlock.P -> Text(inline(b.text), pad.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.25f)
+        is MdBlock.Li -> Row(pad) {
+            Text("•  ", color = accent, fontWeight = FontWeight.Black)
+            Text(inline(b.text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        }
+        is MdBlock.Quote -> {
+            val hl = currentHighlight()
+            val boxBg = if (pr.highlight) hl.soft else cs.primary.copy(alpha = 0.07f)
+            val stroke = if (pr.highlight) hl.stroke else cs.primary.copy(alpha = 0.5f)
+            val titleCol = if (!pr.highlight) cs.primary else if (cs.isDark) hl.stroke else lerpColor(hl.stroke, Color.Black, 0.35f)
+            Column(
+                Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                    .background(boxBg).border(1.5.dp, stroke, RoundedCornerShape(14.dp)).padding(12.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Lightbulb, null, tint = titleCol, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("نکته تستی", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = titleCol)
+                }
+                b.text.split("\n").forEach { line ->
+                    Row(Modifier.padding(top = 6.dp)) {
+                        Text("•  ", color = titleCol)
+                        Text(
+                            inline(line), Modifier.weight(1f), color = cs.onSurface,
+                            style = MaterialTheme.typography.bodyMedium.copy(textDecoration = if (pr.underline) TextDecoration.Underline else null, fontWeight = FontWeight.Medium),
+                        )
+                    }
+                }
+            }
+        }
+        is MdBlock.Table -> MdTableView(b.rows, mk)
+    }
+}
+
+/**
+ * Real grid table: bordered cells, styled header row, wrapping text, columns sized by content
+ * (with a minimum), equal heights per row, horizontal scroll when wider than the screen (RTL order kept).
+ */
+@Composable
+fun MdTableView(rows: List<List<String>>, mk: SpanStyle) {
+    if (rows.isEmpty()) return
+    val cs = MaterialTheme.colorScheme
+    val pr = LocalReadPrefs.current
+    val ncol = rows.maxOf { it.size }.coerceAtLeast(1)
+    val norm = remember(rows) { rows.map { r -> List(ncol) { r.getOrElse(it) { "" } } } }
+    // Same table look everywhere: primary-container header, surfaceContainer body, outlineVariant grid.
+    val head = cs.primaryContainer
+    val headFg = cs.onPrimaryContainer
+    val line = cs.outlineVariant
+    val zebra = cs.surfaceContainerHigh
+    val cellAlign = when (pr.align) { "center" -> TextAlign.Center; "left" -> TextAlign.Left; "right" -> TextAlign.Right; else -> TextAlign.Start }
+    val shape = RoundedCornerShape(14.dp)
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().smoothSize()) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val viewport = constraints.maxWidth
+            val scroll = rememberScrollState()
+            Column {
+                Box(Modifier.clip(shape).background(cs.surfaceContainer).border(1.dp, cs.outline.copy(alpha = 0.55f), shape).horizontalScroll(scroll)) {
+                    TableGrid(norm.size, ncol, viewport) {
+                        norm.forEachIndexed { r, row ->
+                            row.forEach { cell ->
+                                Box(
+                                    Modifier
+                                        .background(if (r == 0) head else if (r % 2 == 0) zebra else Color.Transparent)
+                                        .border(0.5.dp, line)
+                                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                                    contentAlignment = Alignment.CenterStart,
+                                ) {
+                                    Text(
+                                        if (r == 0) AnnotatedString(cell.replace("**", "").replace("<br>", "\n").fa()) else inline(cell, mk),
+                                        color = if (r == 0) headFg else cs.onSurface,
+                                        fontWeight = if (r == 0) FontWeight.Black else null,
+                                        style = MaterialTheme.typography.bodyMedium.copy(textAlign = if (r == 0) TextAlign.Center else cellAlign),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (scroll.maxValue > 0) Text(
+                    "جدول پهن است؛ برای دیدن ستون‌های دیگر آن را به چپ و راست بکش.",
+                    Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Lays out rows×cols cells. Column width = content width clamped to [min, cap]; if the
+ * preferred widths fit the viewport they are stretched to fill it, else shrunk towards the
+ * minimum (wrapping text), else kept at the minimum and the table scrolls. Each row takes the
+ * height of its tallest cell, and every cell in that row is given that height.
+ */
+@Composable
+private fun TableGrid(rows: Int, cols: Int, viewport: Int, content: @Composable () -> Unit) {
+    val d = LocalDensity.current
+    val minCol = with(d) { 64.dp.roundToPx() }
+    val cap = max(with(d) { 260.dp.roundToPx() }, (viewport * 0.75f).toInt())
+    Layout(content) { ms, _ ->
+        val pref = IntArray(cols); val mn = IntArray(cols)
+        for (r in 0 until rows) for (c in 0 until cols) {
+            val m = ms[r * cols + c]
+            pref[c] = max(pref[c], m.maxIntrinsicWidth(Constraints.Infinity))
+            mn[c] = max(mn[c], m.minIntrinsicWidth(Constraints.Infinity))
+        }
+        for (c in 0 until cols) { mn[c] = mn[c].coerceIn(minCol, cap); pref[c] = pref[c].coerceIn(mn[c], cap) }
+        val sumPref = pref.sum(); val sumMin = mn.sum()
+        val w = IntArray(cols)
+        when {
+            viewport <= 0 || viewport == Constraints.Infinity -> pref.copyInto(w)
+            sumPref <= viewport -> { val extra = viewport - sumPref; for (c in 0 until cols) w[c] = pref[c] + (extra.toLong() * pref[c] / sumPref).toInt() }
+            sumMin <= viewport -> {
+                val room = viewport - sumMin; val flex = (sumPref - sumMin).coerceAtLeast(1)
+                for (c in 0 until cols) w[c] = mn[c] + (room.toLong() * (pref[c] - mn[c]) / flex).toInt()
+            }
+            else -> mn.copyInto(w)
+        }
+        // give rounding leftovers to the last column so the grid fills the viewport exactly
+        if (viewport in 1 until Constraints.Infinity && w.sum() < viewport && sumMin <= viewport) w[cols - 1] += viewport - w.sum()
+        val rowH = IntArray(rows) { r -> (0 until cols).maxOf { c -> ms[r * cols + c].maxIntrinsicHeight(w[c]) } }
+        val ps = ms.mapIndexed { i, m -> m.measure(Constraints.fixed(w[i % cols], rowH[i / cols])) }
+        val totalW = w.sum(); val totalH = rowH.sum()
+        layout(totalW, totalH) {
+            var y = 0
+            for (r in 0 until rows) {
+                var x = 0
+                for (c in 0 until cols) { ps[r * cols + c].placeRelative(x, y); x += w[c] }
+                y += rowH[r]
+            }
+        }
+    }
+}
+
+// ---------- past exams ----------
+@Composable
+fun PastHomeScreen(c: Content, st: UserState, nav: NavHostController) {
+    val mine = c.past.filter { c.pastFits(st.jobId, it) }
+    val groups = mine.map { it.group.ifBlank { it.exam } }.distinct()
+    var selSaved by rememberSaveable { mutableStateOf("") }
+    // A saved group that no longer exists (content / job changed) falls back to «همه» instead of an empty list.
+    val sel = selSaved.takeIf { it in groups } ?: ""
+    val keyed = mine.sumOf { e -> e.questions.count { it.answer >= 0 } }
+    ScreenList(
+        title = "اصل سؤالات ادوار",
+        subtitle = "${c.job(st.jobId)?.title ?: ""} • ${mine.size.fa()} دفترچه • ${mine.sumOf { it.questions.size }.fa()} سؤال",
+        onBack = { nav.popBackStack() },
+        header = {
+            Spacer(Modifier.height(10.dp))
+            WrapRow {
+                AppChip(selected = sel == "", onClick = { selSaved = "" }, label = { Text("همه") })
+                groups.forEach { g -> AppChip(selected = sel == g, onClick = { selSaved = g }, label = { Text(g.fa()) }) }
+            }
+            Spacer(Modifier.height(8.dp))
+            if (keyed > 0) Button(onClick = { nav.go(quizRoute("pastall:${st.jobId}", 30)) }) { Icon(Icons.Rounded.PlayArrow, null); Text(" آزمون ترکیبی ۳۰ سؤالی از ادوار") }
+        },
+    ) {
+        if (mine.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "برای رشته تو هنوز دفترچه‌ای نیست", "دفترچه‌های ادوار به‌مرور اضافه می‌شوند.") }
+        item { Text("کلیدها غیررسمی و احتمالی‌اند.", Modifier.padding(horizontal = 22.dp, vertical = 2.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        val list = mine.filter { sel == "" || it.group.ifBlank { it.exam } == sel }
+        items(list, key = { it.id }) { e ->
+            val k = e.questions.count { it.answer >= 0 }
+            FancyCard(onClick = { nav.go("past/${e.id}") }, accent = ir.moalem28.app.ui.components.vividFor(e.group.ifBlank { e.exam })) {
+                Text("${e.exam} — ${e.year.fa()}", fontWeight = FontWeight.Black)
+                Text("${e.questions.size.fa()} سؤال • ${k.fa()} با کلید" + if (e.organizer.isNotBlank()) " • ${e.organizer}" else "", style = MaterialTheme.typography.labelMedium)
+            }
+        }
+    }
+}
+
+@Composable
+fun PastExamScreen(c: Content, id: String, nav: NavHostController) {
+    val e = c.pastExam(id) ?: run { NotFoundScreen(nav, "این دفترچه پیدا نشد"); return }
+    val bySub = e.questions.groupBy { it.subjectId }
+    ScreenList(title = "${e.exam} ${e.year.fa()}", subtitle = "${e.questions.size.fa()} سؤال" + if (e.organizer.isNotBlank()) " • ${e.organizer}" else "", onBack = { nav.popBackStack() }, header = {
+        Spacer(Modifier.height(10.dp))
+        Button(onClick = { nav.go(quizRoute("past:${e.id}", e.questions.size)) }) { Icon(Icons.Rounded.PlayArrow, null); Text(" شبیه‌ساز کل دفترچه") }
+    }) {
+        item { SectionTitle("تمرین درس‌به‌درس") }
+        items(bySub.entries.toList(), key = { it.key.ifBlank { "_" } }) { (sid, qs) ->
+            val title = c.subject(sid)?.title ?: qs.first().section.ifBlank { "سایر" }
+            val shared = c.domainOf(sid)?.title ?: ""
+            val sc = if (c.subject(sid) != null) subjectColor(sid) else MaterialTheme.colorScheme.primary
+            FancyCard(onClick = { nav.go(quizRoute("pastsec:${e.id}|$sid", qs.size)) }, accent = sc) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(subjectIcon(sid), sc, 34.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(title.fa(), fontWeight = FontWeight.Bold)
+                        if (shared.isNotBlank()) Text(shared.fa(), style = MaterialTheme.typography.labelSmall)
+                    }
+                    Pill("${qs.size.fa()} سؤال", sc)
+                }
+            }
+        }
+    }
+}

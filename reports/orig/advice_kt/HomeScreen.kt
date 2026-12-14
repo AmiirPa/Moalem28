@@ -1,0 +1,259 @@
+package ir.moalem28.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.rounded.WorkOutline
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import ir.moalem28.app.data.BlockKind
+import ir.moalem28.app.data.Content
+import ir.moalem28.app.data.Jalali
+import ir.moalem28.app.data.Planner
+import ir.moalem28.app.data.UserState
+import ir.moalem28.app.ui.components.FancyCard
+import ir.moalem28.app.ui.components.AdaptiveGrid
+import ir.moalem28.app.ui.components.EmptyState
+import ir.moalem28.app.ui.components.pressable
+import ir.moalem28.app.ui.theme.isDark
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.MenuBook
+import ir.moalem28.app.ui.components.IconBadge
+import ir.moalem28.app.ui.components.Pill
+import ir.moalem28.app.ui.components.ProgressRing
+import ir.moalem28.app.ui.components.ScreenList
+import ir.moalem28.app.ui.components.SectionTitle
+import ir.moalem28.app.ui.components.fa
+import ir.moalem28.app.ui.go
+import ir.moalem28.app.data.Sharing
+import ir.moalem28.app.ui.components.ShareBadge
+import ir.moalem28.app.ui.components.StaggerIndex
+import ir.moalem28.app.ui.components.animatedInt
+import ir.moalem28.app.ui.components.staggerIn
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+@Composable
+fun kindColor(k: BlockKind): Color {
+    val cs = MaterialTheme.colorScheme
+    return when (k) {
+        BlockKind.STUDY -> cs.primary
+        BlockKind.TEST -> cs.tertiary
+        BlockKind.REVIEW -> cs.secondary
+        BlockKind.SCHOOL -> ir.moalem28.app.ui.theme.harmony(3)
+        BlockKind.REST, BlockKind.LIFE -> cs.onSurfaceVariant
+        BlockKind.SLEEP -> ir.moalem28.app.ui.theme.harmony(7)
+    }
+}
+
+@Composable
+fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
+    val today = LocalDate.now()
+    val target = Jalali.parse(st.target)
+    val daysLeft = target?.let { ChronoUnit.DAYS.between(today, it).toInt() }
+    // Progress over the user's own path (general + shared + their job's domain), not over every job's topics,
+    // which could never reach 100٪.
+    val topicIds = remember(c, st.jobId) { c.domainsFor(st.jobId).flatMap { d -> d.subjects.flatMap { s -> s.topics.map { it.id } } }.toHashSet() }
+    val progress = if (topicIds.isEmpty()) 0f else st.done.count { it in topicIds }.toFloat() / topicIds.size
+    val job = c.job(st.jobId)
+    val dayIdx = Jalali.weekIndex(today)
+    val blocks = Planner.generate(dayIdx, st.schoolEnd, st.thursdaySchool, job)
+    val weekStart = today.minusDays(dayIdx.toLong())
+    val weekMinutes = (0..6).sumOf { st.dayMinutes[weekStart.plusDays(it.toLong()).toString()] ?: 0 }
+    val avgQuiz = if (st.quiz.isEmpty()) null else st.quiz.take(10).map { it.percent }.average()
+    val tip = if (c.tips.isEmpty()) "" else c.tips[today.dayOfYear % c.tips.size]
+
+    val cs = MaterialTheme.colorScheme
+    ScreenList(
+        title = if (st.name.isBlank()) "سلام" else "سلام ${st.name}",
+        subtitle = Jalali.format(today).fa(),
+    ) {
+        item {
+            FancyCard(accent = cs.primary) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    // Art only when there is room for it beside the text; the ring is always shown.
+                    val roomy = maxWidth >= 330.dp
+                    val ring = if (maxWidth < 260.dp) 64.dp else 76.dp
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (daysLeft != null && daysLeft >= 0) "${daysLeft.fa()} روز" else "—",
+                                style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black, color = cs.primary,
+                            )
+                            Text("تا آزمون (تخمینی ${st.target.fa()})", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                            Spacer(Modifier.height(8.dp))
+                            val wm = animatedInt(weekMinutes)
+                            val aq = animatedInt(avgQuiz?.toInt() ?: 0)
+                            Text("این هفته ${wm.fa()} دقیقه مطالعه" + (avgQuiz?.let { " • میانگین تست ${aq.fa()}٪" } ?: ""), style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (roomy) ir.moalem28.app.ui.components.BookArt(76.dp)
+                        Spacer(Modifier.width(6.dp))
+                        ProgressRing(progress, modifier = Modifier.size(ring), stroke = 7.dp) {
+                            Text("${animatedInt((progress * 100).toInt(), 1300).fa()}٪", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            val tiles = listOf(
+                Triple("درسنامه", Icons.Rounded.CollectionsBookmark, "notes"),
+                Triple("تست", Icons.Rounded.Quiz, "quiz"),
+                Triple("ادوار", Icons.Rounded.History, "past"),
+                Triple("تایمر", Icons.Rounded.Timer, "timer"),
+                Triple("برنامه", Icons.Rounded.CalendarMonth, "planner"),
+                Triple("دروس", Icons.Rounded.GridView, "domains"),
+                Triple("منابع", Icons.Rounded.MenuBook, "books"),
+                Triple("ظاهر", Icons.Rounded.Palette, "settings"),
+            )
+            AdaptiveGrid(tiles.size, minCell = 72.dp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp), spacing = 6.dp, maxColumns = 8) { i ->
+                val (l, ic, r) = tiles[i]
+                QuickTile(l, ic, ir.moalem28.app.ui.theme.harmony(i), Modifier.fillMaxWidth()) { nav.go(r) }
+            }
+        }
+        // «با مدرک روانشناسی در کدام رشته‌ها؟» — counts come from Job.psychEligible.
+        val psych = ir.moalem28.app.ui.screens.psychCounts(c)
+        val psychTotal = ir.moalem28.app.ui.screens.PsychGroups.sumOf { psych[it] ?: 0 }
+        if (psychTotal > 0) item(key = "psych") {
+            FancyCard(onClick = { nav.go("psych") }, accent = cs.tertiary) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(Icons.Rounded.Psychology, cs.tertiary, 38.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("با مدرک روانشناسی در کدام رشته‌ها می‌توانم شرکت کنم؟", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(
+                            ir.moalem28.app.ui.screens.PsychGroups.filter { (psych[it] ?: 0) > 0 }.joinToString(" • ") { "${(psych[it] ?: 0).fa()} ${it.label}" },
+                            style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+        val common = Sharing.commonToAll(c)
+        if (common.isNotEmpty()) {
+            item(key = "common_t") {
+                Row(Modifier.fillMaxWidth().padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SectionTitle("دروس مشترک همه رشته‌ها", Modifier.weight(1f), color = cs.primary)
+                    Text("همه دروس", style = MaterialTheme.typography.labelMedium, color = cs.primary, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 12.dp).clip(CircleShape).clickable { nav.go("domains") }.padding(horizontal = 8.dp, vertical = 4.dp))
+                }
+            }
+            item(key = "common_r") {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    common.forEachIndexed { i, s ->
+                        val sc = ir.moalem28.app.ui.theme.subjectColor(s.id)
+                        StaggerIndex(i) {
+                            Column(
+                                Modifier.width(118.dp).staggerIn().pressable(onClick = { nav.go("subject/${s.id}") }).clip(RoundedCornerShape(18.dp))
+                                    .background(cs.surfaceContainer)
+                                    .border(1.dp, cs.outlineVariant, RoundedCornerShape(18.dp))
+                                    .padding(10.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                IconBadge(ir.moalem28.app.ui.components.subjectIcon(s.id), sc, 38.dp)
+                                Spacer(Modifier.height(6.dp))
+                                Text(s.title.fa(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2, minLines = 2)
+                            }
+                        }
+                    }
+                }
+            }
+            item(key = "common_n") {
+                Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ShareBadge(Sharing.of(c, common.first().id))
+                    Spacer(Modifier.width(6.dp))
+                    Text("این ${common.size.fa()} درس در آزمون همه رشته‌ها می‌آید؛ اول این‌ها را محکم کن.", style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                }
+            }
+        }
+        item { SectionTitle("امروز، ${Jalali.dayNames[dayIdx]}") }
+        item {
+            FancyCard(onClick = { nav.go("planner") }, accent = cs.secondary) {
+                val study = blocks.filter { it.kind == BlockKind.STUDY || it.kind == BlockKind.TEST || it.kind == BlockKind.REVIEW }
+                if (study.isEmpty()) EmptyState(Icons.Rounded.CalendarMonth, "امروز برنامه مطالعه‌ای نداری", "برای تنظیم برنامه بزن.")
+                study.forEach { b ->
+                    Row(Modifier.padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(10.dp).clip(CircleShape).background(kindColor(b.kind)))
+                        Spacer(Modifier.width(8.dp))
+                        // Fixed time column: wraps onto two lines at large font scales instead of squeezing the title.
+                        Text(
+                            "${Planner.hhmm(b.start)}–${Planner.hhmm(b.end)}".fa(),
+                            style = MaterialTheme.typography.labelMedium, color = kindColor(b.kind), fontWeight = FontWeight.Bold,
+                            modifier = Modifier.width(92.dp),
+                        )
+                        Text(b.title.fa(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+        if (tip.isNotBlank()) item {
+            FancyCard(accent = cs.tertiary) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Lightbulb, null, tint = cs.tertiary, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("نکته امروز", style = MaterialTheme.typography.labelLarge, color = cs.tertiary, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(4.dp))
+                ir.moalem28.app.ui.components.FactSheet(tip, cs.tertiary)
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuickTile(label: String, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val c = color
+    Column(
+        modifier.fillMaxHeight().staggerIn().pressable(onClick).clip(RoundedCornerShape(18.dp))
+            .background(cs.surfaceContainer)
+            .border(1.dp, cs.outlineVariant, RoundedCornerShape(18.dp))
+            .padding(vertical = 12.dp, horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        IconBadge(icon, c)
+        Spacer(Modifier.height(6.dp))
+        Text(label.fa(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+    }
+}

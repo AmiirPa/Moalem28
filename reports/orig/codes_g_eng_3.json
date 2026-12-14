@@ -1,0 +1,374 @@
+{
+ "codes": [
+  {
+   "title": "کدام ضمیر موصولی؟",
+   "code": "«آدم‌ها هو، چیزها ویچ، مال‌ها هوز، جاها وِر، وقت‌ها وِن»",
+   "explain": "who برای انسان، which غیرانسان، whose مالکیت (بعدش اسم)، where مکان، when زمان؛ whom مفعولِ انسان (رسمی) و that برای هر دو در جمله محدودکننده.",
+   "kind": "قافیه/شعر",
+   "keys": [
+    [
+     "آدم‌ها هو",
+     "who"
+    ],
+    [
+     "چیزها ویچ",
+     "which"
+    ],
+    [
+     "مال‌ها هوز",
+     "whose"
+    ],
+    [
+     "جاها وِر",
+     "where"
+    ],
+    [
+     "وقت‌ها وِن",
+     "when"
+    ]
+   ],
+   "emoji": "👥"
+  },
+  {
+   "title": "دو دیوارِ that",
+   "code": "«کاما و حرف اضافه دو دیوارند؛ that پشتشان نمی‌ایستد»",
+   "explain": "بعد از کاما (جمله توضیحی) who/which: My father, who …؛ بعد از حرف اضافه which/whom: in which he lives. نکته: what = «آنچه» و اسم قبل ندارد.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "کاما",
+     ", who/which"
+    ],
+    [
+     "حرف اضافه",
+     "in which / to whom"
+    ],
+    [
+     "that",
+     "ممنوع در این دو جا"
+    ]
+   ],
+   "emoji": "🧱"
+  },
+  {
+   "title": "mustn't در برابر don't have to",
+   "code": "«ماسِنت = ممنوع (میم‌میم)، دونت هَو تو = دلبخواه (دال‌دال)»",
+   "explain": "mustn't با «م» مثل «ممنوع» (You mustn't smoke here)؛ don't have to با «د» مثل «دلبخواه» یعنی لازم نیست ولی ممنوع هم نیست.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "ماسِنت",
+     "mustn't = ممنوع"
+    ],
+    [
+     "دونت هَو تو",
+     "don't have to = لازم نیست"
+    ]
+   ],
+   "emoji": "⛔"
+  },
+  {
+   "title": "فعل‌هایی که ing می‌خواهند",
+   "code": "«از تمرین لذت می‌برم و ادامه می‌دهم تا تمامش کنم؛ از تنبلی دوری می‌کنم و به سختی‌اش اهمیت نمی‌دهم؛ پیشنهادش را در نظر می‌گیرم، انکارش نمی‌کنم و هرگز دست نمی‌کشم»",
+   "explain": "هر فعلِ این داستان یک فعلِ + ing است: لذت بردن enjoy، تمرین practice، ادامه دادن keep، تمام کردن finish، دوری کردن avoid، اهمیت دادن mind، پیشنهاد کردن suggest، در نظر گرفتن consider، انکار کردن deny، دست کشیدن give up. همه درباره کاری‌اند که «در جریان» است، پس ing. نکته تستی: بعد از هر حرف اضافه هم V-ing، حتی to در look forward to.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "لذت می‌برم",
+     "enjoy"
+    ],
+    [
+     "تمرین",
+     "practice"
+    ],
+    [
+     "ادامه می‌دهم",
+     "keep"
+    ],
+    [
+     "تمامش کنم",
+     "finish"
+    ],
+    [
+     "دوری می‌کنم",
+     "avoid"
+    ],
+    [
+     "اهمیت نمی‌دهم",
+     "mind"
+    ],
+    [
+     "پیشنهاد",
+     "suggest"
+    ],
+    [
+     "در نظر می‌گیرم",
+     "consider"
+    ],
+    [
+     "انکار",
+     "deny"
+    ],
+    [
+     "دست نمی‌کشم",
+     "give up"
+    ]
+   ],
+   "emoji": "🍦"
+  },
+  {
+   "title": "فعل‌هایی که to می‌خواهند",
+   "code": "«خواستم، امید داشتم، برنامه ریختم، تصمیم گرفتم، قول دادم، پذیرفتم، رد کردم، انتظار داشتم: همه رو به آینده‌اند، پس to»",
+   "explain": "want، hope، plan، decide، promise، agree، refuse، expect (و learn، manage، would like) + to + V؛ این فعل‌ها به کاری در آینده اشاره دارند.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "خواستم",
+     "want"
+    ],
+    [
+     "امید داشتم",
+     "hope"
+    ],
+    [
+     "برنامه ریختم",
+     "plan"
+    ],
+    [
+     "تصمیم گرفتم",
+     "decide"
+    ],
+    [
+     "قول دادم",
+     "promise"
+    ],
+    [
+     "پذیرفتم",
+     "agree"
+    ],
+    [
+     "رد کردم",
+     "refuse"
+    ],
+    [
+     "انتظار داشتم",
+     "expect"
+    ]
+   ],
+   "emoji": "🎯"
+  },
+  {
+   "title": "stop و remember با دو معنا",
+   "code": "«ing پشتِ سر است، to جلوی رو»",
+   "explain": "ing = کاری که قبلاً شده یا در جریان است: remember locking (یادم هست قفل کردم)، stopped smoking (ترک کرد)، tried turning it off (امتحانش کردم)، regret not helping (پشیمانم). to = کاری که بعد می‌آید: remember to lock، stopped to smoke (ایستاد تا بکشد)، try to learn (تلاش برای کار سخت)، regret to tell (اعلام رسمی خبر بد).",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "ing پشتِ سر",
+     "V-ing = کار انجام‌شده"
+    ],
+    [
+     "to جلوی رو",
+     "to + V = کار بعدی"
+    ],
+    [
+     "try / regret",
+     "ing = امتحان، پشیمانی از گذشته؛ to = تلاش، اعلام خبر"
+    ]
+   ],
+   "emoji": "↔️"
+  },
+  {
+   "title": "used to در برابر be used to",
+   "code": "«عادتِ رفته: used to + فعل ساده؛ عادتِ مانده (خو گرفته‌ام): am used to + ing»",
+   "explain": "used to + V = کاری که قبلاً می‌کردم و دیگر نمی‌کنم (She used to be a runner). be used to + اسم/V-ing = الان برایم عادی است (I'm used to speaking in public)؛ get used to = در حال عادت کردن. در دومی to حرف اضافه است، پس ing.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "عادتِ رفته",
+     "used to + V (گذشته‌ای که تمام شده)"
+    ],
+    [
+     "عادتِ مانده",
+     "be used to + V-ing / اسم"
+    ]
+   ],
+   "emoji": "🔁"
+  },
+  {
+   "title": "needn't have در برابر didn't need to",
+   "code": "«needn't have waited: منتظر ماندی و بیهوده بود؛ didn't need to: لازم نبود، همین»",
+   "explain": "needn't have + p.p. = کار انجام شد ولی لازم نبود (You needn't have waited for me). didn't need to = در گذشته لازم نبود (I didn't need to buy any books). needn't بدون don't منفی می‌شود.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "needn't have",
+     "کار انجام شد، بی‌فایده"
+    ],
+    [
+     "didn't need to",
+     "لازم نبود"
+    ]
+   ],
+   "emoji": "⌛"
+  }
+ ],
+ "mindmap": {
+  "t": "موصولی، وجهی، مصدر",
+  "e": "🔗",
+  "c": [
+   {
+    "t": "ضمایر موصولی",
+    "e": "👤",
+    "c": [
+     {
+      "t": "who و whom",
+      "c": [
+       {
+        "t": "انسان"
+       }
+      ]
+     },
+     {
+      "t": "which",
+      "c": [
+       {
+        "t": "غیرانسان"
+       }
+      ]
+     },
+     {
+      "t": "whose",
+      "c": [
+       {
+        "t": "مالکیت"
+       }
+      ]
+     },
+     {
+      "t": "where و when",
+      "c": [
+       {
+        "t": "مکان و زمان"
+       }
+      ]
+     },
+     {
+      "t": "محدودیت that",
+      "c": [
+       {
+        "t": "نه بعد از کاما"
+       },
+       {
+        "t": "نه بعد از حرف اضافه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "افعال وجهی",
+    "e": "🛠️",
+    "c": [
+     {
+      "t": "can و could"
+     },
+     {
+      "t": "may و might",
+      "c": [
+       {
+        "t": "احتمال"
+       }
+      ]
+     },
+     {
+      "t": "must و have to",
+      "c": [
+       {
+        "t": "mustn't ممنوع"
+       },
+       {
+        "t": "don't have to"
+       }
+      ]
+     },
+     {
+      "t": "should و ought to",
+      "c": [
+       {
+        "t": "توصیه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "وجهی + have + شکل سوم",
+    "e": "⏪",
+    "c": [
+     {
+      "t": "should have: افسوس"
+     },
+     {
+      "t": "must have: نتیجه‌گیری"
+     },
+     {
+      "t": "can't have: محال"
+     },
+     {
+      "t": "might have: شاید"
+     }
+    ]
+   },
+   {
+    "t": "ing یا to",
+    "e": "🔀",
+    "c": [
+     {
+      "t": "V-ing",
+      "c": [
+       {
+        "t": "enjoy، finish، avoid"
+       },
+       {
+        "t": "بعد از حرف اضافه"
+       }
+      ]
+     },
+     {
+      "t": "to + V",
+      "c": [
+       {
+        "t": "want، decide، hope"
+       }
+      ]
+     },
+     {
+      "t": "دو معنایی",
+      "c": [
+       {
+        "t": "stop، remember، forget"
+       }
+      ]
+     },
+     {
+      "t": "make و let بی to"
+     }
+    ]
+   },
+   {
+    "t": "too و enough",
+    "e": "📐",
+    "c": [
+     {
+      "t": "too + صفت + to"
+     },
+     {
+      "t": "صفت + enough"
+     }
+    ]
+   }
+  ]
+ },
+ "body": "این درس سه مبحث را پوشش می‌دهد: **ضمایر موصولی**، **افعال وجهی** و انتخاب بین **to + V** و **V-ing**؛ به‌علاوه too و enough.\n\n### ضمایر موصولی (Relative Pronouns)\n\n| ضمیر | برای | مثال |\n| who | انسان (فاعل یا مفعول) | The teacher **who** helped me is here. |\n| whom | انسان (مفعول، رسمی) | The man **whom** you met is my father. |\n| which | غیرانسان | The book **which** I bought is useful. |\n| that | انسان و غیرانسان (فقط در جمله وصفی محدودکننده) | The school **that** I attend is new. |\n| whose | مالکیت (بعدش اسم) | The boy **whose** bag was lost is crying. |\n| where | مکان | This is the city **where** I was born. |\n| when | زمان | I remember the day **when** we met. |\n| what | «آنچه» (اسم قبل از خود ندارد) | **What** he said was true. |\n\n### محدودکننده یا توضیحی؟\n\n| جمله وصفی محدودکننده | جمله وصفی توضیحی |\n| اسم را مشخص می‌کند؛ بدون آن معنا ناقص است | اطلاعات اضافه؛ بین دو کاما |\n| بدون کاما | با کاما |\n| that مجاز است | that ممنوع؛ who / which |\n| The book (that) I bought … | My father, **who** is a teacher, lives in Tabriz. |\n\n### قواعد حذف و حرف اضافه\n- اگر ضمیر موصولی **مفعول** باشد، حذف‌شدنی است: The book (which) I bought …\n- اگر **فاعل** باشد حذف نمی‌شود: The teacher **who** helped me (who لازم است).\n- بعد از **حرف اضافه** فقط **which** یا **whom** می‌آید، نه that: the house **in which** he lives.\n- where = in/at which: the city **where** I was born = the city **in which** I was born.\n\n### نکات تکمیلی ضمایر موصولی\n- **which** تنها ضمیری است که می‌تواند به **کل جمله قبل** برگردد: She had to walk across the room, **which** isn't easy with a bad back.\n- **whose** بیشتر برای انسان و حیوان است، ولی در سبک رسمی برای **چیزها** هم می‌آید: They live in a house **whose** roof is full of holes.\n- **why** برای علت: The reason **why** I came here is not important.\n- بعد از **something، anything، everything، nothing، all** و **صفت عالی** معمولاً **that** می‌آید: It was the best film **(that)** I've ever seen. / That is all **(that)** I saw.\n- **what** به‌جای which یا that پس از اسم نمی‌آید: Another activity **which/that** I have chosen (نه what).\n- با **who** حرف اضافه به **آخر جمله** می‌رود: the one who I can rely **on** (نه on who)؛ ولی با **whom** پیش از آن: the person **to whom** he spoke (رسمی‌تر) = the person who he spoke **to**.\n- **who** برای اسم‌های جمعی انسانی (committee، team، police) هم به کار می‌رود، اما برای **چیز** هرگز.\n- **that** غیررسمی‌تر از who و which است و در محدودکننده‌ها رایج‌تر.\n\n### کوتاه‌کردن جمله وصفی با وجه وصفی\n\n| شکل کامل | شکل کوتاه | معنا |\n| the people **who are waiting** outside | the people **waiting** outside | V-ing = معنای معلوم |\n| the photos **which were taken** at the wedding | the photos **taken** at the wedding | p.p. = معنای مجهول |\n\n- در کوتاه‌سازی، ضمیر موصولی و فعل be حذف می‌شوند (با منبع چک شود).\n\n### افعال وجهی (Modals)\n- بعد از همه افعال وجهی **شکل ساده فعل** بدون to می‌آید (به‌جز **ought to** و **have to**).\n- افعال وجهی s سوم‌شخص نمی‌گیرند: She **can** swim (نه cans).\n\n| فعل | معنا و کاربرد |\n| can | توانایی، اجازه غیررسمی |\n| could | توانایی در گذشته، درخواست مؤدبانه |\n| may / might | احتمال، اجازه رسمی (might احتمال کمتر) |\n| must | اجبار درونی یا قانونی، نتیجه‌گیری قطعی |\n| have to | اجبار بیرونی |\n| mustn't | ممنوعیت |\n| don't have to | لازم نبودن (اجبار نیست، ممنوع هم نیست) |\n| should / ought to | توصیه |\n| would | درخواست مؤدبانه، شرطی |\n\n### needn't، had better، be able to\n\n| ساختار | معنا | مثال |\n| needn't + V | لازم نیست (حال/آینده) | You **needn't** take off your shoes. |\n| didn't need to / didn't have to | در گذشته لازم نبود (چه انجام شد چه نشد) | I **didn't need to** buy any books; they were in the library. |\n| needn't have + p.p. | انجام شد ولی لازم نبود | You **needn't have waited** for me. |\n| had better + V | توصیه برای حال یا آینده (گذشته کامل نیست) | You **had better** leave now. |\n| dare | بیشتر در منفی و پرسشی | Nobody **dared disturb** him. / I didn't dare **(to)** go out. |\n\n- **need** در نقش نیمه‌وجهی: منفی با not (needn't)، **بدون** don't؛ «You don't need spend» غلط است. اما فعل اصلی need با to می‌آید: You **don't need to** mention it.\n- بعد از need + اسم یا ing فقط فعل اصلی: You **don't need** an umbrella. / My hair **doesn't need cutting** (= نیاز ندارد کوتاه شود؛ معنای مجهول).\n- بعد از **had better** شکل ساده فعل می‌آید، نه p.p.\n\n### used to، be used to، get used to\n\n| ساختار | معنا | مثال |\n| used to + V (ساده) | عادت یا حالت گذشته که دیگر نیست | She **used to be** a runner. / I **didn't use to** sleep well. |\n| be used to + اسم یا V-ing | عادت داشتن، آشنا بودن | I'm a teacher so I'm **used to speaking** in public. |\n| get used to + اسم یا V-ing | به‌تدریج عادت کردن (فرایند) | I'm sure I'll **get used to** it soon. |\n\n- در be/get used to، to **حرف اضافه** است، پس بعدش V-ing: I'm used to **living** alone (نه live).\n- منفی و پرسشی used to با **use to**: didn't **use to**، Did you **use to** …?\n\n### mustn't یا don't have to؟\n\n| mustn't | don't have to |\n| ممنوع است | لازم نیست (ولی آزادی) |\n| You **mustn't** smoke here. | You **don't have to** come early. |\n\n### وجهی + have + p.p. (درباره گذشته)\n\n| ساختار | معنا | مثال |\n| should have + p.p. | باید می‌کرد ولی نکرد (افسوس/انتقاد) | You **should have gone**. |\n| must have + p.p. | حتماً کرده (نتیجه‌گیری قطعی) | He **must have forgotten**. |\n| can't have + p.p. | امکان ندارد کرده باشد | She **can't have seen** it. |\n| might / may have + p.p. | شاید کرده باشد | They **might have missed** the bus. |\n\n### مصدر با to یا اسم مصدر (V-ing)\n\n| بعد از این‌ها V-ing | بعد از این‌ها to + V |\n| enjoy، finish، avoid، mind | want، decide، hope، plan |\n| suggest، keep، practice | agree، refuse، promise |\n| deny، consider، give up | learn، manage، expect، would like |\n\n- بعد از **حرف اضافه** همیشه V-ing می‌آید: She is good **at teaching**. Thank you **for helping**.\n- در **look forward to** حرف to اضافه است: I look forward **to meeting** you.\n- فاعل جمله می‌تواند V-ing باشد: **Reading** is my hobby.\n- بعد از **make** و **let** (وادار کردن، اجازه دادن) شکل ساده **بدون to**: The teacher **made** us **rewrite** it. Let me **help**.\n\n### فعل‌های دو معنایی (stop، remember، forget)\n\n| فعل | با V-ing (کار قبلی) | با to + V (کار بعدی) |\n| stop | He **stopped smoking** ← سیگار را ترک کرد | He **stopped to smoke** ← ایستاد تا سیگار بکشد |\n| remember | I **remember locking** the door ← یادم هست قفل کردم | **Remember to lock** the door ← یادت باشد قفل کنی |\n| forget | forget + V-ing ← فراموش کردن کاری که انجام شده | forget + to ← یادش رفت انجام دهد |\n\n### فعل‌های دیگر با دو معنا (ing یا to)\n\n| فعل | با V-ing | با to + V |\n| try | امتحان کردن راه‌حل: Have you **tried turning** it off? | تلاش برای کار سخت: I'm **trying to learn** Japanese. |\n| regret | پشیمانی از گذشته: I **regret not helping** him. | اعلام رسمی خبر بد: We **regret to tell** you … |\n| go on | ادامه همان کار: He **went on talking**. | رفتن سراغ کار بعدی: He **went on to have** great success. |\n| mean | مستلزم بودن: It will **mean working** hard. | قصد داشتن: I **mean to make** a good impression. |\n| see / hear / watch | کار ناتمام: I saw him **crossing** the road. | با شکل ساده بی to = کار کامل: I saw her **kiss** him goodnight. |\n\n### الگوهای دیگر فعل\n\n| الگو | فعل‌ها | مثال |\n| فعل + مفعول + to + V | advise، ask، encourage، invite، order، persuade، remind، tell، warn، allow، enable، force، teach، want | She **asked him to send** a message. |\n| مجهول make | be made + **to** + V | He **was made to pay** for it. |\n| مجهول let | let مجهول ندارد؛ be allowed to | We **were allowed to go** in free. |\n| help | با یا بدون to | She helped me **(to) do** it. |\n| the first / the last / the only + to | مصدر با to | He was **the first to see** the problem. |\n| مصدر مجهول | to be + p.p. | I **expected to be met** at the station. |\n\n- **warn** معمولاً با not: The police **warned everyone not to drive** too fast.\n- **like / love / hate** با هر دو می‌آیند: like **to** get up early (ترجیح و عادت) / like getting up early (لذت).\n\n### too و enough\n\n| ساختار | معنا | مثال |\n| too + صفت + to | بیش از حد … که بتواند | He is **too young to** drive. |\n| صفت + enough + to | به اندازه کافی | He is **old enough to** drive. |\n| enough + اسم | اسم کافی | **enough money** |\n\n- enough **بعد از صفت** و **قبل از اسم** می‌آید.\n\n> بعد از کاما that نمی‌آید؛ who یا which بیاور. بعد از حرف اضافه هم which / whom.\n> whose برای مالکیت است و بعد از آن اسم می‌آید.\n> mustn't یعنی ممنوع؛ don't have to یعنی لازم نیست.\n> بعد از enjoy، finish، avoid و mind فعل ing دار؛ بعد از حرف اضافه (از جمله to در look forward to) همیشه V-ing.\n> should have + p.p. یعنی باید انجام می‌شد و نشد؛ must have + p.p. یعنی حتماً شده.\n\n### نکات تستی کامل\n\n| نکته | پاسخ درست / دام تستی |\n| who | انسان (فاعل یا مفعول): The teacher who helped me |\n| whom | انسان در نقش مفعول (رسمی): The man whom you met |\n| which | غیرانسان: The book which I bought |\n| that | انسان و غیرانسان، فقط در جمله وصفی محدودکننده |\n| whose | مالکیت؛ بعدش اسم: The boy whose bag was lost |\n| where / when | مکان (the city where I was born) / زمان (the day when we met) |\n| what | «آنچه»؛ اسم قبل از خود ندارد: What he said was true؛ The thing what غلط |\n| جمله وصفی توضیحی (بین کاما) | who یا which؛ that ممنوع: My father, who is a teacher, … |\n| بعد از حرف اضافه | فقط which یا whom: the house in which he lives (نه in that) |\n| where معادل | in/at which: the city where = the city in which |\n| حذف ضمیر موصولی | فقط وقتی مفعول است؛ ضمیر فاعلی حذف نمی‌شود |\n| فعل بعد از افعال وجهی | شکل ساده بی to؛ استثنا: ought to و have to |\n| s سوم‌شخص در افعال وجهی | نمی‌گیرند: She can swim (نه cans) |\n| can / could | توانایی، اجازه غیررسمی / توانایی در گذشته، درخواست مؤدبانه |\n| may در برابر might | احتمال و اجازه رسمی؛ might احتمال کمتر |\n| must در برابر have to | must اجبار درونی یا قانونی و نتیجه‌گیری قطعی؛ have to اجبار بیرونی |\n| mustn't در برابر don't have to | mustn't = ممنوع؛ don't have to = لازم نیست (ممنوع هم نیست) |\n| You ____ smoke here; it is forbidden | mustn't |\n| should / ought to | توصیه |\n| should have + p.p. | باید می‌کرد ولی نکرد (افسوس/انتقاد) |\n| must have + p.p. / can't have + p.p. | حتماً کرده / امکان ندارد کرده باشد |\n| might / may have + p.p. | شاید کرده باشد |\n| فعل‌های + V-ing | enjoy، finish، avoid، mind، suggest، keep، practice، deny، consider، give up |\n| فعل‌های + to + V | want، decide، hope، plan، agree، refuse، promise، learn، manage، expect، would like |\n| بعد از حرف اضافه | همیشه V-ing: good at teaching، thank you for helping |\n| look forward to | to حرف اضافه است ← look forward to meeting you |\n| make و let | + شکل ساده بی to: made us rewrite، Let me help |\n| stop + V-ing در برابر stop + to | stopped smoking = ترک کرد؛ stopped to smoke = ایستاد تا بکشد |\n| remember / forget + V-ing در برابر + to | V-ing = کار انجام‌شده قبلی؛ to + V = کاری که باید بعداً انجام شود |\n| too و enough | too + صفت + to (too young to drive)؛ صفت + enough (old enough)؛ enough + اسم |\n| The teacher ____ helped me is here. | who |\n| The boy ____ bag was lost is crying. | whose |\n| This is the city ____ I was born. | where |\n| My father, ____ is a teacher, lives in Tabriz. | who (توضیحی؛ that ممنوع) |\n| This is the house in ____ he lives. | which |\n| ____ he said was true. | What |\n| which برای کل جمله | He walked across the room, which isn't easy (فقط which) |\n| whose برای چیز | در سبک رسمی درست: a house whose roof is full of holes |\n| why موصولی | علت: The reason why I came … |\n| بعد از everything، nothing، all و صفت عالی | that: the best film (that) I've ever seen |\n| Another activity ____ I have chosen | which یا that (what غلط) |\n| حرف اضافه با who و whom | who … on (آخر جمله)؛ to whom (پیش از whom)؛ on who غلط |\n| کوتاه‌کردن جمله وصفی | the people waiting = who are waiting؛ the photos taken = which were taken |\n| needn't | لازم نیست؛ منفی بی don't: You needn't take off your shoes |\n| needn't have + p.p. | انجام شد ولی لازم نبود: You needn't have waited |\n| didn't need to | در گذشته لازم نبود: I didn't need to buy any books |\n| need + ing | معنای مجهول: My hair doesn't need cutting |\n| had better | توصیه حال/آینده + شکل ساده: You had better leave |\n| dare | بیشتر منفی/پرسشی؛ با کمکی: didn't dare (to) go؛ بی کمکی: dared disturb |\n| used to + V | عادت گذشته که دیگر نیست؛ منفی: didn't use to |\n| be used to | عادت داشتن + اسم یا V-ing: I'm used to speaking in public |\n| get used to | فرایند عادت کردن + اسم یا V-ing |\n| I'm used to ____ alone. | living (to حرف اضافه است) |\n| try + ing در برابر try + to | امتحان کردن راه‌حل / تلاش برای کار سخت |\n| regret + ing در برابر regret + to | پشیمانی از گذشته / اعلام رسمی خبر بد |\n| go on + ing در برابر go on + to | ادامه همان کار / رفتن سراغ کار بعدی |\n| mean + ing در برابر mean + to | مستلزم بودن / قصد داشتن |\n| see someone + ing در برابر + شکل ساده | کار ناتمام / کار کامل |\n| make در مجهول | to برمی‌گردد: He was made to pay |\n| let در مجهول | مجهول ندارد؛ be allowed to: We were allowed to go in |\n| help | با یا بی to: helped me (to) do it |\n| فعل + مفعول + to | ask، tell، advise، persuade، remind، warn، allow، force، want: asked him to send |\n| the first ____ the problem | to see (the first/last/only + to) |\n| مصدر مجهول | to be + p.p.: expected to be met |\n| like to در برابر like + ing | ترجیح و عادت / لذت بردن |\n\n### جمع‌بندی در یک نگاه\n\n| مبحث | قاعده اصلی | دام تستی |\n| who / which | انسان / غیرانسان | بعد از کاما that ممنوع |\n| whose، where، when | مالکیت، مکان، زمان | whose + اسم |\n| what | «آنچه»، بی اسم قبل | The thing what غلط |\n| حذف موصولی | فقط وقتی مفعول است | فاعل حذف نمی‌شود |\n| افعال وجهی | + شکل ساده بی to | ought to و have to استثنا |\n| mustn't / don't have to | ممنوع / لازم نیست | معنای متفاوت |\n| وجهی + have p.p. | درباره گذشته | should have = افسوس |\n| V-ing | enjoy، finish، avoid + حرف اضافه | look forward to + ing |\n| to + V | want، decide، hope، refuse | make و let بدون to |\n| stop / remember | ing = قبلی؛ to = بعدی | stopped to smoke |\n| too / enough | too + صفت؛ صفت + enough | enough قبل از اسم |\n| need / needn't | needn't = لازم نیست؛ needn't have p.p. = بیهوده انجام شد | don't need spend غلط |\n| used to / be used to | قبلاً + V / عادت دارم + ing | be used to live غلط |\n| try / regret | ing = امتحان، پشیمانی؛ to = تلاش، اعلام | regret to tell = خبر بد |\n| make / let مجهول | was made to + V؛ was allowed to | to در مجهول make برمی‌گردد |\n"
+}
