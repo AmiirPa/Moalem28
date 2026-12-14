@@ -17,14 +17,12 @@ import org.robolectric.annotation.GraphicsMode
  * Launches the real MainActivity with the real assets, taps every bottom tab, then opens every route of the
  * NavHost once. Any exception thrown while composing/drawing a screen fails the test.
  */
-@RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = PHONE_LIGHT)
-class SmokeTest {
+abstract class SmokeBase(private val small: Boolean) {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun tabsAndAllRoutes() {
         ScreenHarness.boot(rule)
+        if (small) { ScreenHarness.vm(rule).setSmallMode(1); ScreenHarness.settle(rule, 800) }
         for (tab in listOf("درسنامه", "آزمون", "بیشتر", "خانه")) {
             rule.onAllNodesWithContentDescription(tab, useUnmergedTree = true).onFirst().performClick()
             ScreenHarness.settle(rule, 1200)
@@ -46,3 +44,14 @@ class SmokeTest {
         assertTrue("screens showing «پیدا نشد»: $notFound", notFound.isEmpty())
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = PHONE_LIGHT)
+class SmokeTest : SmokeBase(small = false)
+
+/** Same walk in small-screen mode on the Hanofer 5300 screen (240×320 px, ldpi). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = HANOFER_LIGHT)
+class SmokeSmallTest : SmokeBase(small = true)

@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import androidx.compose.runtime.collectAsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -327,6 +328,9 @@ fun SubjectScreen(c: Content, st: UserState, vm: AppViewModel, id: String, nav: 
 /** Shown instead of a blank page when a route points at content that no longer exists. */
 @Composable
 fun NotFoundScreen(nav: NavHostController, what: String) {
+    // Small-screen mode adds notes / past exams after the first screen: until then, «loading», not «not found».
+    val full by ir.moalem28.app.data.ContentRepo.fullLoaded.collectAsState()
+    if (!full) { LoadingNotes(nav); return }
     ScreenList(title = what, subtitle = "", onBack = { nav.popBackStack() }) {
         item { EmptyState(Icons.Rounded.MenuBook, what, "شاید محتوای برنامه به‌روز شده باشد؛ برگرد و دوباره انتخاب کن.") }
     }
@@ -403,5 +407,14 @@ fun FlashScreen(c: Content, id: String, nav: NavHostController) {
                 Button(onClick = { forward = true; index = (index + 1) % cards.size }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) { Text("بعدی", maxLines = 1) }
             }
         }
+    }
+}
+
+
+/** Placeholder while notes.json / past.json are still loading in the background (small-screen mode). */
+@Composable
+fun LoadingNotes(nav: NavHostController?) {
+    ScreenList(title = "در حال بارگذاری…", subtitle = "درسنامه‌ها و سؤالات ادوار", onBack = nav?.let { n -> { n.popBackStack(); Unit } }) {
+        item { Text("در حال بارگذاری درسنامه‌ها… چند لحظه صبر کن.", Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium) }
     }
 }

@@ -184,6 +184,20 @@ fun SlidingTabs(
     if (labels.isEmpty()) return
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(50)
+    if (Compact.on) {
+        // Small screens: a flat 34dp segmented row, text only, focus ring for the D-pad.
+        val sh = RoundedCornerShape(8.dp)
+        Row(modifier.fillMaxWidth().height(34.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).border(1.dp, cs.outline, sh).padding(2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            labels.forEachIndexed { i, l ->
+                val sel = i == selected
+                Box(
+                    Modifier.weight(1f).fillMaxHeight().focusRing(sh).clip(sh).background(if (sel) color else Color.Transparent).clickable { onSelect(i) },
+                    contentAlignment = Alignment.Center,
+                ) { Text(l.fa(), color = if (sel) ir.moalem28.app.ui.theme.readableOn(color) else cs.onSurface, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
+            }
+        }
+        return
+    }
     BoxWithConstraints(
         modifier.fillMaxWidth().height(44.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.7f)).clip(shape).background(color.copy(alpha = 0.10f)).border(1.dp, color.copy(alpha = 0.25f), shape).padding(4.dp),
     ) {
@@ -191,7 +205,7 @@ fun SlidingTabs(
         val x by animateDpAsState(w * selected.coerceIn(0, labels.size - 1), if (Motion.reduce) snap() else spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow), label = "tabx")
         Box(
             Modifier.offset(x = x).width(w).fillMaxHeight().clip(shape)
-                .background(Brush.horizontalGradient(listOf(color, lerpColor(color, Color.White, 0.22f)))),
+                .background(ir.moalem28.app.ui.components.compactBrush(Brush.horizontalGradient(listOf(color, lerpColor(color, Color.White, 0.22f))), color)),
         )
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             labels.forEachIndexed { i, l ->

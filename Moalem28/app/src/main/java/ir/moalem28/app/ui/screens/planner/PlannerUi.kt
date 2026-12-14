@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens.planner
 
+import ir.moalem28.app.ui.components.compactDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -172,6 +173,7 @@ fun TimeField(label: String, value: Int, onChange: (Int) -> Unit, modifier: Modi
     if (pick) {
         val state = rememberTimePickerState(initialHour = (value / 60) % 24, initialMinute = value % 60, is24Hour = true)
         AlertDialog(
+            properties = ir.moalem28.app.ui.components.compactDialogProps(), modifier = Modifier.compactDialog(),
             onDismissRequest = { pick = false },
             confirmButton = { TextButton(onClick = { onChange(state.hour * 60 + state.minute); pick = false }) { Text("تأیید") } },
             dismissButton = { TextButton(onClick = { pick = false }) { Text("انصراف") } },
@@ -283,6 +285,7 @@ fun BlockCard(b: PBlock, a: BlockActions, dragging: Boolean, canOpen: Boolean, e
 fun PartialDialog(b: PBlock, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
     var v by remember { mutableIntStateOf((b.minutes / 2).coerceAtLeast(5)) }
     AlertDialog(
+        properties = ir.moalem28.app.ui.components.compactDialogProps(), modifier = Modifier.compactDialog(),
         onDismissRequest = onDismiss,
         title = { Text("چقدرش را خواندی؟") },
         text = {
@@ -302,6 +305,7 @@ fun PartialDialog(b: PBlock, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
 fun DurationDialog(b: PBlock, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
     var v by remember { mutableIntStateOf(b.minutes) }
     AlertDialog(
+        properties = ir.moalem28.app.ui.components.compactDialogProps(), modifier = Modifier.compactDialog(),
         onDismissRequest = onDismiss,
         title = { Text("مدت این بلوک") },
         text = {
@@ -321,6 +325,7 @@ fun DurationDialog(b: PBlock, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
 fun MoveDialog(b: PBlock, days: List<Long>, today: Long, onDismiss: () -> Unit, onSave: (Long) -> Unit) {
     var sel by remember { mutableStateOf(b.date) }
     AlertDialog(
+        properties = ir.moalem28.app.ui.components.compactDialogProps(), modifier = Modifier.compactDialog(),
         onDismissRequest = onDismiss,
         title = { Text("انتقال به روز دیگر") },
         text = {

@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.compactDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -95,6 +96,8 @@ fun SettingsScreen(st: UserState, vm: AppViewModel, nav: NavHostController) {
     var showReset by remember { mutableStateOf(false) }
 
     ScreenList(title = "ظاهر و تنظیمات", subtitle = "حالت شب، رنگ‌ها، فونت و متن", onBack = { nav.popBackStack() }) {
+        item { SectionTitle("صفحه کوچک") }
+        item { SmallScreenCard(st, vm) }
         item { SectionTitle("حالت نمایش") }
         item {
             WrapRow(Modifier.padding(horizontal = 16.dp)) {
@@ -220,6 +223,7 @@ fun SettingsScreen(st: UserState, vm: AppViewModel, nav: NavHostController) {
     }
     if (showReset) {
         AlertDialog(
+            properties = ir.moalem28.app.ui.components.compactDialogProps(), modifier = Modifier.compactDialog(),
             onDismissRequest = { showReset = false },
             confirmButton = { TextButton(onClick = { vm.resetProgress(); showReset = false }) { Text("بله، پاک کن") } },
             dismissButton = { TextButton(onClick = { showReset = false }) { Text("انصراف") } },
@@ -343,6 +347,43 @@ private fun HueSlider(hue: Float, onChange: (Float) -> Unit, modifier: Modifier 
             drawCircle(Color.Black.copy(alpha = 0.18f), r + 1.dp.toPx(), Offset(cx, size.height / 2 + 1.dp.toPx()))
             drawCircle(Color.White, r, Offset(cx, size.height / 2))
             drawCircle(Color.hsv(hue.coerceIn(0f, 359f), if (light) 0.55f else 0.75f, if (light) 1f else 0.85f), r - 3.dp.toPx(), Offset(cx, size.height / 2))
+        }
+    }
+}
+
+
+/**
+ * «حالت صفحه کوچک (هانوفر ۵۳۰۰ و گوشی‌های دکمه‌ای)»: auto / on / off, plus its own text size (85–130%).
+ * Auto turns on only for very small screens: smallest width < 360dp and a short side of ≤ 480 px (never on regular phones).
+ */
+@Composable
+private fun SmallScreenCard(st: UserState, vm: AppViewModel) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val auto = remember(cfg.smallestScreenWidthDp, cfg.densityDpi) { ir.moalem28.app.ui.components.Compact.autoDetect(ctx) }
+    val on = ir.moalem28.app.ui.components.Compact.on
+    FancyCard {
+        Text("حالت صفحه کوچک (هانوفر ۵۳۰۰ و گوشی‌های دکمه‌ای)", fontWeight = FontWeight.Bold)
+        WrapRow(Modifier.padding(vertical = 4.dp), spacing = 6.dp) {
+            listOf(0 to "خودکار", 1 to "روشن", 2 to "خاموش").forEach { (m, l) ->
+                AppChip(selected = st.smallMode == m, onClick = { vm.setSmallMode(m) }, label = { Text(l) })
+            }
+        }
+        Text(
+            (if (on) "روشن است: چیدمان فشرده، متن پررنگ‌تر، رنگ‌های پرکنتراست، بدون انیمیشن؛ با دکمه‌های جهت جابه‌جا شو، OK برای انتخاب، ۱ تا ۴ برای زبانه‌ها."
+            else "خاموش است.") + if (st.smallMode == 0) " (خودکار: این صفحه ${if (auto) "کوچک" else "کوچک نیست"} — عرض ${cfg.screenWidthDp.fa()}dp)" else "",
+            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (on) {
+            Spacer(Modifier.height(6.dp))
+            var scale by remember(st.smallTextScale) { mutableFloatStateOf(st.smallTextScale) }
+            Text("اندازه متن در این حالت: ${(scale * 100).toInt().fa()}٪", fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // −/+ buttons too: a keypad cannot drag a slider.
+                OutlinedButton(onClick = { scale = (scale - 0.05f).coerceAtLeast(0.85f); vm.setSmallTextScale(scale) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) { Text("−") }
+                Slider(value = scale, onValueChange = { scale = it }, onValueChangeFinished = { vm.setSmallTextScale(scale) }, valueRange = 0.85f..1.3f, modifier = Modifier.weight(1f).padding(horizontal = 4.dp))
+                OutlinedButton(onClick = { scale = (scale + 0.05f).coerceAtMost(1.3f); vm.setSmallTextScale(scale) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) { Text("+") }
+            }
         }
     }
 }

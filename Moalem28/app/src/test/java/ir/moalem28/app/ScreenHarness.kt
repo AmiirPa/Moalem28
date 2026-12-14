@@ -8,6 +8,7 @@ import android.view.PixelCopy
 import org.robolectric.Shadows
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import ir.moalem28.app.data.AppViewModel
@@ -27,6 +28,8 @@ object ScreenHarness {
         rule.mainClock.autoAdvance = false
         val vm = ViewModelProvider(rule.activity)[AppViewModel::class.java]
         vm.setJob(job)
+        // Settings persist across test classes in one JVM (DataStore file): start every test from «خودکار».
+        vm.setSmallMode(0)
         settle(rule, 500)
         // Content is parsed on a background dispatcher: wait (real time) until the bottom bar exists.
         val deadline = System.currentTimeMillis() + 120_000
@@ -36,6 +39,44 @@ object ScreenHarness {
             settle(rule, 100)
         }
         settle(rule, 1500)
+        // Small-screen mode loads notes / past exams after the first screen: wait for them (real time).
+        val d2 = System.currentTimeMillis() + 120_000
+        while (!ir.moalem28.app.data.ContentRepo.fullLoaded.value && System.currentTimeMillis() < d2) { Thread.sleep(200); settle(rule, 100) }
+        settle(rule, 500)
+    }
+
+    /** Sends a hardware key press (down + up) through the activity, like a keypad phone. */
+    fun key(rule: MainRule, code: Int, settleMs: Long = 400) {
+        rule.runOnUiThread {
+            rule.activity.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, code))
+            rule.activity.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, code))
+        }
+        settle(rule, settleMs)
+    }
+
+    /**
+     * D-pad presses like a keypad phone. Robolectric starts in touch mode with no view focus (a real phone leaves
+     * touch mode on the first D-pad press in ViewRootImpl), so the Compose view takes focus from touch first and the
+     * first focusable element below the header gets focus; then [key] is sent [times] times through the activity.
+     */
+    fun dpad(rule: MainRule, key: Int, times: Int) {
+        rule.runOnUiThread {
+            rule.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0).requestFocusFromTouch()
+        }
+        settle(rule, 200)
+        val isF = androidx.compose.ui.test.isFocused()
+        if (rule.onAllNodes(isF, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+            val canFocus = androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.RequestFocus)
+            val h = rule.activity.window.decorView.height
+            val nodes = rule.onAllNodes(canFocus, useUnmergedTree = true)
+            val list = nodes.fetchSemanticsNodes()
+            val idx = list.indexOfFirst { it.boundsInWindow.top > h * 0.3f }.coerceAtLeast(0)
+            println("DPAD focusable nodes: ${list.size}, tops=${list.take(12).map { it.boundsInWindow.top.toInt() }} h=$h")
+            if (list.isNotEmpty()) nodes[idx].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.RequestFocus)
+            settle(rule, 200)
+        }
+        println("DPAD focus before keys: ${rule.onAllNodes(isF, useUnmergedTree = true).fetchSemanticsNodes().size} node(s), view=${rule.activity.currentFocus?.javaClass?.simpleName}")
+        repeat(times) { key(rule, key, 300) }
     }
 
     fun vm(rule: MainRule) = ViewModelProvider(rule.activity)[AppViewModel::class.java]

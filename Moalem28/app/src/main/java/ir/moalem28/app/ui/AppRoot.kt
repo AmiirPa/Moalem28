@@ -11,6 +11,14 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.graphicsLayer
 import ir.moalem28.app.ui.components.Motion
+import ir.moalem28.app.ui.components.focusRing
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import ir.moalem28.app.ui.components.pulse
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -134,13 +142,20 @@ fun AppRoot(vm: AppViewModel) {
             restoreState = true
         }
     }
+    // Keypad phones: number keys 1–4 switch tabs while the bottom bar is shown.
+    val tabNow = androidx.compose.runtime.rememberUpdatedState(onTab)
+    androidx.compose.runtime.DisposableEffect(showBar) {
+        val h: (Int) -> Boolean = { i -> if (showBar && i in tabs.indices) { tabNow.value(tabs[i]); true } else false }
+        ir.moalem28.app.TabKeys.handler = h
+        onDispose { if (ir.moalem28.app.TabKeys.handler === h) ir.moalem28.app.TabKeys.handler = null }
+    }
     // Cap the label size so large font scales never clip the bar.
     val fs = LocalDensity.current.fontScale
     val labelStyle = MaterialTheme.typography.labelMedium.let { it.copy(fontSize = it.fontSize * (minOf(fs, 1.3f) / fs)) }
     BoxWithConstraints(Modifier.fillMaxSize().background(cs.background)) {
         val wide = maxWidth >= 600.dp
         Row(Modifier.fillMaxSize()) {
-            if (wide && showBar) {
+            if (wide && showBar && !ir.moalem28.app.ui.components.Compact.on) {
                 NavigationRail(
                     containerColor = cs.surfaceContainerLow,
                     modifier = Modifier.fillMaxHeight(),
@@ -165,7 +180,8 @@ fun AppRoot(vm: AppViewModel) {
                 modifier = Modifier.weight(1f),
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 bottomBar = {
-                    if (showBar && !wide) {
+                    if (showBar && ir.moalem28.app.ui.components.Compact.on) CompactBar(route, onTab)
+                    else if (showBar && !wide) {
                         NavigationBar(containerColor = cs.surfaceContainerLow, tonalElevation = 0.dp) {
                             tabs.forEach { t ->
                                 NavigationBarItem(
@@ -256,6 +272,39 @@ fun AppRoot(vm: AppViewModel) {
         }
         // Content scrolls under a solid status-bar strip instead of under the clock.
         ir.moalem28.app.ui.components.StatusBarScrim(Modifier.align(Alignment.TopCenter))
+    }
+}
+
+/**
+ * Small-screen bottom bar (240×320 keypad phones): 44dp instead of 80dp, icon + short label, a solid
+ * highlight for the current tab and a focus ring for the D-pad. Each label carries its number key (۱–۴).
+ */
+@Composable
+private fun CompactBar(route: String?, onTab: (Tab) -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().background(cs.surfaceContainer).navigationBarsPadding()) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(cs.outline))
+        Row(Modifier.fillMaxWidth().height(46.dp).padding(horizontal = 2.dp, vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            tabs.forEachIndexed { i, t ->
+                val sel = route == t.route
+                val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                val shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                Column(
+                    Modifier.weight(1f).fillMaxHeight()
+                        .focusRing(src, shape)
+                        .clip(shape)
+                        .background(if (sel) cs.primary else Color.Transparent)
+                        .clickable(interactionSource = src, indication = androidx.compose.material3.ripple(), onClick = { onTab(t) })
+                        .semantics { contentDescription = t.label },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    val fg = if (sel) cs.onPrimary else cs.onSurface
+                    Icon(t.icon, contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
+                    Text("${ir.moalem28.app.ui.components.digitFor('1' + i)} ${t.label}", color = fg, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                }
+            }
+        }
     }
 }
 

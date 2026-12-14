@@ -1,0 +1,68 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+ScreensHanoferTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+ScreensHanoferTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s01_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s02_subject_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s03_notes_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s04_lesson_maaref_1_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s05_mindmap_outline_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s06_mindmap_graphic_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s07_planner_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s08_quiz_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s09_quizrun_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s10_settings_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s11_more_hanofer_light.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD focused nodes after 8 presses: 0
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s12_lesson_dpad_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261215-005658/s13_key2_tab_hanofer_light.png 240x320
+
+ScreensHanoferTest > smallScreens PASSED
+
+BUILD SUCCESSFUL in 35s
+27 actionable tasks: 2 executed, 25 up-to-date

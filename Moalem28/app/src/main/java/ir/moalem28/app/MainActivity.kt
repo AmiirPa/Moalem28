@@ -51,6 +51,27 @@ class MainActivity : ComponentActivity() {
         }.getOrDefault(false)
     }
 
+    /**
+     * Keypad phones (small-screen mode): keys the UI did not use. D-pad up/down scroll the visible list when focus
+     * cannot move further; number keys 1–4 switch the bottom tabs.
+     */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        // Keypad phones: make sure the Compose view holds the window focus, so the first D-pad press already
+        // moves the focus ring into the screen instead of being dropped.
+        if (ir.moalem28.app.ui.components.Compact.on && currentFocus == null && event.action == android.view.KeyEvent.ACTION_DOWN) {
+            findViewById<android.view.ViewGroup>(android.R.id.content)?.getChildAt(0)?.let { v -> v.isFocusable = true; v.requestFocus() }
+        }
+        if (super.dispatchKeyEvent(event)) return true
+        if (!ir.moalem28.app.ui.components.Compact.on || event.action != android.view.KeyEvent.ACTION_DOWN) return false
+        return when (event.keyCode) {
+            android.view.KeyEvent.KEYCODE_DPAD_DOWN -> ir.moalem28.app.ui.components.KeyScroll.target?.invoke(1) ?: false
+            android.view.KeyEvent.KEYCODE_DPAD_UP -> ir.moalem28.app.ui.components.KeyScroll.target?.invoke(-1) ?: false
+            in android.view.KeyEvent.KEYCODE_1..android.view.KeyEvent.KEYCODE_4 ->
+                TabKeys.handler?.invoke(event.keyCode - android.view.KeyEvent.KEYCODE_1) ?: false
+            else -> false
+        }
+    }
+
     private fun takeRoute(i: Intent?) {
         i?.getStringExtra(Pomodoro.EXTRA_ROUTE)?.let { PendingRoute.value.value = it; i.removeExtra(Pomodoro.EXTRA_ROUTE) }
     }
@@ -59,6 +80,11 @@ class MainActivity : ComponentActivity() {
         /** True when the system has animations turned off (Developer options / Accessibility «Remove animations»). */
         val systemReduceMotion = MutableStateFlow(false)
     }
+}
+
+/** Number-key tab switching (1–4), registered by AppRoot while the bottom bar is shown. */
+object TabKeys {
+    var handler: ((Int) -> Boolean)? = null
 }
 
 /** A route requested from outside (e.g. tapping the Pomodoro notification); consumed by AppRoot. */
@@ -91,12 +117,19 @@ private fun App() {
         2 -> true
         else -> isSystemInDarkTheme()
     }
+    // «حالت صفحه کوچک»: decided from the setting and the screen (auto: only < 360dp wide AND ≤ 480 px short side — never on regular phones).
+    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val compact = remember(st.smallMode, cfg.smallestScreenWidthDp, cfg.densityDpi, cfg.screenWidthDp) {
+        ir.moalem28.app.ui.components.Compact.resolve(st.smallMode, ctx)
+    }
+    if (ir.moalem28.app.ui.components.Compact.on != compact) ir.moalem28.app.ui.components.Compact.on = compact
     androidx.compose.runtime.SideEffect {
         ir.moalem28.app.ui.components.NumStyle.mode = st.digits
-        ir.moalem28.app.ui.components.Motion.reduce = st.reduceMotion || sysReduce
+        // Small-screen mode also drops decorative motion (cheaper on MT6737-class phones).
+        ir.moalem28.app.ui.components.Motion.reduce = st.reduceMotion || sysReduce || compact
     }
     Moalem28Theme(
-        dark = dark, fontFamily = family, fontScale = st.fontScale,
+        dark = dark, fontFamily = family, fontScale = if (compact) st.smallTextScale else st.fontScale, compact = compact,
         paletteId = st.paletteId, customColor = st.customColor,
         prefs = ir.moalem28.app.ui.theme.ReadPrefs(bold = st.boldText, highlight = st.highlight, underline = st.underline, align = st.align, hlHue = st.hlHue),
     ) {
