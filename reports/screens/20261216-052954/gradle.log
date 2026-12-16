@@ -1,0 +1,281 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:compileReleaseKotlin
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/Components.kt:719:58 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/MindMap.kt:175:158 'val Icons.Rounded.FormatListBulleted: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.FormatListBulleted.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/AdviceScreen.kt:56:60 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/HomeScreen.kt:144:47 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/InfoScreens.kt:96:49 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:209:69 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:245:148 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:293:81 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:406:94 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:906:61 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:270:40 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:304:65 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:335:41 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+DpadSmallTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+DpadSmallTest > dpadDownUpInSmallMode STANDARD_OUT
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: بازگشت @5 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: تست درس (۹۶۱) @45 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 2: همه کدینگ‌ها (۲۲۳) @84 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 3: ۱ @260 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 4: ۲ @241 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/d01_lessons_after_down.png 240x320
+    DPAD notes/g_maaref up 1: ۱ @177
+    DPAD notes/g_maaref up 2: همه کدینگ‌ها (۲۲۳) @9
+    DPAD notes/g_maaref up 3: تست درس (۹۶۱) @0
+    DPAD notes/g_maaref up 4: بازگشت @0
+    DPAD ok: notes/g_maaref (4 down + 4 up)
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes start: جست‌وجو در درسنامه‌ها @42 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 1: معارف اسلامی @118 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 2: اطلاعات عمومی و دانش اجتماعی @191 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 3: قوانین و مقررات اداری و قانون  @214 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/d01_subjects_after_down.png 240x320
+    DPAD notes up 1: اطلاعات عمومی و دانش اجتماعی @141
+    DPAD notes up 2: معارف اسلامی @68
+    DPAD notes up 3: جست‌وجو در درسنامه‌ها @0
+
+DpadSmallTest > dpadDownUpInSmallMode FAILED
+    java.lang.AssertionError: notes: 3× DPAD_UP returned to «جست‌وجو در درسنامه‌ها @0», start was «جست‌وجو در درسنامه‌ها @42»
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.assertTrue(Assert.java:42)
+        at ir.moalem28.app.DpadSmallTest.walk(DpadTest.kt:89)
+        at ir.moalem28.app.DpadSmallTest.dpadDownUpInSmallMode(DpadTest.kt:99)
+
+ScreensDarkTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/01_home_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/02_subject_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/03_notes_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/04_lesson_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/05_mindmap_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/06_planner_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/07_advice_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/08_quiz_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/09_more_dark.png 1078x2338
+
+ScreensDarkTest > screens PASSED
+
+ScreensHanoferDarkTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s01_home_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s02_subject_maaref_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s03_notes_maaref_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s04_lesson_maaref_1_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s05_mindmap_outline_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s06_mindmap_graphic_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s07_planner_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s08_quiz_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s09_quizrun_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s10_settings_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s11_more_hanofer_dark.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12_lesson_focus_hanofer_dark.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12b_home_focus_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s13_key2_tab_hanofer_dark.png 240x320
+
+ScreensHanoferDarkTest > smallScreens PASSED
+
+ScreensHanoferTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s01_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s02_subject_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s03_notes_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s04_lesson_maaref_1_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s05_mindmap_outline_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s06_mindmap_graphic_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s07_planner_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s08_quiz_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s09_quizrun_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s10_settings_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s11_more_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x01_notes_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x02_domains_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x03_hourly_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x04_quizset_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x05_flash_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x06_books_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x07_advice_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x08_exams_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x09_jobs_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x10_interview_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x11_timer_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x12_psych_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x13_job_primary_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x14_codes_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x15_lesson_codes_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x16_past_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/x17_past_exam_hanofer_light.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12_lesson_focus_hanofer_light.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12b_home_focus_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s13_key2_tab_hanofer_light.png 240x320
+
+ScreensHanoferTest > smallScreens PASSED
+
+ScreensLightTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/01_home_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/02_subject_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/03_notes_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/04_lesson_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/05_mindmap_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/06_planner_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/07_advice_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/08_quiz_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/09_more_light.png 1078x2338
+
+ScreensLightTest > screens PASSED
+
+ScreensSmallMdpiTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s01_home_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s02_subject_maaref_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s03_notes_maaref_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s04_lesson_maaref_1_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s05_mindmap_outline_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s06_mindmap_graphic_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s07_planner_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s08_quiz_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s09_quizrun_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s10_settings_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s11_more_mdpi320x480.png 320x480
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12_lesson_focus_mdpi320x480.png 320x480
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s12b_home_focus_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052954/s13_key2_tab_mdpi320x480.png 320x480
+
+ScreensSmallMdpiTest > smallScreens PASSED
+
+SmokeSmallTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeSmallTest > tabsAndAllRoutes PASSED
+
+SmokeTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeTest > tabsAndAllRoutes PASSED
+
+8 tests completed, 1 failed
+
+> Task :app:testReleaseUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///workspace/work/moalem2/Moalem28/app/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 50s
+27 actionable tasks: 5 executed, 22 up-to-date

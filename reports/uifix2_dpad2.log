@@ -1,0 +1,23 @@
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: #159 @5 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: تست درس (۹۶۱) @45 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 2: همه کدینگ‌ها (۲۲۳) @84 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 3: ۱ @260 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 4: ۲ @241 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052336/d01_lessons_after_down.png 240x320
+    DPAD notes/g_maaref up 1: ۱ @177
+    DPAD notes/g_maaref up 2: همه کدینگ‌ها (۲۲۳) @9
+    DPAD notes/g_maaref up 3: تست درس (۹۶۱) @0
+    DPAD notes/g_maaref up 4: #271 @0
+DpadSmallTest > dpadDownUpInSmallMode FAILED
+    java.lang.AssertionError: notes/g_maaref: 4× DPAD_UP did not return to the start element expected:<159> but was:<271>
+> Task :app:testReleaseUnitTest FAILED
+BUILD FAILED in 1m 23s
+
+PNGs (1) in: /workspace/work/moalem2/reports/screens/20261216-052336
+/workspace/work/moalem2/reports/screens/20261216-052336/d01_lessons_after_down.png
+HTML test report: /workspace/work/moalem2/reports/screens/20261216-052336/test-report/index.html   full log: /workspace/work/moalem2/reports/screens/20261216-052336/gradle.log

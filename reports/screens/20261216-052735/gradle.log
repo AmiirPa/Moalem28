@@ -1,0 +1,87 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+DpadSmallTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+DpadSmallTest > dpadDownUpInSmallMode STANDARD_OUT
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: بازگشت @5 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: تست درس (۹۶۱) @45 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 2: همه کدینگ‌ها (۲۲۳) @84 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 3: ۱ @260 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 4: ۲ @241 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-052735/d01_lessons_after_down.png 240x320
+    DPAD notes/g_maaref up 1: ۱ @177
+    DPAD notes/g_maaref up 2: همه کدینگ‌ها (۲۲۳) @9
+    DPAD notes/g_maaref up 3: تست درس (۹۶۱) @0
+    DPAD notes/g_maaref up 4: بازگشت @0
+    DPAD ok: notes/g_maaref (4 down + 4 up)
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes start: جست‌وجو در درسنامه‌ها @42 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 1: جست‌وجو در درسنامه‌ها @42 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+
+DpadSmallTest > dpadDownUpInSmallMode FAILED
+    java.lang.AssertionError: notes: DPAD_DOWN 1 did not move the focus. Actual: 325
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.failEquals(Assert.java:187)
+        at org.junit.Assert.assertNotEquals(Assert.java:163)
+        at ir.moalem28.app.DpadSmallTest.walk(DpadTest.kt:73)
+        at ir.moalem28.app.DpadSmallTest.dpadDownUpInSmallMode(DpadTest.kt:99)
+
+1 test completed, 1 failed
+
+> Task :app:testReleaseUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///workspace/work/moalem2/Moalem28/app/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 32s
+27 actionable tasks: 2 executed, 25 up-to-date

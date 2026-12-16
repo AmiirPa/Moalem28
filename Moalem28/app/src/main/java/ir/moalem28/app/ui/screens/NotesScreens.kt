@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.dpadExitField
 import ir.moalem28.app.data.Sharing
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Close
@@ -95,6 +96,7 @@ import ir.moalem28.app.data.Lesson
 import ir.moalem28.app.data.Mnemonic
 import ir.moalem28.app.data.UserState
 import ir.moalem28.app.ui.components.AdaptiveGrid
+import ir.moalem28.app.ui.components.adaptiveGridItems
 import ir.moalem28.app.ui.components.AppChip
 import ir.moalem28.app.ui.components.AssetImage
 import ir.moalem28.app.ui.components.FancyCard
@@ -153,7 +155,7 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
                     leadingIcon = { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.primary) },
                     trailingIcon = { if (query.isNotEmpty()) androidx.compose.material3.IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, "پاک کردن جست‌وجو") } },
                     placeholder = { Text("جست‌وجو در درسنامه‌ها", color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().dpadExitField(),
                     shape = RoundedCornerShape(18.dp),
                     colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                         focusedTextColor = MaterialTheme.colorScheme.onBackground, unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
@@ -187,20 +189,19 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
             if (subs.isNotEmpty()) {
                 val head = when (d.id) { "general" -> "عمومی (همه رشته‌ها)"; "shared" -> "تخصصی مشترک"; else -> "تخصصی ${c.job(st.jobId)?.title ?: ""}" }
                 item(key = "h_${d.id}") { SectionTitle(head) }
-                item(key = "g_${d.id}") {
-                    AdaptiveGrid(subs.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vertical = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp), spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
-                        val s = subs[i]
-                        val n = c.notesFor(s.id)!!
-                        val col = subjectColor(s.id)
-                        val read = n.lessons.count { it.id in st.planDone }
-                        val codes = n.lessons.sumOf { it.codes.size }
-                        SubjectTile(
-                            title = s.title, color = col, icon = subjectIcon(s.id),
-                            line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
-                            progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
-                            share = Sharing.of(c, s.id),
-                        ) { nav.go("notes/${s.id}") }
-                    }
+                // Lazy rows (v2.4.2): same look as the old AdaptiveGrid, but rows off screen are not composed.
+                adaptiveGridItems(subs.size, minCell = 250.dp, keyPrefix = "g_${d.id}", hPad = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vPad = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp, spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
+                    val s = subs[i]
+                    val n = c.notesFor(s.id)!!
+                    val col = subjectColor(s.id)
+                    val read = n.lessons.count { it.id in st.planDone }
+                    val codes = n.lessons.sumOf { it.codes.size }
+                    SubjectTile(
+                        title = s.title, color = col, icon = subjectIcon(s.id),
+                        line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
+                        progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
+                        share = Sharing.of(c, s.id),
+                    ) { nav.go("notes/${s.id}") }
                 }
             }
         }

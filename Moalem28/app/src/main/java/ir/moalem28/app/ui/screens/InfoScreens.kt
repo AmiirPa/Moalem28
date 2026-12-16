@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.dpadExitField
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -154,7 +155,7 @@ fun BooksScreen(c: Content, st: UserState, vm: AppViewModel, nav: NavHostControl
                 value = query, onValueChange = { query = it }, singleLine = true,
                 leadingIcon = { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.primary) },
                 placeholder = { Text("جست‌وجوی کتاب، نویسنده یا ناشر", color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().dpadExitField(),
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = MaterialTheme.colorScheme.onBackground, unfocusedTextColor = MaterialTheme.colorScheme.onBackground,

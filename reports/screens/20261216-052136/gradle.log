@@ -1,0 +1,89 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:compileReleaseKotlin
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/Components.kt:719:58 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/components/MindMap.kt:175:158 'val Icons.Rounded.FormatListBulleted: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.FormatListBulleted.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/AdviceScreen.kt:56:60 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/HomeScreen.kt:144:47 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/InfoScreens.kt:95:49 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:208:69 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:244:148 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:292:81 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:405:94 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/NotesScreens.kt:905:61 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:270:40 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:304:65 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+w: file:///workspace/work/moalem2/Moalem28/app/src/main/java/ir/moalem28/app/ui/screens/StudyScreens.kt:335:41 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+DpadSmallTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+DpadSmallTest > dpadDownUpInSmallMode STANDARD_OUT
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: #159 @5 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: <none> [curFocus=null winFocus=true cv.focused=true cv.hasFocus=true touch=false]
+
+DpadSmallTest > dpadDownUpInSmallMode FAILED
+    java.lang.AssertionError: notes/g_maaref: focus lost after DPAD_DOWN 1
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.assertTrue(Assert.java:42)
+        at org.junit.Assert.assertNotNull(Assert.java:713)
+        at ir.moalem28.app.DpadSmallTest.walk(DpadTest.kt:64)
+        at ir.moalem28.app.DpadSmallTest.dpadDownUpInSmallMode(DpadTest.kt:85)
+
+1 test completed, 1 failed
+
+> Task :app:testReleaseUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///workspace/work/moalem2/Moalem28/app/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 23s
+27 actionable tasks: 5 executed, 22 up-to-date

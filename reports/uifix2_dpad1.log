@@ -1,0 +1,13 @@
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: #159 @5 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: <none> [curFocus=null winFocus=true cv.focused=true cv.hasFocus=true touch=false]
+DpadSmallTest > dpadDownUpInSmallMode FAILED
+    java.lang.AssertionError: notes/g_maaref: focus lost after DPAD_DOWN 1
+> Task :app:testReleaseUnitTest FAILED
+BUILD FAILED in 1m 23s
+
+PNGs (0) in: /workspace/work/moalem2/reports/screens/20261216-052136

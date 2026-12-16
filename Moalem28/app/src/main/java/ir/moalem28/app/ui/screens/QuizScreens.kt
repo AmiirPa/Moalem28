@@ -79,6 +79,7 @@ import ir.moalem28.app.data.QuizFilter
 import ir.moalem28.app.data.QuizResult
 import ir.moalem28.app.data.UserState
 import ir.moalem28.app.ui.components.AdaptiveGrid
+import ir.moalem28.app.ui.components.adaptiveGridItems
 import ir.moalem28.app.ui.components.AppChip
 import ir.moalem28.app.ui.components.AssetImage
 import ir.moalem28.app.ui.components.Bullet
@@ -162,17 +163,16 @@ fun QuizHomeScreen(c: Content, st: UserState, nav: NavHostController) {
             }
         }
         item { SectionTitle("تست هر درس (تألیفی + ادوار)") }
-        item {
-            AdaptiveGrid(withQ.size, minCell = 250.dp, modifier = Modifier.padding(horizontal = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vertical = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp), spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
-                val s = withQ[i]
-                val last = st.quiz.firstOrNull { it.subjectId == s.id || it.subjectId.startsWith("sub:${s.id}|") }
-                SubjectTile(
-                    title = s.title, color = subjectColor(s.id), icon = subjectIcon(s.id),
-                    line = "${(sizes[s.id] ?: 0).fa()} سؤال" + (last?.let { " • آخرین: ${it.percent.toInt().fa()}٪" } ?: ""),
-                    progress = last?.let { (it.percent / 100f).coerceIn(0f, 1f) },
-                    share = ir.moalem28.app.data.Sharing.of(c, s.id),
-                ) { nav.go("quizset/${s.id}") }
-            }
+        // Lazy rows (v2.4.2): same look as the old AdaptiveGrid, but rows off screen are not composed.
+        adaptiveGridItems(withQ.size, minCell = 250.dp, keyPrefix = "qg", hPad = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vPad = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp, spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
+            val s = withQ[i]
+            val last = st.quiz.firstOrNull { it.subjectId == s.id || it.subjectId.startsWith("sub:${s.id}|") }
+            SubjectTile(
+                title = s.title, color = subjectColor(s.id), icon = subjectIcon(s.id),
+                line = "${(sizes[s.id] ?: 0).fa()} سؤال" + (last?.let { " • آخرین: ${it.percent.toInt().fa()}٪" } ?: ""),
+                progress = last?.let { (it.percent / 100f).coerceIn(0f, 1f) },
+                share = ir.moalem28.app.data.Sharing.of(c, s.id),
+            ) { nav.go("quizset/${s.id}") }
         }
         if (st.quiz.isNotEmpty()) {
             item { SectionTitle("سابقه آزمون‌ها") }

@@ -1,0 +1,46 @@
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/01_home_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/02_subject_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/03_notes_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/04_lesson_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/05_mindmap_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/06_planner_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/07_advice_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/08_quiz_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/09_more_dark.png 1078x2338
+ScreensDarkTest > screens PASSED
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/01_home_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/02_subject_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/03_notes_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/04_lesson_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/05_mindmap_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/06_planner_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/07_advice_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/08_quiz_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-053409/09_more_light.png 1078x2338
+ScreensLightTest > screens PASSED
+BUILD SUCCESSFUL in 36s
+
+PNGs (18) in: /workspace/work/moalem2/reports/screens/20261216-053409
+/workspace/work/moalem2/reports/screens/20261216-053409/01_home_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/01_home_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/02_subject_maaref_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/02_subject_maaref_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/03_notes_maaref_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/03_notes_maaref_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/04_lesson_maaref_1_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/04_lesson_maaref_1_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/05_mindmap_maaref_1_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/05_mindmap_maaref_1_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/06_planner_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/06_planner_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/07_advice_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/07_advice_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/08_quiz_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/08_quiz_light.png
+/workspace/work/moalem2/reports/screens/20261216-053409/09_more_dark.png
+/workspace/work/moalem2/reports/screens/20261216-053409/09_more_light.png
+HTML test report: /workspace/work/moalem2/reports/screens/20261216-053409/test-report/index.html   full log: /workspace/work/moalem2/reports/screens/20261216-053409/gradle.log

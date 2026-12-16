@@ -18,6 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.Key
@@ -111,6 +113,24 @@ fun Modifier.dpadBlock(state: LazyListState, viewport: () -> Rect?): Modifier = 
         }
         .focusRing(RoundedCornerShape(10.dp))
         .focusable()
+}
+
+/**
+ * Keypad phones (small-screen mode, v2.4.2): D-pad up/down leave a single-line text field and move the focus to
+ * the element above / below, instead of being swallowed by the field (the user was stuck in a search box).
+ * Left/right still move the cursor. No effect outside small-screen mode.
+ */
+fun Modifier.dpadExitField(): Modifier = composed {
+    if (!Compact.on) return@composed this
+    val fm = LocalFocusManager.current
+    this.onPreviewKeyEvent { e ->
+        if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+        when (e.key) {
+            Key.DirectionDown -> fm.moveFocus(FocusDirection.Down)
+            Key.DirectionUp -> fm.moveFocus(FocusDirection.Up)
+            else -> false
+        }
+    }
 }
 
 /** Registers [state] as the D-pad fallback scroller while this list is on screen. */

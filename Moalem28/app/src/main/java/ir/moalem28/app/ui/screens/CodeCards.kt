@@ -155,17 +155,20 @@ private val cueColors: List<Color> get() = Vivid
 @Composable
 private fun CueChip(cue: String, color: Color, big: Boolean = false) {
     val fg = readableOn(color)
+    // Small-screen mode (v2.4.2): the «big» chips of the code box use the regular chip size.
+    val small = ir.moalem28.app.ui.components.Compact.on
+    val large = big && !small
     val txt = buildAnnotatedString {
         val c = cue.fa()
         if (c.isNotEmpty()) {
-            withStyle(SpanStyle(fontWeight = FontWeight.Black, fontSize = if (big) 26.sp else 18.sp)) { append(c.substring(0, 1)) }
+            withStyle(SpanStyle(fontWeight = FontWeight.Black, fontSize = if (large) 26.sp else if (small) 15.sp else 18.sp)) { append(c.substring(0, 1)) }
             append(c.substring(1))
         }
     }
     Box(
-        Modifier.clip(RoundedCornerShape(12.dp)).background(ir.moalem28.app.ui.components.compactBrush(Brush.verticalGradient(listOf(lerpColor(color, Color.White, 0.15f), color)), lerpColor(color, Color.White, 0.15f)))
-            .padding(horizontal = if (big) 12.dp else 8.dp, vertical = if (big) 6.dp else 3.dp),
-    ) { Text(txt, color = fg, style = if (big) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
+        Modifier.clip(RoundedCornerShape(if (small) 8.dp else 12.dp)).background(ir.moalem28.app.ui.components.compactBrush(Brush.verticalGradient(listOf(lerpColor(color, Color.White, 0.15f), color)), lerpColor(color, Color.White, 0.15f)))
+            .padding(horizontal = if (large) 12.dp else if (small) 5.dp else 8.dp, vertical = if (large) 6.dp else if (small) 1.dp else 3.dp),
+    ) { Text(txt, color = fg, style = if (large) MaterialTheme.typography.titleLarge else if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold) }
 }
 
 /** The code sentence with every cue occurrence painted in its colour. */
@@ -212,32 +215,34 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
     var flipped by rememberSaveable(stateKey, startRevealed) { mutableStateOf(startRevealed) }
     val rot by animateFloatAsState(if (flipped) 180f else 0f, if (Motion.reduce) tween(0) else spring(dampingRatio = 0.75f, stiffness = 220f), label = "codeflip")
     val back = rot > 90f
-    val shape = RoundedCornerShape(22.dp)
+    // Small-screen mode (v2.4.2): compact card — tighter margins and paddings, smaller badge, type and front.
+    val small = ir.moalem28.app.ui.components.Compact.on
+    val shape = RoundedCornerShape(if (small) 12.dp else 22.dp)
     Column(
-        modifier.padding(horizontal = 16.dp, vertical = 7.dp).staggerIn().fillMaxWidth().clip(shape)
+        modifier.padding(horizontal = if (small) 6.dp else 16.dp, vertical = if (small) 3.dp else 7.dp).staggerIn().fillMaxWidth().clip(shape)
             .background(cs.surfaceContainerLow)
             .border(1.5.dp, c.copy(alpha = 0.45f), shape),
     ) {
         // header
         Row(
             Modifier.fillMaxWidth().background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c, lerpColor(c, if (cs.isDark) Color.Black else Color.White, 0.30f))), c))
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = if (small) 8.dp else 14.dp, vertical = if (small) 5.dp else 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(50.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.28f)).border(2.dp, Color.White.copy(alpha = 0.55f), CircleShape), contentAlignment = Alignment.Center) {
-                Text(emoji, fontSize = 26.sp)
+            Box(Modifier.size(if (small) 28.dp else 50.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.28f)).border(if (small) 1.dp else 2.dp, Color.White.copy(alpha = 0.55f), CircleShape), contentAlignment = Alignment.Center) {
+                Text(emoji, fontSize = if (small) 15.sp else 26.sp)
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(if (small) 6.dp else 12.dp))
             Column(Modifier.weight(1f)) {
-                if (m.title.isNotBlank()) Text(inline(ir.moalem28.app.ui.components.stripInline(m.title)), color = readableOn(c), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                if (m.title.isNotBlank()) Text(inline(ir.moalem28.app.ui.components.stripInline(m.title)), color = readableOn(c), style = if (small) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
                 if (kind.isNotBlank()) {
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(if (small) 2.dp else 4.dp))
                     Text(kind.fa(), color = readableOn(c), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
                         modifier = Modifier.clip(CircleShape).background(readableOn(c).copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 2.dp))
                 }
             }
             Icon(Icons.Rounded.Flip, if (flipped) "نمایش سؤال" else "نمایش کد", tint = readableOn(c).copy(alpha = 0.85f),
-                modifier = Modifier.clip(CircleShape).clickable { flipped = !flipped }.padding(6.dp))
+                modifier = Modifier.clip(CircleShape).clickable { flipped = !flipped }.padding(if (small) 3.dp else 6.dp))
         }
         // flipping body
         Box(
@@ -245,11 +250,11 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
                 .graphicsLayer { rotationY = rot; cameraDistance = 16f * density }
                 .clickable { flipped = !flipped },
         ) {
-            Column(Modifier.fillMaxWidth().graphicsLayer { rotationY = if (back) 180f else 0f }.padding(14.dp)) {
+            Column(Modifier.fillMaxWidth().graphicsLayer { rotationY = if (back) 180f else 0f }.padding(if (small) 7.dp else 14.dp)) {
                 if (!back) {
-                    Column(Modifier.fillMaxWidth().heightIn(min = 120.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                        Text("یادت هست؟", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = c)
-                        Spacer(Modifier.height(6.dp))
+                    Column(Modifier.fillMaxWidth().heightIn(min = if (small) 48.dp else 120.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        Text("یادت هست؟", style = if (small) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = c)
+                        Spacer(Modifier.height(if (small) 2.dp else 6.dp))
                         Text(
                             (if (parsed.keys.isNotEmpty()) "${parsed.keys.size.fa()} کلید دارد. " else "") + "اول در ذهنت بگو، بعد روی کارت بزن تا کد را ببینی.",
                             style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center,
@@ -271,21 +276,24 @@ fun RichCodeCard(m: Mnemonic, color: Color, stateKey: String, startRevealed: Boo
 private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.ui.components.InlineMarks) {
     val cs = MaterialTheme.colorScheme
     val dark = cs.isDark
-    val box = RoundedCornerShape(16.dp)
+    val small = ir.moalem28.app.ui.components.Compact.on // small-screen mode (v2.4.2): compact boxes and type
+    val box = RoundedCornerShape(if (small) 10.dp else 16.dp)
+    val bodyStyle = if (small) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium
+    val gap = if (small) 5.dp else 10.dp
     // 1) the code itself: big, centred, every cue painted in its own colour
     if (m.code.isNotBlank() || p.acronym) {
         Column(
             Modifier.fillMaxWidth().staggerIn().clip(box)
                 .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(c.copy(alpha = if (dark) 0.30f else 0.16f), c.copy(alpha = if (dark) 0.12f else 0.05f))), c.copy(alpha = if (dark) 0.30f else 0.16f)))
                 .border(1.5.dp, c.copy(alpha = 0.55f), box)
-                .padding(horizontal = 14.dp, vertical = 14.dp),
+                .padding(horizontal = if (small) 8.dp else 14.dp, vertical = if (small) 6.dp else 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (p.acronym) {
-                WrapRow(spacing = 6.dp) { p.cues.forEachIndexed { i, cue -> CueChip(cue, cueColors[i % cueColors.size], big = true) } }
+                WrapRow(spacing = if (small) 4.dp else 6.dp) { p.cues.forEachIndexed { i, cue -> CueChip(cue, cueColors[i % cueColors.size], big = true) } }
             } else {
                 Text(
-                    highlighted(m.code, p.cues, dark), style = MaterialTheme.typography.headlineSmall,
+                    highlighted(m.code, p.cues, dark), style = if (small) MaterialTheme.typography.titleSmall else MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black, color = cs.onSurface, textAlign = TextAlign.Center,
                 )
             }
@@ -293,25 +301,27 @@ private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.u
     }
     // 2) cue → term as a two-column table
     if (p.keys.isNotEmpty()) {
-        Spacer(Modifier.height(12.dp))
-        val tShape = RoundedCornerShape(14.dp)
+        Spacer(Modifier.height(if (small) 6.dp else 12.dp))
+        val tShape = RoundedCornerShape(if (small) 8.dp else 14.dp)
         val line = c.copy(alpha = if (dark) 0.45f else 0.28f)
         Column(Modifier.fillMaxWidth().staggerIn(60).clip(tShape).border(1.dp, line, tShape)) {
-            Row(Modifier.fillMaxWidth().background(c.copy(alpha = if (dark) 0.30f else 0.15f)).padding(vertical = 6.dp)) {
-                Text("نشانه", Modifier.weight(0.38f).padding(horizontal = 10.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = cs.onSurface)
-                Text("یعنی", Modifier.weight(0.62f).padding(horizontal = 10.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = cs.onSurface)
+            val cellPad = if (small) 5.dp else 10.dp
+            val headStyle = if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge
+            Row(Modifier.fillMaxWidth().background(c.copy(alpha = if (dark) 0.30f else 0.15f)).padding(vertical = if (small) 2.dp else 6.dp)) {
+                Text("نشانه", Modifier.weight(0.38f).padding(horizontal = cellPad), style = headStyle, fontWeight = FontWeight.Black, color = cs.onSurface)
+                Text("یعنی", Modifier.weight(0.62f).padding(horizontal = cellPad), style = headStyle, fontWeight = FontWeight.Black, color = cs.onSurface)
             }
             p.keys.forEachIndexed { i, k ->
                 Box(Modifier.fillMaxWidth().height(1.dp).background(line.copy(alpha = 0.6f)))
                 StaggerIndex(i + 1) {
                     Row(
-                        Modifier.fillMaxWidth().staggerIn().background(if (i % 2 == 1) c.copy(alpha = if (dark) 0.08f else 0.04f) else Color.Transparent).padding(vertical = 6.dp),
+                        Modifier.fillMaxWidth().staggerIn().background(if (i % 2 == 1) c.copy(alpha = if (dark) 0.08f else 0.04f) else Color.Transparent).padding(vertical = if (small) 2.dp else 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(Modifier.weight(0.38f).padding(horizontal = 8.dp)) {
+                        Box(Modifier.weight(0.38f).padding(horizontal = if (small) 4.dp else 8.dp)) {
                             if (k.cue.isNotEmpty()) CueChip(k.cue, cueColors[i % cueColors.size]) else Text("—", color = cs.onSurfaceVariant)
                         }
-                        Text(inline(k.term, mk), Modifier.weight(0.62f).padding(horizontal = 10.dp), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = cs.onSurface)
+                        Text(inline(k.term, mk), Modifier.weight(0.62f).padding(horizontal = cellPad), style = bodyStyle, fontWeight = FontWeight.Medium, color = cs.onSurface)
                     }
                 }
             }
@@ -319,27 +329,27 @@ private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.u
     }
     // 3) story and explanation in softer boxes
     if (m.story.isNotBlank()) {
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(gap))
         Column(
             Modifier.fillMaxWidth().staggerIn(120).clip(RoundedCornerShape(14.dp))
                 .background(ir.moalem28.app.ui.theme.containerOf(cs.tertiary))
-                .border(1.dp, cs.tertiary.copy(alpha = 0.40f), RoundedCornerShape(14.dp)).padding(12.dp),
+                .border(1.dp, cs.tertiary.copy(alpha = 0.40f), RoundedCornerShape(14.dp)).padding(if (small) 7.dp else 12.dp),
         ) {
             Text("📖  داستان", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = ir.moalem28.app.ui.theme.onContainerOf(cs.tertiary))
-            Spacer(Modifier.height(4.dp))
-            Text(inline(m.story, mk), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+            Spacer(Modifier.height(if (small) 2.dp else 4.dp))
+            Text(inline(m.story, mk), style = bodyStyle, color = cs.onSurface)
         }
     }
     if (m.explain.isNotBlank()) {
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(gap))
         Column(
             Modifier.fillMaxWidth().staggerIn(160).clip(RoundedCornerShape(14.dp))
                 .background(cs.surfaceVariant.copy(alpha = 0.7f))
-                .border(1.dp, cs.outlineVariant, RoundedCornerShape(14.dp)).padding(12.dp),
+                .border(1.dp, cs.outlineVariant, RoundedCornerShape(14.dp)).padding(if (small) 7.dp else 12.dp),
         ) {
             Text("💡  توضیح", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = c)
-            Spacer(Modifier.height(4.dp))
-            Text(inline(m.explain, mk), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+            Spacer(Modifier.height(if (small) 2.dp else 4.dp))
+            Text(inline(m.explain, mk), style = bodyStyle, color = cs.onSurface)
         }
     }
 }
@@ -347,7 +357,8 @@ private fun CodeBack(m: Mnemonic, p: ParsedCode, c: Color, mk: ir.moalem28.app.u
 /** Mode bar for code lists: list / pager, and «همه را نشان بده» (reveal all) in list mode. */
 @Composable
 fun CodesModeBar(pager: Boolean, onPager: (Boolean) -> Unit, reveal: Boolean, onReveal: (Boolean) -> Unit, color: Color) {
-    WrapRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+    val small = ir.moalem28.app.ui.components.Compact.on
+    WrapRow(Modifier.fillMaxWidth().padding(horizontal = if (small) 6.dp else 16.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 8.dp) {
         AppChip(selected = !pager, onClick = { onPager(false) }, color = color,
             label = { Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.AutoMirrored.Rounded.ViewList, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("فهرست") } })
         AppChip(selected = pager, onClick = { onPager(true) }, color = color,
