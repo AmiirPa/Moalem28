@@ -6,6 +6,7 @@
 # Usage: tools/screens.sh            # screenshots (light + dark) + smoke test
 #        tools/screens.sh shots      # screenshots only
 #        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash), normal + small mode
+#        tools/screens.sh dpad       # D-pad focus movement test only (small mode, small keypad phone)
 #        tools/screens.sh small      # small-screen mode only: small keypad phone (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
 # Test deps are testImplementation only: the release APK (tools/build_apk.sh) is unaffected.
 # Uses the RELEASE unit-test variant so it reuses the classes compiled by assembleRelease (no separate debug compile).
@@ -21,9 +22,10 @@ out=/workspace/work/moalem2/reports/screens/$ts
 mkdir -p "$out"
 case "${1:-all}" in
   shots) filt=(--tests 'ir.moalem28.app.ScreensLightTest' --tests 'ir.moalem28.app.ScreensDarkTest') ;;
-  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest') ;;
+  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
+  dpad)  filt=(--tests 'ir.moalem28.app.DpadSmallTest') ;;
   small1) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest') ;;
-  small) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest' --tests 'ir.moalem28.app.ScreensSmallPhoneDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest') ;;
+  small) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest' --tests 'ir.moalem28.app.ScreensSmallPhoneDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
   *)     filt=() ;;
 esac
 echo "sdk.dir=/tmp/tc/sdk" > local.properties

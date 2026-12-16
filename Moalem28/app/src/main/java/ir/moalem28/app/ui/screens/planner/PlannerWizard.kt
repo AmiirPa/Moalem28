@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens.planner
 
+import ir.moalem28.app.ui.components.dpadExitField
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -99,7 +100,7 @@ fun PlannerWizard(initial: PlannerConfig, c: Content, st: UserState, onDone: (Pl
                     if (!unknown) {
                         OutlinedTextField(
                             value = text, onValueChange = { text = it; cfg = cfg.copy(examDate = it.trim()) },
-                            label = { Text("تاریخ رسمی (مثل ۱۴۰۶/۰۵/۰۲)") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                            label = { Text("تاریخ رسمی (مثل ۱۴۰۶/۰۵/۰۲)") }, singleLine = true, modifier = Modifier.fillMaxWidth().dpadExitField(),
                             isError = Jalali.parse(text) == null,
                             // Persian digits on screen whatever was typed or stored (was «1406/۰۵/۲۰»: Latin year, Persian rest).
                             visualTransformation = ir.moalem28.app.ui.components.DigitsTransformation,
@@ -108,7 +109,7 @@ fun PlannerWizard(initial: PlannerConfig, c: Content, st: UserState, onDone: (Pl
                     } else {
                         OutlinedTextField(
                             value = ph, onValueChange = { ph = it; cfg = cfg.copy(placeholderDate = it.trim()) },
-                            label = { Text("تاریخ فرضی برای برنامه‌ریزی") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                            label = { Text("تاریخ فرضی برای برنامه‌ریزی") }, singleLine = true, modifier = Modifier.fillMaxWidth().dpadExitField(),
                             isError = Jalali.parse(ph) == null,
                             // Persian digits on screen whatever was typed or stored (was «1406/۰۵/۲۰»: Latin year, Persian rest).
                             visualTransformation = ir.moalem28.app.ui.components.DigitsTransformation,
@@ -284,7 +285,7 @@ fun PlannerWizard(initial: PlannerConfig, c: Content, st: UserState, onDone: (Pl
                         fun upd(n: FhSubject) { cfg = cfg.copy(fhSubjects = cfg.fhSubjects.mapIndexed { k, x -> if (k == i) n else x }) }
                         FancyCard(accent = vivid(5)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                OutlinedTextField(value = s.title, onValueChange = { upd(s.copy(title = it)) }, singleLine = true, label = { Text("نام درس") }, modifier = Modifier.weight(1f))
+                                OutlinedTextField(value = s.title, onValueChange = { upd(s.copy(title = it)) }, singleLine = true, label = { Text("نام درس") }, modifier = Modifier.weight(1f).dpadExitField())
                                 IconButton(onClick = { cfg = cfg.copy(fhSubjects = cfg.fhSubjects.filterIndexed { k, _ -> k != i }) }) { Icon(Icons.Rounded.Delete, "حذف") }
                             }
                             MinutesStepperCount("تعداد بخش/فصل", s.chapters) { upd(s.copy(chapters = it)) }

@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.dpadExitField
 import ir.moalem28.app.ui.components.compactDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -204,9 +205,9 @@ fun SettingsScreen(st: UserState, vm: AppViewModel, nav: NavHostController) {
             FancyCard {
                 var name by remember(st.name) { mutableStateOf(st.name) }
                 var target by remember(st.target) { mutableStateOf(st.target) }
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("نام (برای خوشامد)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("نام (برای خوشامد)") }, singleLine = true, modifier = Modifier.fillMaxWidth().dpadExitField())
                 Spacer(Modifier.height(8.dp))
-                OutlinedTextField(value = target, onValueChange = { target = it.latinDigits() }, label = { Text("تاریخ تقریبی آزمون (مثلاً ${"1406/05/02".fa()})") }, singleLine = true, visualTransformation = DigitsTransformation, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = target, onValueChange = { target = it.latinDigits() }, label = { Text("تاریخ تقریبی آزمون (مثلاً ${"1406/05/02".fa()})") }, singleLine = true, visualTransformation = DigitsTransformation, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii), modifier = Modifier.fillMaxWidth().dpadExitField())
                 val valid = Jalali.parse(target) != null
                 if (!valid) Text("تاریخ معتبر نیست؛ به شکل سال/ماه/روز بنویس (مثلاً ۱۴۰۶/۰۵/۰۲)؛ اعداد فارسی یا انگلیسی فرقی ندارد", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
                 Spacer(Modifier.height(8.dp))

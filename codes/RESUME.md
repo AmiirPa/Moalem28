@@ -104,3 +104,9 @@ PERF BUILD: app-debug.apk built OK (EXIT 0, past_img 210) with perf changes; not
 - Book field "how_to_study" (82/82, 32–43 lines each): built by codes/how_to_study_build.py → /workspace/work/tips_scratch/books/how_to_study.json → applied ONLY via `python3 codes/merge_books.py how_to_study` (new field-only mode; full mode now also keeps the field).
 - Kotlin: Models.kt (AdviceSection/AdviceBlock, Content.advice, Book.howToStudy), new ui/screens/AdviceScreen.kt (lazy: header item + one item per block, closed sections compose nothing), routes "advice" and "books/{id}" (BooksScreen focusId: shows one book + «نمایش همه منابع»), MoreScreen + Home card «مشاوره», BooksScreen card Collapsible «نحوه خواندن این کتاب», subject screen book card → books/<id>. Backups: reports/orig/advice_kt/.
 - :app:compileReleaseKotlin EXIT 0. Version NOT bumped.
+
+## 2026-12-16 05:40 — verify pass 2 + uifix2 → v2.4.2 (code 22)
+- ver-a..g cleared all 249 «با منبع چک شود» marks (96 lessons; backups reports/orig/verify2_*.json); val2 411 OK. Inconsistencies fixed: conservation order (s_dev_1/15), councils law Art.1 = 3 goals (s_asnad_10), arkan-e tarbiat (two different source passages; both kept, explained), abrogated verses (Ma'refat 8 cases ≈ 20+ verses; Suyuti 21→20; Khoei 1), recitation conditions pointer in t_religion_4.
+- Open human check: p_quran_10 syllable count 7/4 vs key.
+- uifix2: lazy grids, small-mode mindmap start, compact code cards, DpadTest, dpadExitField; report reports/uifix2_REPORT.md.
+- merge.py 411/411; version bumped 22 / 2.4.2; building.

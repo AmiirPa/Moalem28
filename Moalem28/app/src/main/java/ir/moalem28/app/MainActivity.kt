@@ -58,8 +58,10 @@ class MainActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         // Keypad phones: make sure the Compose view holds the window focus, so the first D-pad press already
         // moves the focus ring into the screen instead of being dropped.
+        // Only when nothing inside it has focus yet (v2.4.2): asking again while the inner Compose view holds the
+        // focus moved it to the outer ComposeView and dropped the focused element (seen in the D-pad test).
         if (ir.moalem28.app.ui.components.Compact.on && currentFocus == null && event.action == android.view.KeyEvent.ACTION_DOWN) {
-            findViewById<android.view.ViewGroup>(android.R.id.content)?.getChildAt(0)?.let { v -> v.isFocusable = true; v.requestFocus() }
+            findViewById<android.view.ViewGroup>(android.R.id.content)?.getChildAt(0)?.let { v -> if (!v.hasFocus()) { v.isFocusable = true; v.requestFocus() } }
         }
         if (super.dispatchKeyEvent(event)) return true
         if (!ir.moalem28.app.ui.components.Compact.on || event.action != android.view.KeyEvent.ACTION_DOWN) return false

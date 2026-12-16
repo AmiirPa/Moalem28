@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.dpadExitField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -512,7 +513,7 @@ private fun LazyListScope.settingsTab(d: PlannerData, st: UserState, pvm: Planne
             Text("تاریخ آزمون", fontWeight = FontWeight.Black)
             Text(if (cfg.examDate.isBlank()) "الان تاریخ فرضی است. فقط تاریخ اعلام‌شده رسمی را وارد کن." else "تاریخ واردشده توسط تو.", style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(
-                value = text, onValueChange = { text = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                value = text, onValueChange = { text = it }, singleLine = true, modifier = Modifier.fillMaxWidth().dpadExitField(),
                 label = { Text("تاریخ رسمی (خالی = اعلام نشده)") },
                 isError = text.isNotBlank() && Jalali.parse(text) == null,
                 supportingText = { Text(if (text.isBlank()) "خالی: برنامه با تاریخ فرضی" else Jalali.parse(text)?.let { Jalali.format(it).fa() } ?: "تاریخ شمسی معتبر نیست") },

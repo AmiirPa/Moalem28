@@ -157,7 +157,7 @@ fun Modifier.contentWidth(max: Dp = MaxContentWidth): Modifier =
 
 /** Wraps every item of a lazy list so it is centred and width-capped on wide screens. */
 @OptIn(ExperimentalFoundationApi::class)
-internal class CenteredListScope(private val inner: LazyListScope, private val start: Long = 0L) : LazyListScope {
+internal class CenteredListScope(private val inner: LazyListScope, private val start: Long = 0L, val availWidth: Dp = Dp.Unspecified) : LazyListScope {
     private var counter = 0
     override fun item(key: Any?, contentType: Any?, content: @Composable LazyItemScope.() -> Unit) {
         val idx = counter++
@@ -218,6 +218,42 @@ fun <T> LazyListScope.cardGrid(list: List<T>, columns: Int, key: ((T) -> Any)? =
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.Top) {
             rows[i].forEach { t -> Box(Modifier.weight(1f)) { Column { cell(t) } } }
             repeat(columns - rows[i].size) { Spacer(Modifier.weight(1f)) }
+        }
+    }
+}
+
+/**
+ * Lazy version of [AdaptiveGrid] for long lists inside a [ScreenList] body: every row of cells is its own
+ * lazy item (rows off screen are never composed), with exactly the same look as an [AdaptiveGrid] given
+ * `Modifier.padding(horizontal = [hPad], vertical = [vPad])` — same column rule, spacing and equal-height rows.
+ * The column count comes from the list width ScreenList measured (items are capped at [MaxContentWidth]).
+ */
+fun LazyListScope.adaptiveGridItems(
+    count: Int,
+    minCell: Dp,
+    keyPrefix: String,
+    hPad: Dp = 0.dp,
+    vPad: Dp = 0.dp,
+    spacing: Dp = 8.dp,
+    maxColumns: Int = 8,
+    cell: @Composable (index: Int) -> Unit,
+) {
+    if (count <= 0) return
+    val listW = (this as? CenteredListScope)?.availWidth?.takeIf { it != Dp.Unspecified } ?: 360.dp
+    val inner = minOf(listW, MaxContentWidth) - hPad * 2
+    val cols = ((inner + spacing) / (minCell + spacing)).toInt().coerceIn(1, maxColumns.coerceAtLeast(1))
+    val rows = (count + cols - 1) / cols
+    items(rows, key = { r -> "${keyPrefix}_${cols}_$r" }) { r ->
+        val first = r * cols
+        val last = minOf(first + cols, count)
+        Row(
+            Modifier.fillMaxWidth()
+                .padding(start = hPad, end = hPad, top = if (r == 0) vPad else spacing, bottom = if (r == rows - 1) vPad else 0.dp)
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(spacing),
+        ) {
+            for (i in first until last) Box(Modifier.weight(1f).fillMaxHeight()) { StaggerIndex(i - first) { cell(i) } }
+            repeat(cols - (last - first)) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
@@ -336,14 +372,16 @@ fun ScreenList(
     val start = remember { System.currentTimeMillis() }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     if (Compact.on) RegisterKeyScroll(listState)
-    Box(Modifier.fillMaxSize()) {
+    // BoxWithConstraints (draws exactly like a Box): the list width lets adaptiveGridItems pick its columns.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val listW = maxWidth
         LazyColumn(
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
             state = listState,
             contentPadding = PaddingValues(bottom = if (Compact.on) 8.dp else 28.dp),
         ) {
             item(key = "__hero") { HeroHeader(title, subtitle, onBack = onBack, tint = tint, trailing = trailing, content = header) }
-            val centred = CenteredListScope(this, start)
+            val centred = CenteredListScope(this, start, listW)
             centred.item(key = "__gap") { Spacer(Modifier.height(if (Compact.on) 3.dp else 8.dp)) }
             centred.body()
             item(key = "__insets") {

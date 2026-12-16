@@ -272,7 +272,35 @@ private fun MindCanvas(root: MindNode, accent: Color, radial: Boolean, icon: Ima
         val fitZ = min(availW / b.width, availH / b.height).coerceIn(0.2f, 1.2f)
         val minRead = if (Compact.on) 0.85f else 0.7f
         val cx = (left + right) / 2f; val cy = top + (viewSize.height - top) / 2f
-        if (readable && fitZ < minRead) {
+        if (readable && Compact.on && fitZ < minRead) {
+            // Small-screen mode (v2.4.2): start with the root and its first branches on screen. Width: the root plus
+            // the first-level bubbles of the right-hand side (RTL reading starts there; radial: all of them), zoomed
+            // to fit (never below a still-legible 0.6) and right-aligned. Height: that region centred when it fits;
+            // else the root and the first branch in reading order (the top one) are kept on screen, as high as possible.
+            val rootN = layout.root
+            val firsts = rootN.kids
+            val group = if (layout.radial) firsts else firsts.filter { it.side == 1 }.ifEmpty { firsts }
+            fun union(a: Rect, b: Rect) = Rect(min(a.left, b.left), min(a.top, b.top), max(a.right, b.right), max(a.bottom, b.bottom))
+            var reg = rootN.rect
+            group.forEach { k -> reg = union(reg, k.rect) }
+            val firstBranch = group.minByOrNull { it.rect.top }
+            val head = firstBranch?.let { union(rootN.rect, it.rect) } ?: rootN.rect
+            val z = min(availW / reg.width, availH / head.height).coerceIn(0.6f, minRead)
+            zoom = z
+            val px = right - margin / 2 - reg.right * z
+            val bottom = viewSize.height - margin / 2
+            val py = when {
+                reg.height * z <= availH -> cy - reg.center.y * z
+                head.height * z <= availH -> {
+                    // top of the region at the top, unless that pushes the root below the bottom edge
+                    val topAligned = top + margin / 2 - reg.top * z
+                    val rootFits = bottom - head.bottom * z
+                    min(topAligned, rootFits).coerceAtLeast(top + margin / 2 - head.top * z)
+                }
+                else -> cy - rootN.cy * z
+            }
+            pan = Offset(px, py)
+        } else if (readable && fitZ < minRead) {
             val r = layout.nodes.firstOrNull { it.depth == 0 }
             val fx = r?.cx ?: b.center.x; val fy = r?.cy ?: b.center.y
             zoom = minRead
