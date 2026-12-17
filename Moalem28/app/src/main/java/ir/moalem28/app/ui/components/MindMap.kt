@@ -167,10 +167,12 @@ private val EmojiHints = listOf(
  * branches each get their own vivid colour and their descendants lighter shades of it.
  */
 @Composable
-fun MindMapView(root: MindNode, accent: Color, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+fun MindMapView(root: MindNode, accent: Color, modifier: Modifier = Modifier, icon: ImageVector? = null, initialView: Int = -1, showChips: Boolean = true) {
     // Small-screen mode opens the readable outline first; the graphic map is one tap away.
-    var view by rememberSaveable { mutableIntStateOf(if (Compact.on) 2 else 0) } // 0 tree, 1 radial, 2 outline
+    // The SmallPhone layer (v2.4.3) has its own list and view chips: it asks for one view and hides these chips.
+    var view by rememberSaveable(initialView) { mutableIntStateOf(if (initialView >= 0) initialView else if (Compact.on) 2 else 0) } // 0 tree, 1 radial, 2 outline
     Column(modifier) {
+        if (showChips) {
         val opts = if (Compact.on) listOf(Triple(2, "فهرست", null), Triple(0, "نقشه درختی", null), Triple(1, "شعاعی", null))
             else listOf(Triple(0, "درختی", Icons.Rounded.AccountTree), Triple(1, "شعاعی", Icons.Rounded.BubbleChart), Triple(2, "نمای فهرستی", Icons.Rounded.FormatListBulleted))
         WrapRow(Modifier.fillMaxWidth().padding(horizontal = if (Compact.on) 6.dp else 16.dp, vertical = if (Compact.on) 2.dp else 6.dp), spacing = if (Compact.on) 4.dp else 8.dp) {
@@ -178,6 +180,7 @@ fun MindMapView(root: MindNode, accent: Color, modifier: Modifier = Modifier, ic
                 AppChip(selected = view == k, onClick = { view = k }, color = accent,
                     label = { Row(verticalAlignment = Alignment.CenterVertically) { if (ic != null) { Icon(ic, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)) }; Text(l) } })
             }
+        }
         }
         if (view == 2) MindOutline(root, accent, Modifier.weight(1f).fillMaxWidth())
         else MindCanvas(root, accent, radial = view == 1, icon = icon, modifier = Modifier.weight(1f).fillMaxWidth())

@@ -109,4 +109,12 @@ PERF BUILD: app-debug.apk built OK (EXIT 0, past_img 210) with perf changes; not
 - ver-a..g cleared all 249 «با منبع چک شود» marks (96 lessons; backups reports/orig/verify2_*.json); val2 411 OK. Inconsistencies fixed: conservation order (s_dev_1/15), councils law Art.1 = 3 goals (s_asnad_10), arkan-e tarbiat (two different source passages; both kept, explained), abrogated verses (Ma'refat 8 cases ≈ 20+ verses; Suyuti 21→20; Khoei 1), recitation conditions pointer in t_religion_4.
 - Open human check: p_quran_10 syllable count 7/4 vs key.
 - uifix2: lazy grids, small-mode mindmap start, compact code cards, DpadTest, dpadExitField; report reports/uifix2_REPORT.md.
-- merge.py 411/411; version bumped 22 / 2.4.2; building.
+- v2.4.2 built+tested+delivered; commit d34dfe5 tag v2.4.2 local; push pending GitHub reconnect.
+
+## 2026-12-16 07:40 — user: content gaps + SmallPhone looks terrible
+- content-audit → reports/content_audit.{md,json}. Fix agents: fix3-a (c_*,s_*), fix3-b (g_,p_,t_,d_ except g_law_6/7/13), fix3-c (9 contradictions, g_law_6/7/13, new lessons for 11 gaps). Brief codes/BRIEF_FIX3.md.
+- smallphone-visual: dedicated ui/smallphone layer (lively solid colours, big crisp text, keypad), A56 identical.
+- After all: grep hedges, val2 all, merge.py, bump v2.4.3 code 23, build, screens.sh, zip_source, deliver; push (needs GitHub reconnect; local commit d34dfe5/tag v2.4.2 not pushed).
+
+## 2026-12-16 07:40 — SmallPhone dedicated UI layer (not built, no version bump)
+- New package ui/smallphone (HTheme/HKit/HRoot/HNotes/HQuiz/HSettings); MainActivity routes to it when small-screen mode is on. Report reports/smallphone_visual/REPORT.md; backups reports/orig/smallphone_visual/. Full screens.sh PASS (run 20261216-073350); normal shots unchanged.

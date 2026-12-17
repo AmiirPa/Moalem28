@@ -130,6 +130,14 @@ private fun App() {
         // Small-screen mode also drops decorative motion (cheaper on MT6737-class phones).
         ir.moalem28.app.ui.components.Motion.reduce = st.reduceMotion || sysReduce || compact
     }
+    val prefs = ir.moalem28.app.ui.theme.ReadPrefs(bold = st.boldText, highlight = st.highlight, underline = st.underline, align = st.align, hlHue = st.hlHue)
+    // Small-screen mode (v2.4.3): the dedicated small keypad phone layer (ui/smallphone) with its own theme and key screens.
+    if (compact) {
+        ir.moalem28.app.ui.smallphone.SmallPhoneTheme(dark = dark, fontFamily = family, textScale = st.smallTextScale, prefs = prefs) {
+            ir.moalem28.app.ui.smallphone.SmallPhoneRoot(vm)
+        }
+        return
+    }
     Moalem28Theme(
         dark = dark, fontFamily = family, fontScale = if (compact) st.smallTextScale else st.fontScale, compact = compact,
         paletteId = st.paletteId, customColor = st.customColor,
