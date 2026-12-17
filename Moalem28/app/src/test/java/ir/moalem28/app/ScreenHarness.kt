@@ -41,7 +41,9 @@ object ScreenHarness {
         settle(rule, 1500)
         // Small-screen mode loads notes / past exams after the first screen: wait for them (real time).
         val d2 = System.currentTimeMillis() + 120_000
-        while (!ir.moalem28.app.data.ContentRepo.fullLoaded.value && System.currentTimeMillis() < d2) { Thread.sleep(200); settle(rule, 100) }
+        // fullLoaded is a process-wide flag that stays true from an earlier test class in the same JVM: also wait until
+        // this activity's view model has the notes (else the second small-mode class shot empty «درسنامه» screens).
+        while ((!ir.moalem28.app.data.ContentRepo.fullLoaded.value || vm.content.value?.notes.isNullOrEmpty()) && System.currentTimeMillis() < d2) { Thread.sleep(200); settle(rule, 100) }
         settle(rule, 500)
     }
 

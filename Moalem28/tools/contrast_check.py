@@ -116,3 +116,33 @@ for i in range(0, len(rows), 2):
     a, b = rows[i], rows[i + 1]
     f = lambda r: f"{r['primary/bg']:5.2f} {r['onPrimary/primary']:5.2f} {r['onPrimaryContainer/primaryContainer (table header)']:5.2f} {r['harmony/bg min']:5.2f} {r['harmony/surfaceContainer min']:5.2f} {r['onContainerOf/containerOf min (pills, badges, headers)']:5.2f}" + (" *" if r['accent_moved_by_fixer'] else "")
     print(f"  {a['palette']:15s} {f(a)} | {f(b)}", file=sys.stderr)
+
+# ---------------------------------------------------------------- Hanofer layer (ui/hanofer/HTheme.kt, v2.4.3)
+# Solid colours only (no blending), so the pairs are checked exactly as drawn.
+H_HUES = [(0x1565C0, 0x7DBBFF), (0x2E7D32, 0x7DD87F), (0xC62828, 0xFF8A80), (0x6A1B9A, 0xD59CFF), (0x00695C, 0x4FD8C4),
+          (0xBF360C, 0xFFAB80), (0xAD1457, 0xFF80B8), (0x283593, 0xA5AEFF), (0x8B4513, 0xFFC266), (0x00727F, 0x5CE1EE)]
+H_MODES = {
+    "light": dict(bg=0xFFFFFF, ink=0x111111, ink2=0x3A3A3A, line=0x6B6B6B, accent=0x00695C, ok=0x1B7A2B, bad=0xC62828,
+                  mark=0xFFE433, onMark=0x111111, tip=0xB45F00, okText=0x1B7A2B, badText=0xC62828),
+    "dark": dict(bg=0x000000, ink=0xFFFFFF, ink2=0xD6D6D6, line=0x9A9A9A, accent=0x00695C, ok=0x1B7A2B, bad=0xC62828,
+                 mark=0xFFE433, onMark=0x111111, tip=0xFFB74D, okText=0x7DD87F, badText=0xFF8A80),
+}
+FOCUS_FRAME = 0x111111
+print("\nHANOFER LAYER (solid colours, exact):", file=sys.stderr)
+h_fail = 0
+for mode, m in H_MODES.items():
+    bg = hexc(m["bg"]); W = WHITE
+    checks = [("ink/bg", m["ink"], m["bg"], 4.5), ("ink2/bg (secondary text)", m["ink2"], m["bg"], 4.5),
+              ("line/bg (borders, non-text)", m["line"], m["bg"], 3.0), ("white/accent (top bar, tabs)", 0xFFFFFF, m["accent"], 4.5),
+              ("white/ok band", 0xFFFFFF, m["ok"], 4.5), ("white/bad band", 0xFFFFFF, m["bad"], 4.5),
+              ("ok text/bg", m["okText"], m["bg"], 4.5), ("bad text/bg", m["badText"], m["bg"], 4.5),
+              ("onMark/mark (highlight, focused text)", m["onMark"], m["mark"], 4.5), ("focus frame/mark", FOCUS_FRAME, m["mark"], 3.0),
+              ("focus frame/bg", FOCUS_FRAME if mode == "light" else m["mark"], m["bg"], 3.0), ("tip/bg (نکته تستی)", m["tip"], m["bg"], 4.5)]
+    for i, (band, dtext) in enumerate(H_HUES):
+        checks.append((f"white/hue{i} band", 0xFFFFFF, band, 4.5))
+        checks.append((f"hue{i} text/bg", band if mode == "light" else dtext, m["bg"], 4.5))
+    for lab, f, b, mn in checks:
+        v = contrast(hexc(f), hexc(b)); ok = v >= mn; h_fail += 0 if ok else 1
+        print(f"  {mode:5s} {v:5.2f} {'OK ' if ok else 'LOW'} (≥{mn}) {lab}", file=sys.stderr)
+print(f"  Hanofer pairs below minimum: {h_fail}", file=sys.stderr)
+if h_fail: sys.exit(1)

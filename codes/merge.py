@@ -3,6 +3,23 @@ NJ = '/workspace/work/moalem2/Moalem28/app/src/main/assets/notes.json'
 os.makedirs('/workspace/work/moalem2/reports/orig', exist_ok=True)
 shutil.copy(NJ, '/workspace/work/moalem2/reports/orig/notes.json.%d' % int(time.time()))
 n = json.load(open(NJ))
+# --- register new lessons (codes/new_lessons.json) into subject lists; idempotent ---
+_REG = '/workspace/work/moalem2/codes/new_lessons.json'
+if os.path.exists(_REG):
+    _have = {l['id'] for s in n for l in s['lessons']}
+    _added = []
+    for _e in json.load(open(_REG)):
+        if _e['id'] in _have:
+            continue
+        _subj = next((s for s in n if s.get('subjectId') == _e['subject']), None)
+        if _subj is None:
+            print('REG: unknown subject', _e['subject'], 'for', _e['id']); continue
+        _ls = _subj['lessons']
+        _pos = next((i + 1 for i, l in enumerate(_ls) if l['id'] == _e.get('after')), len(_ls))
+        _ls.insert(_pos, {'id': _e['id'], 'title': _e['title'], 'body': '', 'codes': [], 'mindmap': {}, 'questions': []})
+        _have.add(_e['id']); _added.append(_e['id'])
+    print('registered new lessons:', _added)
+# --- end register ---
 idx = {l['id']: l for s in n for l in s['lessons']}
 mb = mc = bad = 0
 for f in sorted(glob.glob('/workspace/work/moalem2/codes/L/*.json')):

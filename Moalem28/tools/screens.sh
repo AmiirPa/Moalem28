@@ -7,6 +7,7 @@
 #        tools/screens.sh shots      # screenshots only
 #        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash), normal + small mode
 #        tools/screens.sh dpad       # D-pad focus movement test only (small mode, Hanofer 5300)
+#        tools/screens.sh hanofer    # Hanofer 5300 at real 240x320 px, ldpi + mdpi, light + dark, auto mode (dedicated Hanofer UI)
 #        tools/screens.sh small      # small-screen mode only: Hanofer 5300 (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
 # Test deps are testImplementation only: the release APK (tools/build_apk.sh) is unaffected.
 # Uses the RELEASE unit-test variant so it reuses the classes compiled by assembleRelease (no separate debug compile).
@@ -25,6 +26,7 @@ case "${1:-all}" in
   smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
   dpad)  filt=(--tests 'ir.moalem28.app.DpadSmallTest') ;;
   small1) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest') ;;
+  hanofer) filt=(--tests 'ir.moalem28.app.HanoferLdpiLightTest' --tests 'ir.moalem28.app.HanoferLdpiDarkTest' --tests 'ir.moalem28.app.HanoferMdpiLightTest' --tests 'ir.moalem28.app.HanoferMdpiDarkTest') ;;
   small) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest' --tests 'ir.moalem28.app.ScreensHanoferDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
   *)     filt=() ;;
 esac
