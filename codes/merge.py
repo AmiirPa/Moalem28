@@ -38,6 +38,15 @@ for f in sorted(glob.glob('/workspace/work/moalem2/codes/L/*.json')):
         l['codes'] = d['codes']; mc += 1
     if d.get('mindmap'):
         l['mindmap'] = d['mindmap']
+# --- fill practice questions for new lessons (codes/new_questions.json); idempotent: only when list is empty ---
+_NQ = '/workspace/work/moalem2/codes/new_questions.json'
+if os.path.exists(_NQ):
+    _filled = []
+    for _lid, _qs in json.load(open(_NQ)).items():
+        if _lid in idx and not idx[_lid].get('questions') and _qs:
+            idx[_lid]['questions'] = _qs; _filled.append(_lid)
+    print('filled questions:', _filled)
+# --- end fill questions ---
 json.dump(n, open(NJ, 'w'), ensure_ascii=False, separators=(',', ':'))  # minified (v2.4 perf)
 full = sum('جمع‌بندی در یک نگاه' in l.get('body', '') for l in idx.values())
 print('merged bodies', mb, 'codes', mc, 'bad', bad, 'full now', full, '/', len(idx))
