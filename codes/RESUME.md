@@ -118,3 +118,10 @@ PERF BUILD: app-debug.apk built OK (EXIT 0, past_img 210) with perf changes; not
 
 ## 2026-12-16 07:40 — SmallPhone dedicated UI layer (not built, no version bump)
 - New package ui/smallphone (HTheme/HKit/HRoot/HNotes/HQuiz/HSettings); MainActivity routes to it when small-screen mode is on. Report reports/smallphone_visual/REPORT.md; backups reports/orig/smallphone_visual/. Full screens.sh PASS (run 20261216-073350); normal shots unchanged.
+
+## 2026-12-18 02:56 — v2.4.4 delivered (code 24)
+- merge.py: 421/421 lessons (10 new: s_dev_16, s_edpsy_21/22, s_tech_24, c_principles_14/15, g_eng_10, t_care_15, d_defa_3_6, d_defa_2_5). val2 all OK; 0 «تأیید نشده»/«با منبع چک شود».
+- advice: new section exam28 (44 cards) via advice_build.py + add_advice.py.
+- past.json: 840A (61 Q) + 537E (34 Q) مشاور 1400-1401 via tools/add_past_exams.py; no official key; 1399 not found.
+- screens.sh full PASS (20261218-025029), build_apk OK signature OK; reports/Moalem28-v2.4.4.apk + -source.zip + .gitbundle. Local commit bfc9ff7, tag v2.4.4. User pushes to GitHub himself.
+- Remaining: 31 g/p/d lessons missing a standard section; 23 c_/s_ traps headings not renamed (25-cap); thin lessons; p_quran_10 human check.
