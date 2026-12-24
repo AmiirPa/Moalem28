@@ -271,6 +271,7 @@ fun AppRoot(vm: AppViewModel) {
                     composable("qhub") { ir.moalem28.app.ui.screens.QHubScreen(nav) }
                     composable("qapp/{a}") { e -> ir.moalem28.app.ui.screens.QAppScreen(e.arguments?.getString("a").orEmpty(), nav) }
                     composable("qsub/{a}/{s}") { e -> ir.moalem28.app.ui.screens.QSubjectScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), nav) }
+                    composable("qch/{a}/{s}/{c}") { e -> ir.moalem28.app.ui.screens.QChapterScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), e.arguments?.getString("c")?.toIntOrNull() ?: 0, nav) }
                     composable("qles/{a}/{s}/{c}/{l}") { e ->
                         ir.moalem28.app.ui.screens.QLessonScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), e.arguments?.getString("c")?.toIntOrNull() ?: 0, e.arguments?.getString("l")?.toIntOrNull() ?: 0, nav)
                     }

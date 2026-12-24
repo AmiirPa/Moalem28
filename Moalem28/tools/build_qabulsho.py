@@ -241,7 +241,7 @@ def build(libroot, app_id, name):
     res = {"id": app_id, "name": name, "catalog": a.get("catalogTitle") or name, "groups": groups}
     er = a.get("examResources")
     if isinstance(er, dict) and er.get("items"):
-        res["resources"] = {"t": plain(er.get("title")), "i": [{"t": plain(i.get("title")), "b": body(i.get("description"))} for i in er["items"]]}
+        res["resources"] = {"t": plain(er.get("title")), "i": [dict({"t": plain(i.get("title")), "b": body(i.get("description"))}, **({"s": i["subjectId"]} if i.get("subjectId") else {})) for i in er["items"]]}
     if a.get("interview") and os.path.exists(os.path.join(L, a["interview"])):
         iv = json.load(open(os.path.join(L, a["interview"]), encoding="utf-8"))
         res["interview"] = {"t": plain((iv.get("metadata") or {}).get("title") or "مصاحبه"), "i": split_big(interview(iv))}
@@ -255,7 +255,8 @@ def main():
         d = os.path.join(OUT, app_id)
         os.makedirs(d, exist_ok=True)
         for f0 in os.listdir(d):
-            os.remove(os.path.join(d, f0))
+            if f0.endswith(".json"):  # keep the brand images (app.png, logo.png)
+                os.remove(os.path.join(d, f0))
         size = 0
         for g in res["groups"]:
             for s in g["s"]:

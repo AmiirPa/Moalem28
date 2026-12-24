@@ -12,7 +12,6 @@ import org.robolectric.annotation.LooperMode
 /** «اپ‌های قبول شو»: the hub, each app's home, a subject, a lesson, its quiz and the interview guide. */
 val QABUL_SCREENS = listOf(
     "q01_home" to "home",
-    "q02_more" to "more",
     "q03_hub" to "qhub",
     "q04_app_ap1406" to "qapp/ap1406",
     "q05_app_dastgahejraei" to "qapp/dastgahejraei",
@@ -25,6 +24,9 @@ val QABUL_SCREENS = listOf(
     "q12_past_1404" to "qsub/amoozegari/previous_year_questions",
     "q13_interview" to "qdocs/ap1406/iv",
     "q14_resources" to "qdocs/dastgahejraei/res",
+    "q15_subject_general_dast" to "qsub/dastgahejraei/general_knowledge",
+    "q16_chapter_maaref" to "qch/ap1406/islamic_knowledge/0",
+    "q17_quiz_amoozegari" to "qquiz/amoozegari/amoozegari_riazi/0/0",
 )
 
 abstract class QabulshoScreensBase(private val theme: String) {

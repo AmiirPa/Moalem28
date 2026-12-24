@@ -29,7 +29,7 @@ data class QIndex(
 @Serializable data class QGroup(val t: String, val s: List<QSubRef> = emptyList())
 @Serializable data class QSubRef(val id: String, val t: String, val d: String = "", val x: String = "study", val n: Int = 0, val nc: Int = 0)
 @Serializable data class QDocs(val t: String = "", val i: List<QDoc> = emptyList())
-@Serializable data class QDoc(val t: String = "", val b: String = "", val g: String? = null)
+@Serializable data class QDoc(val t: String = "", val b: String = "", val g: String? = null, val s: String? = null)
 
 @Serializable data class QSubject(val id: String, val t: String, val c: List<QChapter> = emptyList())
 @Serializable data class QChapter(val t: String, val l: List<QLesson> = emptyList())
