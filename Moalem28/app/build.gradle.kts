@@ -1,3 +1,4 @@
+import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,8 +14,8 @@ android {
         applicationId = "ir.moalem28.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 25
-        versionName = "2.4.5"
+        versionCode = 26
+        versionName = "2.5.0"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -22,7 +23,7 @@ android {
     // Put them in a git-ignored keystore.properties at the project root (storeFile, storePassword, keyAlias,
     // keyPassword) or set MOALEM28_KEYSTORE, MOALEM28_STORE_PASSWORD, MOALEM28_KEY_ALIAS, MOALEM28_KEY_PASSWORD.
     // Without them the build falls back to the local debug key.
-    val keystoreProps = java.util.Properties().apply {
+    val keystoreProps = Properties().apply {
         val f = rootProject.file("keystore.properties")
         if (f.exists()) f.inputStream().use { load(it) }
     }

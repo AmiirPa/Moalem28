@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PictureAsPdf
@@ -90,6 +91,7 @@ private val MoreColors: List<Color> get() = ir.moalem28.app.ui.theme.Harmony.col
 fun MoreScreen(nav: NavHostController) {
     val cols = gridColumns()
     val entries = listOf(
+        Triple("اپ‌های قبول شو", Icons.Rounded.Apps, "qhub") to "سه اپلیکیشن کامل، هر کدام جدا",
         Triple("پلنر مطالعه", Icons.Rounded.CalendarMonth, "planner") to "برنامه روزانه بعد از مدرسه",
         Triple("تایمر پومودورو", Icons.Rounded.Timer, "timer") to "تمرکز و ثبت دقیقه‌های مطالعه",
         Triple("حیطه‌ها و سرفصل‌ها", Icons.Rounded.CollectionsBookmark, "domains") to "تیک زدن سرفصل‌های خوانده‌شده",

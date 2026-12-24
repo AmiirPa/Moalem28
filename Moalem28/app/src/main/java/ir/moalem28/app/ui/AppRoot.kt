@@ -267,6 +267,17 @@ fun AppRoot(vm: AppViewModel) {
                     composable("past") { PastHomeScreen(c, st, nav) }
                     composable("past/{id}") { e -> PastExamScreen(c, e.arguments?.getString("id").orEmpty(), nav) }
                     composable("settings") { SettingsScreen(st, vm, nav) }
+                    // «اپ‌های قبول شو»: three separate apps inside معلم ۲۸
+                    composable("qhub") { ir.moalem28.app.ui.screens.QHubScreen(nav) }
+                    composable("qapp/{a}") { e -> ir.moalem28.app.ui.screens.QAppScreen(e.arguments?.getString("a").orEmpty(), nav) }
+                    composable("qsub/{a}/{s}") { e -> ir.moalem28.app.ui.screens.QSubjectScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), nav) }
+                    composable("qles/{a}/{s}/{c}/{l}") { e ->
+                        ir.moalem28.app.ui.screens.QLessonScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), e.arguments?.getString("c")?.toIntOrNull() ?: 0, e.arguments?.getString("l")?.toIntOrNull() ?: 0, nav)
+                    }
+                    composable("qquiz/{a}/{s}/{c}/{l}") { e ->
+                        ir.moalem28.app.ui.screens.QQuizScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("s").orEmpty(), e.arguments?.getString("c")?.toIntOrNull() ?: 0, e.arguments?.getString("l")?.toIntOrNull() ?: 0, nav)
+                    }
+                    composable("qdocs/{a}/{k}") { e -> ir.moalem28.app.ui.screens.QDocsScreen(e.arguments?.getString("a").orEmpty(), e.arguments?.getString("k").orEmpty(), nav) }
                 }
             }
         }
