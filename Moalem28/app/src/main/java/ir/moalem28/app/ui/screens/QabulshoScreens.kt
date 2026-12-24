@@ -343,7 +343,8 @@ fun QHubScreen(nav: NavHostController) {
         Qabulsho.apps.forEachIndexed { i, app ->
             item(key = "app_${app.id}") {
                 val idx = indexes.getOrNull(i)
-                FancyCard(onClick = { nav.go("qapp/${app.id}") }, accent = brandOf(app.id)) {
+                // The original app itself when this phone can run it; otherwise the built-in version.
+                FancyCard(onClick = { if (!ir.moalem28.app.qflutter.QFlutter.open(ctx, app.id)) nav.go("qapp/${app.id}") }, accent = brandOf(app.id)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AppIcon(app.id, 60.dp)
                         Spacer(Modifier.width(14.dp))

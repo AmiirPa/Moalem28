@@ -6,6 +6,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+/** Engine build of the original Qabulsho apps (read from their libflutter.so). */
+val QFLUTTER_ENGINE = "cf636b1dfb818dd6a3ff16e390e93b1a036969c8"
+
 android {
     namespace = "ir.moalem28.app"
     compileSdk = 34
@@ -62,7 +65,14 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
-    packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+    packaging {
+        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        jniLibs { useLegacyPackaging = false }
+    }
+    // The original apps' compiled UI and content (not in git): made by tools/prepare_qflutter.sh into app/qflutter/.
+    // Without it the build still works and the section falls back to the built-in screens.
+    sourceSets["main"].assets.srcDir("qflutter/assets")
+    sourceSets["main"].jniLibs.srcDir("qflutter/jniLibs")
     // JVM screenshot + smoke tests (Robolectric native graphics; tools/screens.sh). Test-only: nothing here
     // reaches the release APK.
     testOptions {
@@ -99,6 +109,10 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.1")
     // Installs the bundled baseline profiles (Compose, app) at install/first launch: smoother first runs.
     implementation("androidx.profileinstaller:profileinstaller:1.3.1")
+    // «اپ‌های قبول شو»: the original apps' own Flutter UI runs inside معلم ۲۸ on this exact engine build
+    // (the one they were compiled with). The engine library (libflutter.so, stripped, taken from the apps
+    // themselves), their compiled UI and their content come from tools/prepare_qflutter.sh.
+    implementation("io.flutter:flutter_embedding_release:1.0.0-$QFLUTTER_ENGINE")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     // --- tests only (tools/screens.sh): not on the release/debug runtime classpath ---

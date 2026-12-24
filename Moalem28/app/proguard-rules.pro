@@ -11,3 +11,12 @@
 # Readable crash stack traces from user reports.
 -keepattributes SourceFile, LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# --- «اپ‌های قبول شو» (original Flutter apps inside معلم ۲۸) ---
+# Flutter engine talks to these by name over JNI.
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
+# package:jni / jni_flutter: the apps' Dart code calls these classes by name.
+-keep class com.github.dart_lang.** { *; }
+-keep class ir.moalem28.app.qflutter.** { *; }
+-dontwarn com.google.android.play.core.**
