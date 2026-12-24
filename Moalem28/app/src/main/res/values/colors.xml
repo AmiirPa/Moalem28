@@ -2,4 +2,5 @@
     <!-- Launch window / splash: same paper colour as the light launcher icon background. -->
     <color name="splash_bg">#FFF6F2E9</color>
     <color name="ic_bg">#FFF6F2E9</color>
+    <color name="qflutter_bg">#FFF6F1EE</color>
 </resources>

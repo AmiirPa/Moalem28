@@ -4,4 +4,11 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+    <!-- The original Qabulsho apps (Flutter) draw everything themselves; cream like their own background. -->
+    <style name="Theme.QFlutter" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/qflutter_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
 </resources>

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CollectionsBookmark
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Lightbulb
@@ -148,6 +149,19 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
             AdaptiveGrid(tiles.size, minCell = if (small) 60.dp else 72.dp, modifier = Modifier.padding(horizontal = if (small) 6.dp else 12.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 6.dp, maxColumns = 8) { i ->
                 val (l, ic, r) = tiles[i]
                 QuickTile(l, ic, ir.moalem28.app.ui.theme.harmony(i), Modifier.fillMaxWidth()) { nav.go(r) }
+            }
+        }
+        // «اپ‌های قبول شو»: the three Qabulsho apps, each opened as its own app.
+        item(key = "qabulsho") {
+            FancyCard(onClick = { nav.go("qhub") }, accent = cs.primary) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconBadge(Icons.Rounded.Apps, cs.primary, 38.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("اپ‌های قبول شو", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("آموزش و پرورش • دستگاه‌های اجرایی • آموزگاری", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                    }
+                }
             }
         }
         // «با مدرک روانشناسی در کدام رشته‌ها؟» — counts come from Job.psychEligible.
