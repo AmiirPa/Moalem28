@@ -47,6 +47,20 @@ if os.path.exists(_NQ):
             idx[_lid]['questions'] = _qs; _filled.append(_lid)
     print('filled questions:', _filled)
 # --- end fill questions ---
+# --- copy per-lesson study extras (codes/extras/<id>.json, see codes/extras/SCHEMA.md); idempotent: overwrite ---
+_EX = '/workspace/work/moalem2/codes/extras'
+_ex = 0
+for _lid, _l in idx.items():
+    _p = f'{_EX}/{_lid}.json'
+    if not os.path.exists(_p):
+        continue
+    _d = json.load(open(_p))
+    for _k in ('key_points', 'cloze', 'frequent'):
+        _l[_k] = _d.get(_k) or []
+    _l['frequent_total'] = int(_d.get('frequent_total') or 0)
+    _ex += 1
+print('extras merged:', _ex)
+# --- end extras ---
 json.dump(n, open(NJ, 'w'), ensure_ascii=False, separators=(',', ':'))  # minified (v2.4 perf)
 full = sum('جمع‌بندی در یک نگاه' in l.get('body', '') for l in idx.values())
 print('merged bodies', mb, 'codes', mc, 'bad', bad, 'full now', full, '/', len(idx))

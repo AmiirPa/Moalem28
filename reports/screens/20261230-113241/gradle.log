@@ -1,0 +1,94 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+StudyExtrasDarkTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+StudyExtrasDarkTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-113241/study_dark_keypoints.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-113241/study_dark_cloze.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-113241/study_dark_frequent.png 1078x2338
+
+StudyExtrasDarkTest > studySections PASSED
+
+StudyExtrasHanoferDarkTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-113241/study_hanofer_dark_keypoints.png 240x320
+
+StudyExtrasHanoferDarkTest > studySections FAILED
+    java.lang.OutOfMemoryError: Java heap space
+        at java.base/java.util.Arrays.copyOf(Arrays.java:3481)
+        at java.base/java.util.ArrayDeque.grow(ArrayDeque.java:149)
+        at java.base/java.util.ArrayDeque.addLast(ArrayDeque.java:307)
+        at java.base/java.util.ArrayDeque.offerLast(ArrayDeque.java:352)
+        at java.base/java.util.ArrayDeque.offer(ArrayDeque.java:508)
+        at org.robolectric.shadows.ShadowTrace.endSection(ShadowTrace.java:75)
+        at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(DirectMethodHandle$Holder)
+        at java.base/java.lang.invoke.LambdaForm$MH/0x0000007001209000.guardWithCatch(LambdaForm$MH)
+        at java.base/java.lang.invoke.DelegatingMethodHandle$Holder.delegate(DelegatingMethodHandle$Holder)
+        at java.base/java.lang.invoke.LambdaForm$MH/0x000000700120a000.guard(LambdaForm$MH)
+        at java.base/java.lang.invoke.LambdaForm$MH/0x000000700120a400.linkToCallSite(LambdaForm$MH)
+        at android.os.Trace.endSection(Trace.java)
+        at androidx.compose.ui.node.LayoutNode.getCollapsedSemantics$ui_release(LayoutNode.kt:1643)
+        at androidx.compose.ui.semantics.SemanticsNodeKt.SemanticsNode(SemanticsNode.kt:49)
+        at androidx.compose.ui.semantics.SemanticsNode.fillOneLayerOfSemanticsWrappers(SemanticsNode.kt:278)
+        at androidx.compose.ui.semantics.SemanticsNode.unmergedChildren$ui_release(SemanticsNode.kt:257)
+        at androidx.compose.ui.semantics.SemanticsNode.unmergedChildren$ui_release$default(SemanticsNode.kt:249)
+        at androidx.compose.ui.semantics.SemanticsNode.mergeConfig(SemanticsNode.kt:235)
+        at androidx.compose.ui.semantics.SemanticsNode.getConfig(SemanticsNode.kt:226)
+        at androidx.compose.ui.test.FiltersKt$hasText$1.invoke(Filters.kt:251)
+        at androidx.compose.ui.test.FiltersKt$hasText$1.invoke(Filters.kt:248)
+        at androidx.compose.ui.test.SemanticsMatcher.matches(SemanticsMatcher.kt:65)
+        at androidx.compose.ui.test.SemanticsSelectorKt$SemanticsSelector$1.invoke(SemanticsSelector.kt:68)
+        at androidx.compose.ui.test.SemanticsSelectorKt$SemanticsSelector$1.invoke(SemanticsSelector.kt:66)
+        at androidx.compose.ui.test.SemanticsSelector.map(SemanticsSelector.kt:54)
+        at androidx.compose.ui.test.SemanticsSelector.map(SemanticsSelector.kt:42)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:62)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:75)
+        at ir.moalem28.app.StudyExtrasBase.studySections(StudyExtrasTest.kt:62)
+
+StudyExtrasHanoferLightTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-113241/study_hanofer_light_keypoints.png 240x320

@@ -1,0 +1,125 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+HanoferLdpiDarkTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+HanoferLdpiDarkTest > hanoferRealPixels STANDARD_OUT
+    H240 ldpi_dark display 240x320 px, densityDpi=120, sw=320dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h01_home_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h02_subjects_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h03_subject_lessons_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h04_lesson_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h05_lesson_scrolled_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h06_codes_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h07_mindmap_list_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h08_mindmap_graphic_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h09_quiz_home_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h10_quiz_question_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h11_flashcard_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h12_past_exam_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h13_settings_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h14_more_ldpi_dark.png 240x320
+
+HanoferLdpiDarkTest > hanoferRealPixels PASSED
+
+HanoferLdpiLightTest > hanoferRealPixels STANDARD_OUT
+    H240 ldpi_light display 240x320 px, densityDpi=120, sw=320dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h01_home_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h02_subjects_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h03_subject_lessons_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h04_lesson_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h05_lesson_scrolled_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h06_codes_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h07_mindmap_list_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h08_mindmap_graphic_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h09_quiz_home_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h10_quiz_question_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h11_flashcard_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h12_past_exam_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h13_settings_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h14_more_ldpi_light.png 240x320
+
+HanoferLdpiLightTest > hanoferRealPixels PASSED
+
+HanoferMdpiDarkTest > hanoferRealPixels STANDARD_OUT
+    H240 mdpi_dark display 240x320 px, densityDpi=160, sw=240dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h01_home_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h02_subjects_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h03_subject_lessons_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h04_lesson_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h05_lesson_scrolled_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h06_codes_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h07_mindmap_list_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h08_mindmap_graphic_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h09_quiz_home_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h10_quiz_question_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h11_flashcard_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h12_past_exam_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h13_settings_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h14_more_mdpi_dark.png 240x320
+
+HanoferMdpiDarkTest > hanoferRealPixels PASSED
+
+HanoferMdpiLightTest > hanoferRealPixels STANDARD_OUT
+    H240 mdpi_light display 240x320 px, densityDpi=160, sw=240dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h01_home_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h02_subjects_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h03_subject_lessons_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h04_lesson_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h05_lesson_scrolled_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h06_codes_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h07_mindmap_list_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h08_mindmap_graphic_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h09_quiz_home_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h10_quiz_question_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h11_flashcard_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h12_past_exam_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h13_settings_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261216-072451/h14_more_mdpi_light.png 240x320
+
+HanoferMdpiLightTest > hanoferRealPixels PASSED
+
+BUILD SUCCESSFUL in 43s
+27 actionable tasks: 5 executed, 22 up-to-date

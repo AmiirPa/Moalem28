@@ -1,0 +1,163 @@
+{
+ "id": "g_eng_10",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "make + شخص",
+   "text": "فعل ساده بی‌to: made us rewrite",
+   "sec": 2
+  },
+  {
+   "kind": "point",
+   "title": "let + شخص",
+   "text": "فعل ساده بی‌to: Let me help",
+   "sec": 2
+  },
+  {
+   "kind": "point",
+   "title": "الگوی have something done",
+   "text": "have + مفعول + قسمت سوم فعل",
+   "sec": 3
+  },
+  {
+   "kind": "point",
+   "title": "have + شخص + فعل ساده",
+   "text": "سپردن کار به شخص؛ تأکید بر انجام‌دهنده: have Harry book a taxi",
+   "sec": 4
+  },
+  {
+   "kind": "point",
+   "title": "get + مفعول + قسمت سوم",
+   "text": "معادل غیررسمی have something done: get the computer repaired",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "get + شخص + to + فعل",
+   "text": "قانع کردن یا واداشتن: got me to talk to the police",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "مجهول make",
+   "text": "was made to + فعل",
+   "sec": 6
+  },
+  {
+   "kind": "point",
+   "title": "مجهول let",
+   "text": "ندارد؛ be allowed to",
+   "sec": 6
+  },
+  {
+   "kind": "point",
+   "title": "سؤال گذشته ساده سببی",
+   "text": "Did you have your hair cut?",
+   "sec": 7
+  },
+  {
+   "kind": "trap",
+   "title": "have + چیز + فعل ساده: I had my car repair",
+   "text": "نادرست؛ بعد از چیز، قسمت سوم: had my car repaired",
+   "sec": 11
+  }
+ ],
+ "cloze": [
+  {
+   "text": "فرمول طلایی: have + چیز + قسمت سوم فعل ← I had ____.",
+   "answer": "my car repaired",
+   "hint": "۳ کلمه",
+   "sec": 1
+  },
+  {
+   "text": "get همان کار را می‌کند ولی ____ است: I'm getting the computer repaired on Monday.",
+   "answer": "غیررسمی‌تر",
+   "sec": 1
+  },
+  {
+   "text": "هشدار کمبریج: این الگو با ____ یا حال کامل یکی نیست:",
+   "answer": "ماضی کامل",
+   "hint": "۲ کلمه",
+   "sec": 3
+  },
+  {
+   "text": "برای وقتی که به شخص مشخصی دستور می‌دهیم کاری بکند؛ تأکید بر انجام‌دهنده است: I'll have Harry ____ you a taxi. / He had Kay make us all some tea.",
+   "answer": "book",
+   "sec": 4
+  },
+  {
+   "text": "get + شخص + to + فعل: قانع کردن یا واداشتن: They got me ____ to the police.",
+   "answer": "to talk",
+   "hint": "۲ کلمه",
+   "sec": 5
+  },
+  {
+   "text": "make و let با شخص + فعل ساده بی‌to: The teacher made us rewrite it. / ____ me help.",
+   "answer": "Let",
+   "sec": 6
+  },
+  {
+   "text": "let مجهول ندارد؛ به‌جایش ____: We were allowed to go in free.",
+   "answer": "be allowed to",
+   "hint": "۳ کلمه",
+   "sec": 6
+  },
+  {
+   "text": "زمان جمله روی ____ می‌آید و بخش «مفعول + قسمت سوم» ثابت می‌ماند:",
+   "answer": "have/get",
+   "sec": 7
+  },
+  {
+   "text": "نکته از تست‌های گذشته: وقتی فاعل جمله خودش کار را انجام می‌دهد، جمله ____ است.",
+   "answer": "معلوم",
+   "sec": 8
+  },
+  {
+   "text": "پاسخ: type؛ have + ____ + فعل ساده بی‌to.",
+   "answer": "شخص",
+   "sec": 9
+  },
+  {
+   "text": "بعد از have/get یک ____ هست؟ اگر نه، احتمالاً زمان کامل یا مجهول است.",
+   "answer": "مفعول",
+   "sec": 10
+  },
+  {
+   "text": "مفعول ____ است یا شخصی که کار را نمی‌کند؟ ← قسمت سوم فعل (repaired، cut، done).",
+   "answer": "چیز",
+   "sec": 10
+  }
+ ],
+ "frequent": [
+  {
+   "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+   "exam": "آموزگار ابتدایی",
+   "year": "مرداد ۱۴۰۴",
+   "n": 70,
+   "q": "The teacher ……………….. your exercises if you had brought them yesterday.",
+   "options": [
+    "has corrected",
+    "was corrected",
+    "would be corrected",
+    "would have corrected"
+   ],
+   "answer": 3,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 2,
+   "seen": [
+    {
+     "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 70
+    },
+    {
+     "exam_id": "ia_1758958051_amuzgar-estesnayi-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 70
+    }
+   ]
+  }
+ ],
+ "frequent_total": 2
+}

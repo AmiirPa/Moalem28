@@ -1,134 +1,55 @@
 {
  "codes": [
   {
-   "title": "since یا for؟",
-   "code": "«since مثل «از ساعت ۸» است، نقطه شروع؛ for مثل «به مدت دو ساعت» است، طول زمان؛ ago مثل «دو روز پیش» است، تمام‌شده و رفته»",
-   "explain": "از ساعت ۸ ← since + نقطه شروع (since 2010, since Monday)\nبه مدت دو ساعت ← for + مدت (for two hours, for ten years)\nدو روز پیش ← ago، کار تمام‌شده ← فعل گذشته ساده\nنکته تستی: since و for با حال کامل می‌آیند؛ ago با گذشته ساده، نه حال کامل.",
-   "kind": "مقایسه/تقابل",
+   "title": "will، be going to یا حال استمراری برای آینده",
+   "code": "«will: همین الان تصمیم گرفتم؛ going to: نقشه‌اش در سرم بود؛ ‎-ing: بلیتش را گرفته‌ام»",
+   "explain": "will ← تصمیم لحظه‌ای، قول، پیش‌بینی (I'll send you an email)؛ be going to ← قصد قبلی یا پیش‌بینی با شواهد (Look at those clouds! It's going to rain)؛ حال استمراری ← قرار قطعی و هماهنگ‌شده (We're having a party at Christmas). حال ساده برای جدول زمانی: The train arrives at 6.30.",
+   "kind": "تقابل",
    "keys": [
     [
-     "از ساعت ۸",
+     "همین الان تصمیم گرفتم",
+     "will: تصمیم لحظه‌ای، قول"
+    ],
+    [
+     "نقشه‌اش در سرم بود",
+     "be going to: قصد قبلی، پیش‌بینی با شواهد"
+    ],
+    [
+     "بلیتش را گرفته‌ام",
+     "حال استمراری: برنامه قطعی و هماهنگ‌شده"
+    ]
+   ],
+   "emoji": "🔮",
+   "sec": 5,
+   "sec_t": "جدول زمان‌های آینده"
+  },
+  {
+   "title": "since، for و ago",
+   "code": "«since می‌پرسد «از کی؟»، for می‌پرسد «چقدر؟»، ago می‌گوید «تمام شد و رفت»»",
+   "explain": "since + نقطه شروع (since 2020، since Monday)؛ for + مدت (for three years)؛ هر دو معمولاً با حال کامل. ago + مدت فقط با گذشته ساده: I saw him two days ago (نه have seen). نکته: منفی با since همیشه حال کامل است.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "«از کی؟»",
      "since + نقطه شروع"
     ],
     [
-     "به مدت دو ساعت",
-     "for + مدت زمان"
+     "«چقدر؟»",
+     "for + مدت"
     ],
     [
-     "دو روز پیش",
-     "ago ← گذشته ساده"
+     "«تمام شد و رفت»",
+     "ago ← فقط گذشته ساده"
     ]
    ],
-   "emoji": "📏"
-  },
-  {
-   "title": "کار طولانی و کار قطع‌کننده",
-   "code": "«فیلمِ طولانیِ کتاب‌خواندن را چاقوی کوتاهِ زنگ تلفن برید»",
-   "explain": "کار طولانی در گذشته ← گذشته استمراری (was reading)؛ کار کوتاهی که وسطش رخ داد ← گذشته ساده (rang). نکته تستی: I was reading when the phone rang.",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "فیلمِ طولانیِ",
-     "was/were + V-ing"
-    ],
-    [
-     "چاقوی کوتاهِ",
-     "گذشته ساده"
-    ]
-   ],
-   "emoji": "🎞️"
-  },
-  {
-   "title": "آینده بعد از when و if",
-   "code": "«وقتی، اگر، قبل، بعد، به‌محض… «ویل» را دمِ در بگذار!»",
-   "explain": "بعد از when، if، before، after و as soon as حتی با معنای آینده، حال ساده می‌آید: I will call you when I get home (نه will get).",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "وقتی",
-     "when"
-    ],
-    [
-     "اگر",
-     "if"
-    ],
-    [
-     "قبل",
-     "before"
-    ],
-    [
-     "بعد",
-     "after"
-    ],
-    [
-     "به‌محض",
-     "as soon as"
-    ],
-    [
-     "ویل",
-     "will حذف ← حال ساده"
-    ]
-   ],
-   "emoji": "🚪"
-  },
-  {
-   "title": "افعال حالتی",
-   "code": "«می‌دانم، دوستش دارم، می‌خواهمش، باور دارم، می‌فهمم، مالِ من است، نیازش دارم: «حال» است نه «کار»؛ ing نمی‌گیرد»",
-   "explain": "know، like/love، want، believe، understand، belong/own، need حالت‌اند نه عمل، پس استمراری نمی‌شوند: I know him (نه I am knowing).",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "می‌دانم",
-     "know"
-    ],
-    [
-     "دوستش دارم",
-     "like / love"
-    ],
-    [
-     "می‌خواهمش",
-     "want"
-    ],
-    [
-     "باور دارم",
-     "believe"
-    ],
-    [
-     "می‌فهمم",
-     "understand"
-    ],
-    [
-     "مالِ من است",
-     "belong / own"
-    ],
-    [
-     "نیازش دارم",
-     "need"
-    ]
-   ],
-   "emoji": "💭"
-  },
-  {
-   "title": "used to و be used to",
-   "code": "«پدربزرگ می‌گوید I used to walk to school، یعنی قبلاً پیاده می‌رفتم و دیگر نه؛ من می‌گویم I am used to walking، یعنی به پیاده‌روی عادت دارم»",
-   "explain": "used to walk ← used to + شکل ساده فعل: کاری که قبلاً می‌کردیم و دیگر نمی‌کنیم\nam used to walking ← be used to + V-ing: به چیزی عادت داشتن\nقاعده: هر وقت be (یا get) قبلش آمد، فعل بعدی ing می‌گیرد\nنکته تستی: I used to living غلط است؛ I'm used to living درست است.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "used to walk",
-     "used to + فعل ساده = عادت گذشته که تمام شده"
-    ],
-    [
-     "am used to walking",
-     "be used to + V-ing = عادت داشتن"
-    ]
-   ],
-   "emoji": "🔁"
+   "emoji": "📏",
+   "sec": 8,
+   "sec_t": "since و for و ago"
   },
   {
    "title": "گذشته کامل و آینده کامل",
-   "code": "«تا رسیدیم، کلاس «هَد» شده بود؛ تا خرداد بعد، «ویل هَو» تمام می‌کند»",
-   "explain": "By the time در گذشته ← گذشته کامل (had started)؛ by + زمان آینده ← آینده کامل (will have finished). نکته تستی: کار اولِ گذشته = had + p.p.",
+   "code": "«تا رسیدیم، کلاس «هَد» شروع شده بود؛ تا خرداد بعد، «ویل هَو» تمام کرده»",
+   "explain": "by the time در گذشته ← گذشته کامل (had started)؛ by + زمان آینده ← آینده کامل (will have finished). نکته تستی: کار اولِ گذشته = had + p.p.",
    "kind": "جمله‌سازی",
    "keys": [
     [
@@ -148,41 +69,186 @@
      "will have + p.p."
     ]
    ],
-   "emoji": "🏁"
+   "emoji": "🏁",
+   "sec": 9,
+   "sec_t": "حال کامل یا گذشته ساده؟"
+  },
+  {
+   "title": "حال کامل یا گذشته ساده",
+   "code": "«have و yesterday سر یک سفره نمی‌نشینند»",
+   "explain": "زمان مشخص و تمام‌شده (yesterday، last week، in 2017، ago) ← گذشته ساده؛ زمان نامشخص یا هنوز تمام‌نشده (today، so far، ever، yet، just) ← حال کامل. غلط رایج: I have seen that film yesterday ← درست: I saw that film yesterday.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "have",
+     "حال کامل"
+    ],
+    [
+     "yesterday",
+     "قید زمان مشخص و تمام‌شده ← گذشته ساده"
+    ],
+    [
+     "سر یک سفره نمی‌نشینند",
+     "حال کامل با قید زمان مشخص گذشته نمی‌آید"
+    ]
+   ],
+   "emoji": "🍽️",
+   "sec": 9,
+   "sec_t": "حال کامل یا گذشته ساده؟"
   },
   {
    "title": "have been یا have gone",
-   "code": "«بین (been) یعنی رفتم، دیدم و برگشتم؛ گان (gone) یعنی رفت و هنوز آنجاست»",
-   "explain": "have/has been to = به جایی رفته و برگشته: I've been to the supermarket. have/has gone to = رفته و هنوز برنگشته: She's gone to Paris for a week.",
-   "kind": "مقایسه/تقابل",
+   "code": "«been: رفت و برگشت؛ gone: رفت و گُم شد»",
+   "explain": "have/has been to = رفته و برگشته: I've just been out to the supermarket. have/has gone to = رفته و هنوز برنگشته: She's gone to Paris for a week. (gone ≈ گُم، هنوز آنجاست)",
+   "kind": "تقابل",
    "keys": [
     [
-     "رفتم، دیدم و برگشتم",
-     "have been to"
+     "been: رفت و برگشت",
+     "have been to = رفته و برگشته"
     ],
     [
-     "رفت و هنوز آنجاست",
-     "have gone to"
+     "gone: رفت و گُم شد",
+     "have gone to = رفته و هنوز برنگشته"
     ]
    ],
-   "emoji": "✈️"
+   "emoji": "✈️",
+   "sec": 9,
+   "sec_t": "حال کامل یا گذشته ساده؟"
+  },
+  {
+   "title": "چهار گروه افعال حالتی",
+   "code": "«افعال حالتی در سر، دل، حواس و جیب زندگی می‌کنند و ing نمی‌پوشند»",
+   "explain": "سر = فکر و نظر (know، believe، understand، remember)؛ دل = احساس (like، love، hate، want، prefer)؛ حواس = ادراک (see، hear، seem، smell، taste)؛ جیب = مالکیت و اندازه (own، belong، have، possess، weigh). استمراری نمی‌شوند: I know him (نه am knowing). دام: think و have در معنای عملی ing می‌گیرند (I'm thinking / I'm having a break).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "سر",
+     "فکر و نظر: know، believe، understand"
+    ],
+    [
+     "دل",
+     "احساس: like، love، want"
+    ],
+    [
+     "حواس",
+     "حواس و ادراک: see، hear، seem"
+    ],
+    [
+     "جیب",
+     "مالکیت و اندازه: own، belong، have، weigh"
+    ],
+    [
+     "ing نمی‌پوشند",
+     "استمراری نمی‌شوند"
+    ]
+   ],
+   "emoji": "💭",
+   "sec": 10,
+   "sec_t": "افعال حالتی (Stative)"
+  },
+  {
+   "title": "آینده بعد از when و if",
+   "code": "«وقتی، اگر، قبل، بعد، تا، به‌محض… «ویل» را دمِ در بگذار!»",
+   "explain": "بعد از when، if، before، after، until و as soon as حتی با معنای آینده، حال ساده می‌آید: I will call you when I get home (نه will get). استثنا: will به معنای «حاضر بودن» بعد از if می‌آید: if you will come to my party.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "وقتی",
+     "when"
+    ],
+    [
+     "اگر",
+     "if"
+    ],
+    [
+     "قبل",
+     "before"
+    ],
+    [
+     "بعد",
+     "after"
+    ],
+    [
+     "تا",
+     "until"
+    ],
+    [
+     "به‌محض",
+     "as soon as"
+    ],
+    [
+     "«ویل» را دمِ در بگذار",
+     "will حذف ← حال ساده"
+    ]
+   ],
+   "emoji": "🚪",
+   "sec": 11,
+   "sec_t": "دام‌های رایج"
+  },
+  {
+   "title": "used to و be used to",
+   "code": "«be که آمد، ing هم می‌آید: am used to walking یعنی عادت دارم؛ بی be، used to walk یعنی قبلاً می‌رفتم»",
+   "explain": "used to + فعل ساده = عادت یا حالت گذشته که دیگر نیست (I used to walk to school)؛ be/get used to + V-ing = عادت داشتن/عادت کردن (I'm used to getting up early). نکته تستی: I used to living غلط است. منفی: didn't use to (بدون d).",
+   "kind": "قافیه",
+   "keys": [
+    [
+     "be که آمد، ing هم می‌آید",
+     "be/get used to + V-ing"
+    ],
+    [
+     "عادت دارم",
+     "be used to = عادت داشتن"
+    ],
+    [
+     "بی be، used to walk",
+     "used to + فعل ساده"
+    ],
+    [
+     "قبلاً می‌رفتم",
+     "عادت گذشته که تمام شده"
+    ]
+   ],
+   "emoji": "🔁",
+   "sec": 11,
+   "sec_t": "دام‌های رایج"
   },
   {
    "title": "would یا used to",
    "code": "«would فقط کارهای تکراری قصه را تعریف می‌کند؛ حالت‌ها را به used to بسپار»",
-   "explain": "would برای عادت گذشته فقط با افعال عملی می‌آید (Every Saturday I would go on a bike ride) و برای حالت نمی‌آید؛ برای حالت گذشته used to: We used to live in New York (نه would live). منفی و سؤالی: didn't use to / Did you use to.",
-   "kind": "مقایسه/تقابل",
+   "explain": "would برای عادت گذشته فقط با افعال عملی می‌آید (Every Saturday I would go on a bike ride) و برای حالت نمی‌آید؛ برای حالت گذشته used to: We used to live in New York (نه would live).",
+   "kind": "تقابل",
    "keys": [
     [
      "کارهای تکراری قصه",
-     "would + فعل عملی"
+     "would + فعل عملی (عادت تکراری)"
     ],
     [
-     "حالت‌ها",
-     "used to (نه would)"
+     "حالت‌ها را به used to بسپار",
+     "حالت گذشته: used to (نه would)"
     ]
    ],
-   "emoji": "📖"
+   "emoji": "📖",
+   "sec": 11,
+   "sec_t": "دام‌های رایج"
+  },
+  {
+   "title": "کار طولانی و کار قطع‌کننده",
+   "code": "«فیلمِ طولانیِ کتاب‌خواندن را قیچیِ کوتاهِ زنگ تلفن برید»",
+   "explain": "کار طولانی در گذشته ← گذشته استمراری (was reading)؛ کار کوتاهی که وسطش رخ داد ← گذشته ساده (rang): I was reading when the phone rang. نکته: while معمولاً با کار طولانی و when با کار کوتاه می‌آید.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "فیلمِ طولانیِ کتاب‌خواندن",
+     "was/were + V-ing (کار طولانی)"
+    ],
+    [
+     "قیچیِ کوتاهِ زنگ تلفن",
+     "گذشته ساده (کار کوتاه قطع‌کننده)"
+    ]
+   ],
+   "emoji": "🎞️",
+   "sec": 11,
+   "sec_t": "دام‌های رایج"
   }
  ],
  "mindmap": {

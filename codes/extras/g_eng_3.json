@@ -1,0 +1,136 @@
+{
+ "id": "g_eng_3",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "that",
+   "text": "انسان و غیرانسان، فقط در جمله وصفی محدودکننده",
+   "sec": 2
+  },
+  {
+   "kind": "trap",
+   "title": "«بعد از حرف اضافه»",
+   "text": "فقط which یا whom: the house in which he lives (نه in that)",
+   "sec": 4
+  },
+  {
+   "kind": "point",
+   "title": "فعل بعد از افعال وجهی",
+   "text": "شکل ساده بی to؛ استثنا: ought to و have to",
+   "sec": 7
+  },
+  {
+   "kind": "point",
+   "title": "needn't have + p.p.",
+   "text": "انجام شد ولی لازم نبود: You needn't have waited",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "be used to",
+   "text": "عادت داشتن + اسم یا V-ing: I'm used to speaking in public",
+   "sec": 9
+  },
+  {
+   "kind": "point",
+   "title": "should have + p.p.",
+   "text": "باید می‌کرد ولی نکرد (افسوس/انتقاد)",
+   "sec": 11
+  },
+  {
+   "kind": "point",
+   "title": "look forward to",
+   "text": "to حرف اضافه است ← look forward to meeting you",
+   "sec": 12
+  },
+  {
+   "kind": "point",
+   "title": "regret + ing در برابر regret + to",
+   "text": "پشیمانی از گذشته / اعلام رسمی خبر بد",
+   "sec": 14
+  },
+  {
+   "kind": "trap",
+   "title": "«what»",
+   "text": "«آنچه»؛ اسم قبل از خود ندارد: What he said was true؛ The thing what غلط",
+   "sec": 17
+  },
+  {
+   "kind": "point",
+   "title": "where / when",
+   "text": "مکان (the city where I was born) / زمان (the day when we met)",
+   "sec": 19
+  }
+ ],
+ "cloze": [
+  {
+   "text": "این درس سه مبحث را پوشش می‌دهد: ضمایر موصولی، ____ و انتخاب بین to + V و V-ing؛ به‌علاوه too و enough.",
+   "answer": "افعال وجهی",
+   "hint": "۲ کلمه",
+   "sec": 1
+  },
+  {
+   "text": "اگر ضمیر موصولی ____ باشد، حذف‌شدنی است: The book (which) I bought …",
+   "answer": "مفعول",
+   "sec": 4
+  },
+  {
+   "text": "بعد از حرف اضافه فقط which یا ____ می‌آید، نه that: the house in which he lives.",
+   "answer": "whom",
+   "sec": 4
+  },
+  {
+   "text": "which تنها ضمیری است که می‌تواند به ____ برگردد: She had to walk across the room, which isn't easy with a bad back.",
+   "answer": "کل جمله قبل",
+   "hint": "۳ کلمه",
+   "sec": 5
+  },
+  {
+   "text": "در کوتاه‌سازی، ضمیر موصولی و فعل be حذف می‌شوند؛ اگر be نباشد، فعل به V-ing تبدیل می‌شود (the people who live upstairs ← the people living upstairs). فقط وقتی ضمیر موصولی ____ جمله وصفی باشد.",
+   "answer": "فاعل",
+   "sec": 6
+  },
+  {
+   "text": "بعد از همه افعال وجهی شکل ساده فعل بدون to می‌آید (به‌جز ought to و ____).",
+   "answer": "have to",
+   "hint": "۲ کلمه",
+   "sec": 7
+  },
+  {
+   "text": "need در نقش نیمه‌وجهی: منفی با not (needn't)، ____ don't؛ «You don't need spend» غلط است. اما فعل اصلی need با to می‌آید: You don't need to mention it.",
+   "answer": "بدون",
+   "sec": 8
+  },
+  {
+   "text": "بعد از need + اسم یا ing فقط فعل اصلی: You ____ an umbrella. / My hair doesn't need cutting (= نیاز ندارد کوتاه شود؛ معنای مجهول).",
+   "answer": "don't need",
+   "hint": "۲ کلمه",
+   "sec": 8
+  },
+  {
+   "text": "در be/get used to، to ____ است، پس بعدش V-ing: I'm used to living alone (نه live).",
+   "answer": "حرف اضافه",
+   "hint": "۲ کلمه",
+   "sec": 9
+  },
+  {
+   "text": "بعد از make و let (وادار کردن، اجازه دادن) شکل ساده ____: The teacher made us rewrite it. Let me help.",
+   "answer": "بدون to",
+   "hint": "۲ کلمه",
+   "sec": 12
+  },
+  {
+   "text": "like / love / hate با هر دو می‌آیند: like ____ get up early (ترجیح و عادت) / like getting up early (لذت).",
+   "answer": "to",
+   "sec": 15
+  },
+  {
+   "text": "enough بعد از صفت و ____ می‌آید.",
+   "answer": "قبل از اسم",
+   "hint": "۳ کلمه",
+   "sec": 16
+  }
+ ],
+ "frequent": [],
+ "frequent_total": 0
+}

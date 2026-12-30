@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -265,6 +266,22 @@ private fun HHome(c: Content, st: UserState, nav: NavHostController) {
             val (e, desc) = entries[i]
             HRow(e.first, h.band(i), onClick = { nav.go(e.third) }, sub = desc, icon = e.second, titleLines = 1)
         }
+        // v2.5: this week in solid bars (no gradients / alpha: the TN panel bands them) + streak, tap → timer.
+        item(key = "week") {
+            val ws = remember(st.dayMinutes, st.planDone, st.quiz, today) { ir.moalem28.app.ui.screens.weekStats(st, today, Jalali.weekIndex(today)) }
+            val band = h.band(5)
+            HFrame(Modifier.padding(horizontal = HPadH, vertical = 4.dp).fillMaxWidth(), onClick = { nav.go("timer") }, frame = band, frameWidth = 2.dp) { f ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("این هفته", style = t.bodyBold, color = if (f) h.onMark else h.ink, modifier = Modifier.weight(1f))
+                    Text("${ws.weekMinutes} دقیقه".fa(), style = t.label, color = if (f) h.onMark else h.textFor(band))
+                }
+                HWeekBars(ws.minutes, ws.today, if (f) h.onMark else h.textFor(band), if (f) h.onMark else h.line)
+                Text(
+                    "زنجیره ${ws.streak} روز • ${ws.lessonsWeek} فصل • ${ws.quizzesWeek} آزمون".fa(),
+                    style = t.small, color = if (f) h.onMark else h.ink2,
+                )
+            }
+        }
         if (tip.isNotBlank()) item(key = "tip") {
             HBox("نکته امروز", h.tip) { Text(stripInline(tip).fa(), style = t.small, color = h.ink) }
         }
@@ -291,6 +308,26 @@ private fun HMore(nav: NavHostController) {
         items(entries.size, key = { entries[it].first.third }) { i ->
             val (e, desc) = entries[i]
             HRow(e.first, H.c.band(i), onClick = { nav.go(e.third) }, sub = desc, icon = e.second, titleLines = 1)
+        }
+    }
+}
+
+/** Seven solid bars (Saturday … Friday); today full colour, other days framed only; empty days a 2px tick. */
+@Composable
+private fun HWeekBars(minutes: List<Int>, today: Int, color: Color, line: Color) {
+    val max = (minutes.maxOrNull() ?: 0).coerceAtLeast(30)
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(34.dp).padding(vertical = 3.dp)) {
+        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val slot = size.width / 7
+        val bw = slot * 0.5f
+        for (i in 0 until 7) {
+            val x = (if (rtl) size.width - slot * (i + 1) else slot * i) + (slot - bw) / 2
+            val m = minutes.getOrElse(i) { 0 }
+            if (m <= 0) { drawRect(line, androidx.compose.ui.geometry.Offset(x, size.height - 2f), androidx.compose.ui.geometry.Size(bw, 2f)); continue }
+            val hh = (size.height * m / max).coerceAtLeast(4f)
+            val tl = androidx.compose.ui.geometry.Offset(x, size.height - hh)
+            val sz = androidx.compose.ui.geometry.Size(bw, hh)
+            if (i == today) drawRect(color, tl, sz) else drawRect(color, tl, sz, style = androidx.compose.ui.graphics.drawscope.Stroke(2f))
         }
     }
 }

@@ -1,27 +1,95 @@
 {
  "codes": [
   {
-   "title": "a few و few",
-   "code": "«با a: «یه کم داریم» 😊؛ بی a: «هیچی نداریم» 😟»",
-   "explain": "a few / a little = کمی (مثبت)؛ few / little = تقریباً هیچ (منفی). few و a few برای قابل‌شمارش، little و a little برای غیرقابل‌شمارش.",
-   "kind": "مقایسه/تقابل",
+   "title": "ترتیب صفت‌ها پیش از اسم",
+   "code": "«فرشِ قشنگِ بزرگِ نازکِ گردِ کهنهٔ قرمزِ هندیِ پشمی: اول نظر، آخر جنس»",
+   "explain": "ترتیب: نظر (beautiful) ← اندازه (big) ← کیفیت فیزیکی (thin) ← شکل (round) ← سن (old) ← رنگ (red) ← منشأ (Indian) ← جنس (wooden/woollen) ← نوع ← کاربرد (cooking). قاعده کلی: صفت نظری پیش از صفت عینی: a beautiful old Indian carpet.",
+   "kind": "تصویرسازی",
    "keys": [
     [
-     "با a",
-     "a few / a little"
+     "قشنگ",
+     "نظر و ارزیابی"
     ],
     [
-     "بی a",
-     "few / little"
+     "بزرگ",
+     "اندازه"
+    ],
+    [
+     "نازک",
+     "کیفیت فیزیکی"
+    ],
+    [
+     "گرد",
+     "شکل"
+    ],
+    [
+     "کهنه",
+     "سن"
+    ],
+    [
+     "قرمز",
+     "رنگ"
+    ],
+    [
+     "هندی",
+     "منشأ و ملیت"
+    ],
+    [
+     "پشمی",
+     "جنس"
     ]
    ],
-   "emoji": "🤏"
+   "emoji": "🎨",
+   "sec": 7,
+   "sec_t": "ترتیب صفت‌ها پیش از اسم"
+  },
+  {
+   "title": "بعد از فعل ربطی، صفت",
+   "code": "«غذا خوب مزه می‌دهد، او شاد به نظر می‌رسد: فعل ربطی صفت می‌خواهد، نه قید»",
+   "explain": "be، seem، look، feel، taste، sound، become فعل ربطی‌اند و بعدشان صفت می‌آید: The food tastes good / She looks happy. قید فعل کنشی را توصیف می‌کند: He drives carefully. دام: good ← well؛ fast ← fast (fastly غلط)؛ hardly = به‌ندرت، lately = اخیراً.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "خوب مزه می‌دهد",
+     "tastes good"
+    ],
+    [
+     "شاد به نظر می‌رسد",
+     "looks/seems happy"
+    ],
+    [
+     "فعل ربطی صفت می‌خواهد",
+     "be، seem، look، feel، taste، sound، become + صفت"
+    ]
+   ],
+   "emoji": "👅",
+   "sec": 8,
+   "sec_t": "صفت و قید"
+  },
+  {
+   "title": "bored و boring",
+   "code": "«ed حالِ من است (خسته‌ام)، ing کارِ اوست (خسته‌کننده است)»",
+   "explain": "-ed احساس خود شخص: The students were bored / I am interested؛ -ing ویژگی عاملِ آن احساس: The lesson was boring / Art is interesting.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "ed حالِ من",
+     "bored: احساس شخص"
+    ],
+    [
+     "ing کارِ او",
+     "boring: عامل احساس"
+    ]
+   ],
+   "emoji": "🥱",
+   "sec": 9,
+   "sec_t": "صفت‌های ed و ing"
   },
   {
    "title": "غیرقابل‌شمارش‌های تستی",
-   "code": "«خبرِ بد: تکلیفم را نوشتم، ولی برای مبلمانِ خانه نه پول دارم، نه آب، نه اطلاعات؛ فقط توصیه گرفتم!»",
-   "explain": "همه اسم‌های این جمله غیرقابل‌شمارش‌اند و s جمع نمی‌گیرند: news (خبر)، homework (تکلیف)، furniture (مبلمان)، money (پول)، water (آب)، information (اطلاعات)، advice (توصیه). some advice (نه advices) و The news is good (فعل مفرد).",
-   "kind": "جمله‌سازی",
+   "code": "«خبر بد: تکلیفم را نوشتم، ولی برای مبلمان نه پول دارم نه اطلاعات؛ فقط توصیه گرفتم!»",
+   "explain": "news، homework، furniture، money، information، advice غیرقابل‌شمارش‌اند و s جمع نمی‌گیرند: some advice (نه advices)؛ The news is good (فعل مفرد). با much و a little می‌آیند.",
+   "kind": "داستان کوتاه",
    "keys": [
     [
      "خبر",
@@ -40,10 +108,6 @@
      "money"
     ],
     [
-     "آب",
-     "water"
-    ],
-    [
      "اطلاعات",
      "information"
     ],
@@ -52,161 +116,143 @@
      "advice"
     ]
    ],
-   "emoji": "📰"
-  },
-  {
-   "title": "بعد از افعال ربطی، صفت",
-   "code": "«مزه، صدا، نگاه، حس + بودن، به‌نظررسیدن، شدن ← صفت؛ The food tastes good»",
-   "explain": "taste، sound، look، feel، be، seem، become فعل ربطی‌اند و بعدشان صفت می‌آید نه قید: She looks happy. ولی قید فعل کنشی را توصیف می‌کند: drives carefully.",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "مزه",
-     "taste"
-    ],
-    [
-     "صدا",
-     "sound"
-    ],
-    [
-     "نگاه",
-     "look"
-    ],
-    [
-     "حس",
-     "feel"
-    ],
-    [
-     "بودن",
-     "be"
-    ],
-    [
-     "به‌نظررسیدن",
-     "seem"
-    ],
-    [
-     "شدن",
-     "become"
-    ]
-   ],
-   "emoji": "👅"
+   "emoji": "📰",
+   "sec": 11,
+   "sec_t": "اسم قابل‌شمارش و غیرقابل‌شمارش"
   },
   {
    "title": "in، on، at",
-   "code": "«in ظرف بزرگ است، on سطح میز، at نوک سوزن»",
-   "explain": "in: ماه، سال، فصل، قرن، شهر، کشور؛ on: روز هفته و تاریخ، سطح، خیابان؛ at: ساعت، at night/noon، نقطه مشخص (at the door).",
+   "code": "«in ظرفِ بزرگ است، on رویِ میز، at نوکِ سوزن»",
+   "explain": "in: ماه، سال، فصل، قرن، شهر، کشور؛ on: روز هفته و تاریخ (on 5 May)، سطح، خیابان؛ at: ساعت (at 7)، at night/noon، نقطه مشخص (at the door).",
    "kind": "تصویرسازی",
    "keys": [
     [
-     "in ظرف بزرگ",
-     "in + ماه/سال/شهر"
+     "in ظرفِ بزرگ",
+     "in + ماه/سال/شهر/کشور"
     ],
     [
-     "on سطح میز",
+     "on رویِ میز",
      "on + روز/تاریخ/سطح"
     ],
     [
-     "at نوک سوزن",
-     "at + ساعت/نقطه"
+     "at نوکِ سوزن",
+     "at + ساعت/نقطه مشخص"
     ]
    ],
-   "emoji": "📍"
+   "emoji": "📍",
+   "sec": 14,
+   "sec_t": "حروف اضافه زمان و مکان"
   },
   {
-   "title": "although یا despite",
-   "code": "««اگرچه» جمله می‌خواهد (اگرچه باران می‌آمد)، «با وجودِ» فقط اسم (با وجودِ باران)»",
-   "explain": "همان‌طور که در فارسی «اگرچه» پیش از جمله کامل و «با وجودِ» پیش از اسم می‌آید: although/though/because + فاعل و فعل (Although it was raining)؛ despite/in spite of/because of/due to + اسم یا V-ing (Despite the rain). despite it was غلط است.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "اگرچه",
-     "although + جمله کامل"
-    ],
-    [
-     "با وجودِ",
-     "despite / in spite of + اسم یا V-ing"
-    ]
-   ],
-   "emoji": "☔"
-  },
-  {
-   "title": "bored و boring",
-   "code": "«ed = حالِ من (من خسته‌ام)، ing = کارِ او (او خسته‌کننده است)»",
-   "explain": "-ed احساس خود شخص را می‌گوید (The students were bored؛ I am interested)؛ -ing ویژگی چیزی است که آن احساس را می‌سازد (The lesson was boring؛ Art is interesting).",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "ed = حالِ من",
-     "bored: احساس شخص"
-    ],
-    [
-     "ing = کارِ او",
-     "boring: عاملِ احساس"
-    ]
-   ],
-   "emoji": "🥱"
-  },
-  {
-   "title": "ترتیب صفت‌ها",
-   "code": "«اول نظرت را بگو، بعد اندازه و ظاهر و سن و رنگش، آخر سر بگو اهل کجاست و از چه ساخته شده و به چه کاری می‌آید»",
-   "explain": "همان ترتیبی که کسی چیزی را توصیف می‌کند: نظر (beautiful) ← اندازه (big) ← کیفیت (thin) ← شکل (round) ← سن (old) ← رنگ (red) ← منشأ (Indian) ← جنس (wooden) ← نوع ← کاربرد (cooking). مثال: a beautiful old Indian carpet.",
+   "title": "tagهای استثنایی",
+   "code": "«I am؟ aren't I. بیا برویم؟ shall we. امر کن؟ will you»",
+   "explain": "I am late, aren't I? / Let's go (و Let's not go), shall we? / امری مثبت و منفی: Phone me, will you? / Don't shout, will you? همچنین used to ← didn't و ought to ← shouldn't.",
    "kind": "جمله‌سازی",
    "keys": [
     [
-     "نظرت",
-     "opinion: beautiful"
+     "I am؟ aren't I",
+     "I am ← aren't I"
     ],
     [
-     "اندازه",
-     "size: big"
+     "بیا برویم؟ shall we",
+     "Let's ← shall we"
     ],
     [
-     "ظاهر",
-     "physical quality / shape: thin، round"
-    ],
-    [
-     "سن",
-     "age: old"
-    ],
-    [
-     "رنگ",
-     "colour: red"
-    ],
-    [
-     "اهل کجاست",
-     "origin: Indian"
-    ],
-    [
-     "از چه ساخته شده",
-     "material: wooden"
-    ],
-    [
-     "به چه کاری می‌آید",
-     "purpose: cooking"
+     "امر کن؟ will you",
+     "جمله امری ← will you"
     ]
    ],
-   "emoji": "🎨"
+   "emoji": "🏷️",
+   "sec": 17,
+   "sec_t": "سؤال کوتاه تأییدی (Tag Question)"
+  },
+  {
+   "title": "a few یا few",
+   "code": "«با a: «یه کم داریم» 😊؛ بی a: «تقریباً هیچی» 😟»",
+   "explain": "a few / a little = کمی (مثبت)؛ few / little = تقریباً هیچ (منفی). few و a few برای قابل‌شمارش، little و a little برای غیرقابل‌شمارش.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "با a",
+     "a few / a little = کمی (مثبت)"
+    ],
+    [
+     "بی a",
+     "few / little = تقریباً هیچ (منفی)"
+    ]
+   ],
+   "emoji": "🤏",
+   "sec": 18,
+   "sec_t": "موارد خاص سؤال کوتاه تأییدی"
   },
   {
    "title": "tag جمله‌های به‌ظاهر مثبت",
-   "code": "«هرگز و به‌سختی و هیچ‌کس، لباسِ منفی پوشیده‌اند؛ پس tag مثبت می‌گیرند»",
-   "explain": "never، hardly، no، nobody، nothing جمله را منفی می‌کنند، پس tag مثبت: They never go, do they? / Nobody has called, have they? برای افراد (nobody، everyone) ضمیر they و برای چیزها (nothing، everything) ضمیر it.",
+   "code": "«هرگز، به‌سختی و هیچ‌کس لباس منفی پوشیده‌اند؛ پس tag مثبت می‌گیرند»",
+   "explain": "never، hardly، no، nobody، nothing جمله را منفی می‌کنند، پس tag مثبت: They never go, do they? / Nobody has called, have they? برای افراد (nobody، everyone) ضمیر they و برای چیزها (nothing) ضمیر it.",
    "kind": "تصویرسازی",
    "keys": [
     [
      "هرگز",
-     "never → do they?"
+     "never"
     ],
     [
      "به‌سختی",
-     "hardly → tag مثبت"
+     "hardly"
     ],
     [
      "هیچ‌کس",
-     "nobody → have they?"
+     "nobody (← they)"
+    ],
+    [
+     "tag مثبت",
+     "جمله منفی‌معنا ← tag مثبت"
     ]
    ],
-   "emoji": "🎭"
+   "emoji": "🎭",
+   "sec": 18,
+   "sec_t": "موارد خاص سؤال کوتاه تأییدی"
+  },
+  {
+   "title": "a یا an",
+   "code": "«an hour، a university: گوش داور است، نه چشم»",
+   "explain": "ملاک صدای اول واژه است، نه حرف نوشتاری: an hour، an honest man (h خوانده نمی‌شود)؛ a university، a European (صدای «یو»).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "an hour",
+     "صدای اول مصوت ← an"
+    ],
+    [
+     "a university",
+     "صدای اول «یو» (بی‌صدا) ← a"
+    ],
+    [
+     "گوش داور است، نه چشم",
+     "ملاک: صدا، نه حرف"
+    ]
+   ],
+   "emoji": "👂",
+   "sec": 19,
+   "sec_t": "دام‌های رایج آزمون"
+  },
+  {
+   "title": "although یا despite",
+   "code": "««اگرچه» جمله می‌خواهد، «با وجودِ» فقط اسم»",
+   "explain": "مثل فارسی: although/though/even though (و because) + جمله کامل: Although it was raining؛ despite/in spite of (و because of، due to) + اسم یا V-ing: Despite the rain. دام: despite it was غلط است.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "«اگرچه» جمله می‌خواهد",
+     "although + فاعل و فعل"
+    ],
+    [
+     "«با وجودِ» فقط اسم",
+     "despite / in spite of + اسم یا V-ing"
+    ]
+   ],
+   "emoji": "☔",
+   "sec": 19,
+   "sec_t": "دام‌های رایج آزمون"
   }
  ],
  "mindmap": {

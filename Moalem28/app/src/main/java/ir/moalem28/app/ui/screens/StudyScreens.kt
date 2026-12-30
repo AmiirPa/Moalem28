@@ -67,6 +67,7 @@ import ir.moalem28.app.ui.components.EmptyState
 import ir.moalem28.app.ui.components.subjectIcon
 import ir.moalem28.app.ui.components.lerpColor
 import ir.moalem28.app.ui.theme.subjectColor
+import ir.moalem28.app.ui.components.cheapContentSize
 import ir.moalem28.app.ui.theme.readableOn
 import ir.moalem28.app.ui.theme.isDark
 import androidx.compose.material3.ButtonDefaults
@@ -200,13 +201,14 @@ fun SubjectRow(c: Content, st: UserState, s: ir.moalem28.app.data.Subject, nav: 
     val share = Sharing.of(c, s.id)
     var showJobs by rememberSaveable(s.id) { mutableStateOf(false) }
     Column(
-        Modifier.padding(vertical = 3.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
+        Modifier.padding(vertical = 3.dp).fillMaxWidth().cheapContentSize().clip(RoundedCornerShape(14.dp))
             .background(sc.copy(alpha = if (MaterialTheme.colorScheme.isDark) 0.14f else 0.07f))
             .pressable(onClick = { nav.go("subject/${s.id}") })
             .padding(vertical = 8.dp, horizontal = 8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(subjectIcon(s.id), sc, 34.dp)
+            // v2.5: the subject emblem (own hue + icon) inside a ring of its progress.
+            ir.moalem28.app.ui.components.SubjectEmblem(s.id, if (ir.moalem28.app.ui.components.Compact.on) 32.dp else 40.dp, progress = if (s.topics.isEmpty()) null else sd.toFloat() / s.topics.size)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(s.title.fa(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
@@ -242,7 +244,8 @@ fun SubjectScreen(c: Content, st: UserState, vm: AppViewModel, id: String, nav: 
         subtitle = d?.title ?: "",
         onBack = { nav.popBackStack() },
         tint = col,
-        trailing = { IconBadge(subjectIcon(id), col, 40.dp) },
+        icon = subjectIcon(id), tint2 = ir.moalem28.app.ui.theme.subjectTones(id).band2,
+        trailing = { ir.moalem28.app.ui.components.SubjectEmblem(id, 52.dp, progress = remember(st.planDone, st.done) { subjectProgress(c, st, id) }) },
         header = {
             val share = Sharing.of(c, id)
             if (share.label.isNotBlank()) {

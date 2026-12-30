@@ -145,8 +145,8 @@ object H {
     val t: HType @Composable @ReadOnlyComposable get() = LocalHType.current
 }
 
-/** A subject's hue slot (stable per subject id, same order as the regular theme). */
-fun hueSlot(subjectId: String): Int = SubjectPalette.slot(subjectId)
+/** A subject's hue slot: its identity band (same hue as in the regular UI, see SubjectIdentity). */
+fun hueSlot(subjectId: String): Int = ir.moalem28.app.ui.theme.SubjectIdentity.slot(subjectId)
 
 @Composable
 @ReadOnlyComposable

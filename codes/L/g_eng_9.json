@@ -1,152 +1,199 @@
 {
  "codes": [
   {
-   "title": "adapt یا adopt",
-   "code": "«adApt مثل Apt: جور شدن؛ adOpt مثل Option: برگزیدن و به فرزندی گرفتن»",
-   "explain": "adapt to = سازگار شدن (Children adapt to new environments)؛ adopt = پذیرفتن، اتخاذ کردن، به فرزندی گرفتن (adopt a new teaching method).",
-   "kind": "مقایسه/تقابل",
+   "title": "an پیش از صدای مصوت",
+   "code": "«an فقط برای مصوت‌ها در را باز می‌کند: abundant تو می‌آید، huge پشت در می‌ماند»",
+   "explain": "سؤال ۶۷ مرداد ۱۴۰۴ (There is an … library): an فقط پیش از صدای مصوت؛ huge و vulnerable از نظر دستوری رد؛ میان abundant و applicable از نظر معنا abundant (فراوان، پرمنبع) بهتر است. ملاک صدای اول واژه است، نه حرف اول.",
+   "kind": "تصویرسازی",
    "keys": [
     [
-     "adApt",
-     "adapt = سازگار شدن"
+     "an فقط برای مصوت‌ها در را باز می‌کند",
+     "an + صدای مصوت"
     ],
     [
-     "adOpt",
-     "adopt = پذیرفتن"
+     "abundant تو می‌آید",
+     "پاسخ معنایی: abundant"
+    ],
+    [
+     "huge پشت در می‌ماند",
+     "huge با an نمی‌آید"
     ]
    ],
-   "emoji": "🔄"
+   "emoji": "🚪",
+   "sec": 1,
+   "sec_t": "از صفر: این درس به زبان ساده"
+  },
+  {
+   "title": "adapt یا adopt",
+   "code": "«adApt مثل Apt: جور شدن؛ adOpt مثل Option: برگزیدن و به فرزندی گرفتن»",
+   "explain": "adapt to = سازگار شدن (it is important to adapt to new situations؛ سؤال ۱۴۰۴)؛ adopt = پذیرفتن، اتخاذ کردن، به فرزندی گرفتن (adopt a new teaching method).",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "adApt مثل Apt",
+     "adapt (to) = سازگار شدن"
+    ],
+    [
+     "adOpt مثل Option",
+     "adopt = برگزیدن، اتخاذ، به فرزندی گرفتن"
+    ]
+   ],
+   "emoji": "🔄",
+   "sec": 3,
+   "sec_t": "فعل‌ها"
+  },
+  {
+   "title": "حرف اضافه همراه واژه‌ها",
+   "code": "«جبرانِ «برای»، رنجِ «از»، گنجاندنِ «در»، سازگارِ «با»»",
+   "explain": "حرف اضافه فارسی همان انگلیسی است: compensate for، suffer from، incorporate into، compatible with. نیز adapt to، categorize into، disapprove of، accuse sb of.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "جبرانِ «برای»",
+     "compensate for"
+    ],
+    [
+     "رنجِ «از»",
+     "suffer from"
+    ],
+    [
+     "گنجاندنِ «در»",
+     "incorporate into"
+    ],
+    [
+     "سازگارِ «با»",
+     "compatible with"
+    ]
+   ],
+   "emoji": "🧷",
+   "sec": 3,
+   "sec_t": "فعل‌ها"
   },
   {
    "title": "emergence یا emergency",
    "code": "«emergenCY صدای آژیر دارد؛ emergence فقط سر برآوردن است»",
    "explain": "emergency = وضعیت اضطراری (in times of emergency)؛ emergence = پیدایش، ظهور.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "emergenCY صدای آژیر",
+     "emergency = وضعیت اضطراری"
+    ],
+    [
+     "emergence فقط سر برآوردن",
+     "emergence = پیدایش"
+    ]
+   ],
+   "emoji": "🚨",
+   "sec": 4,
+   "sec_t": "اسم‌ها"
+  },
+  {
+   "title": "پیشوندهای منفی و معکوس",
+   "code": "«il، im، in، ir، un، non شش دربانِ «نه»اند؛ dis و de برعکس می‌کنند، mis خراب می‌کند»",
+   "explain": "il-/im-/in-/ir-/un-/non- = نه (illegal، impossible، insecure، irregular، unable، non-smoking)؛ dis-/de- = برعکس کردن (disagree، decontaminate)؛ mis- = نادرست (mislead = گمراه کردن). دام: mis یعنی «نادرست»، نه «نه».",
    "kind": "تصویرسازی",
    "keys": [
     [
-     "emergenCY",
-     "emergency = اضطراری"
+     "شش دربانِ «نه»",
+     "il، im، in، ir، un، non = نه"
     ],
     [
-     "emergence",
-     "پیدایش"
+     "dis و de برعکس می‌کنند",
+     "dis، de = برعکس کردن"
+    ],
+    [
+     "mis خراب می‌کند",
+     "mis = نادرست"
     ]
    ],
-   "emoji": "🚨"
+   "emoji": "🚫",
+   "sec": 8,
+   "sec_t": "پیشوندها: معنا را از سرِ واژه بشناس"
   },
   {
    "title": "invent یا discover",
    "code": "«dis-cover: روپوش را از چیزِ موجود برمی‌داری؛ invent: از هیچ می‌سازی»",
    "explain": "discover = کشف چیزی که وجود داشت؛ invent = اختراع چیز تازه (Edison invented the light bulb).",
-   "kind": "تصویرسازی",
+   "kind": "تقابل",
    "keys": [
     [
      "dis-cover",
-     "discover = یافتن موجود"
+     "discover = یافتن چیز موجود"
     ],
     [
-     "invent",
-     "ساختن چیز تازه"
+     "invent: از هیچ می‌سازی",
+     "invent = ساختن چیز تازه"
     ]
    ],
-   "emoji": "💡"
+   "emoji": "💡",
+   "sec": 11,
+   "sec_t": "واژه‌های هم‌شکل (دام پرتکرار)"
+  },
+  {
+   "title": "composed of = consists of",
+   "code": "«is composed of همان consists of است؛ هر دو بی of یتیم‌اند»",
+   "explain": "is composed of = consists of (تشکیل شدن از): Water is composed of hydrogen and oxygen. گزینه consist بدون of یا is consist غلط است.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "is composed of همان consists of",
+     "هر دو = تشکیل شدن از"
+    ],
+    [
+     "بی of یتیم‌اند",
+     "of حذف‌شدنی نیست"
+    ]
+   ],
+   "emoji": "💧",
+   "sec": 11,
+   "sec_t": "واژه‌های هم‌شکل (دام پرتکرار)"
   },
   {
    "title": "جفت‌های هم‌شکل",
-   "code": "«principAL رفیقِ (PAL) مدیر؛ principLE مثل ruLE اصل؛ sensiBLE عاقلانه، sensiTIVE حساس»",
-   "explain": "principal = مدیر مدرسه/اصلی، principle = اصل؛ sensible = معقول، sensitive = حساس؛ economic = اقتصادی، economical = مقرون‌به‌صرفه.",
-   "kind": "مقایسه/تقابل",
+   "code": "«principAL رفیقِ (PAL) مدرسه است؛ principLE مثل ruLE اصل؛ sensiBLE عاقل، sensiTIVE حساس»",
+   "explain": "principal = مدیر مدرسه، اصلی؛ principle = اصل؛ sensible = معقول؛ sensitive = حساس؛ economic = اقتصادی، economical = مقرون‌به‌صرفه.",
+   "kind": "تقابل",
    "keys": [
     [
-     "principAL",
-     "principal = مدیر"
+     "principAL رفیقِ (PAL) مدرسه",
+     "principal = مدیر مدرسه"
     ],
     [
-     "principLE",
+     "principLE مثل ruLE",
      "principle = اصل"
     ],
     [
-     "sensiBLE",
+     "sensiBLE عاقل",
      "sensible = معقول"
     ],
     [
-     "sensiTIVE",
+     "sensiTIVE حساس",
      "sensitive = حساس"
     ]
    ],
-   "emoji": "👯"
+   "emoji": "👯",
+   "sec": 11,
+   "sec_t": "واژه‌های هم‌شکل (دام پرتکرار)"
   },
   {
-   "title": "کلیدهای مشکوک",
+   "title": "کلیدهای مشکوک واژگان",
    "code": "«سال ۹۷ رستوران تبعیض گذاشت نه همکاری؛ سال ۹۸ نمودار را در گزارش گنجاند نه دست‌کاری»",
-   "explain": "۹۷ رستوران تبعیض ← ۱۳۹۷ (رستوران و آمریکایی‌های آفریقایی‌تبار): discriminate درست است، نه cooperate\n۹۸ نمودار را در گزارش گنجاند ← ۱۳۹۸: incorporate into، نه manipulate\nنکته تستی: ملاک انتخاب، معنای کل جمله است.",
+   "explain": "۱۳۹۷ (رستورانی که به آمریکایی‌های آفریقایی‌تبار سرویس نمی‌دهد): discriminate، نه cooperate؛ ۱۳۹۸: incorporate into، نه manipulate. ملاک انتخاب، معنای کل جمله است.",
    "kind": "عدد-تصویر",
    "keys": [
     [
      "۹۷ رستوران تبعیض",
-     "1397: discriminate (نه cooperate)"
+     "۱۳۹۷: discriminate (نه cooperate)"
     ],
     [
      "۹۸ نمودار را در گزارش گنجاند",
-     "1398: incorporate into (نه manipulate)"
+     "۱۳۹۸: incorporate into (نه manipulate)"
     ]
    ],
-   "emoji": "🗝️"
-  },
-  {
-   "title": "composed of = consists of",
-   "code": "«آب «کامپوزد آو» است و «کانسیستس آو»؛ of را جا نگذار»",
-   "explain": "is composed of = consists of (تشکیل شدن از): Water is composed of hydrogen and oxygen. گزینه consist بدون of یا is consist غلط است.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "کامپوزد آو",
-     "is composed of"
-    ],
-    [
-     "کانسیستس آو",
-     "consists of"
-    ]
-   ],
-   "emoji": "💧"
-  },
-  {
-   "title": "an پیش از صدای مصوت",
-   "code": "«an فقط در را برای مصوت‌ها باز می‌کند: abundant و applicable می‌آیند تو، huge پشت در می‌ماند»",
-   "explain": "در را برای مصوت‌ها باز می‌کند ← an فقط پیش از واژه‌ای با صدای مصوت (There is an … library)\nhuge پشت در ← huge و vulnerable از نظر دستور رد می‌شوند\nabundant و applicable می‌آیند تو ← از این دو، abundant (فراوان، پرمنبع) از نظر معنا بهتر است\nنکته تستی: ملاک an صدای اول واژه است، نه حرف اول.",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "در را برای مصوت‌ها باز می‌کند",
-     "an + صدای مصوت"
-    ],
-    [
-     "huge پشت در",
-     "huge با an نمی‌آید"
-    ]
-   ],
-   "emoji": "🚪"
-  },
-  {
-   "title": "پیشوندهای منفی",
-   "code": "«ایل، ایم، این، ایر، آن و نان، شش دربانِ «نه» هستند؛ دیس و دی کار را برعکس می‌کنند و میس آن را خراب می‌کند»",
-   "explain": "شش دربانِ «نه» ← il-/im-/in-/ir-/un-/non- = نه (illegal، impossible، insecure، irregular، unable، non-smoking)\nبرعکس می‌کنند ← dis-/de- = برعکس کردن (disagree، decontaminate)\nخراب می‌کند ← mis- = نادرست (mislead)\nنکته تستی: mis یعنی «نادرست»، نه «نه»: mislead یعنی گمراه کردن.",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "شش دربانِ «نه»",
-     "il، im، in، ir، un، non"
-    ],
-    [
-     "برعکس می‌کنند",
-     "dis، de"
-    ],
-    [
-     "خراب می‌کند",
-     "mis = نادرست"
-    ]
-   ],
-   "emoji": "🚫"
+   "emoji": "🗝️",
+   "sec": 14,
+   "sec_t": "کلیدهای مشکوک واژگان"
   }
  ],
  "mindmap": {

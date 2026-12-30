@@ -83,6 +83,9 @@ import ir.moalem28.app.ui.go
 import ir.moalem28.app.ui.screens.LessonBlocks
 import ir.moalem28.app.ui.screens.MdBlock
 import ir.moalem28.app.ui.screens.parseCode
+import ir.moalem28.app.ui.screens.CodeGroup
+import ir.moalem28.app.ui.screens.groupCodes
+import ir.moalem28.app.ui.components.mindNumber
 import ir.moalem28.app.ui.screens.quizRoute
 import ir.moalem28.app.ui.theme.LocalReadPrefs
 
@@ -237,19 +240,23 @@ fun HLesson(c: Content, st: UserState, vm: AppViewModel, id: String, idx: Int, i
         return
     }
     var page by rememberSaveable(id, idx) { mutableIntStateOf(idx.coerceIn(0, n.lessons.size - 1)) }
-    var mode by rememberSaveable(id, idx, initialMode) { mutableIntStateOf(initialMode.coerceIn(0, 2)) }
+    var mode by rememberSaveable(id, idx, initialMode) { mutableIntStateOf(initialMode.coerceIn(0, 5)) }
     val l = n.lessons[page]
     val modes = buildList { add(0); if (l.codes.isNotEmpty()) add(1); if (l.hasMindmap) add(2) }
-    val m = if (mode in modes) mode else 0
+    // v2.6 study sections (3 = نکات تستی, 4 = جای خالی, 5 = پرتکرار), on a second segment row.
+    val study = buildList { if (l.keyPoints.isNotEmpty()) add(3); if (l.cloze.isNotEmpty()) add(4); if (l.frequent.isNotEmpty()) add(5) }
+    val m = if (mode in modes || mode in study) mode else 0
     val band = subjectBand(id)
     Column(Modifier.fillMaxSize().background(h.bg)) {
         HTopBar(l.title, "${c.subject(id)?.title ?: n.title} • فصل ${(page + 1).fa()} از ${n.lessons.size.fa()}", band, onBack = { nav.popBackStack() })
-        if (modes.size > 1) HSegments(modes.map { ModeLabels[it] }, modes.indexOf(m), band, Modifier.padding(horizontal = HPadH, vertical = 4.dp)) { mode = modes[it] }
+        if (modes.size > 1 || study.isNotEmpty()) HSegments(modes.map { ModeLabels[it] }, modes.indexOf(m), band, Modifier.padding(horizontal = HPadH, vertical = 4.dp)) { mode = modes[it] }
+        if (study.isNotEmpty()) HSegments(study.map { HStudyLabels[it - 3] }, study.indexOf(m), band, Modifier.padding(start = HPadH, end = HPadH, bottom = 4.dp)) { mode = study[it] }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             key(page, m) {
                 when (m) {
                     1 -> HCodesList(l, page, id)
                     2 -> HMindPane(l.mindmap!!, id)
+                    3, 4, 5 -> HStudy(l, id, m - 3)
                     else -> HLessonText(c, st, vm, id, page, l, n.lessons.size, nav) { page = it }
                 }
             }
@@ -406,7 +413,21 @@ private fun HCodesList(l: Lesson, page: Int, id: String) {
                 Text("${l.codes.size.fa()} کد", style = H.t.small, color = H.c.ink2)
             }
         }
-        items(l.codes.size, key = { "c_${page}_$it" }) { k -> HCodeCard(l.codes[k], slot + 1 + k, hidden = test) }
+        groupCodes(l.codes).forEach { g ->
+            if (g.title.isNotEmpty()) item(key = "g_${page}_${g.num}") { HCodeGroupHead(g, slot) }
+            items(g.codes, key = { "c_${page}_${it.index}" }) { cd -> HCodeCard(cd.numbered(), slot + 1 + cd.index, hidden = test) }
+        }
+    }
+}
+
+/** Numbered section header over a group of codes: «۱. عنوان بخش» (not focusable: the D-pad walks the cards). */
+@Composable
+private fun HCodeGroupHead(g: CodeGroup, slot: Int) {
+    val h = H.c; val t = H.t
+    Row(Modifier.padding(start = HPadH, end = HPadH, top = 6.dp, bottom = 1.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(g.num, Modifier.background(h.band(slot)).padding(horizontal = 5.dp), style = t.bodyBold, color = h.onBand)
+        Spacer(Modifier.width(5.dp))
+        Text(g.title.fa(), Modifier.weight(1f), style = t.bodyBold, color = h.textFor(h.band(slot)), maxLines = 2)
     }
 }
 
@@ -424,7 +445,10 @@ fun HSubjectCodes(c: Content, id: String, nav: NavHostController) {
             item(key = "t_$i") {
                 HRow("فصل ${(i + 1).fa()}: ${l.title}", H.c.band(slot), onClick = { nav.go("lessonm/$id/$i/1") }, number = (i + 1).toString(), titleLines = 2)
             }
-            items(l.codes.size, key = { "c_${i}_$it" }) { k -> HCodeCard(l.codes[k], slot + 1 + i + k, hidden = test) }
+            groupCodes(l.codes).forEach { g ->
+                if (g.title.isNotEmpty()) item(key = "g_${i}_${g.num}") { HCodeGroupHead(g, slot) }
+                items(g.codes, key = { "c_${i}_${it.index}" }) { cd -> HCodeCard(cd.numbered(), slot + 1 + i + cd.index, hidden = test) }
+            }
         }
     }
 }
@@ -535,7 +559,9 @@ private fun HMindList(root: MindNode, slot: Int) {
         items(rows, key = { it.path }) { r ->
             val col = if (r.depth == 0) h.band(slot) else h.band(slot + 1 + r.branch)
             val toggle: (() -> Unit)? = if (r.hasKids) ({ closed = if (r.path in closed) closed - r.path else closed + r.path }) else null
-            val label = (if (r.emoji.isNotEmpty()) r.emoji + " " else "") + r.text.fa()
+            // Hierarchical number (۱، ۱-۱، ۱-۱-۱) in front: the outline keeps the lesson's order readable at 240 px.
+            val num = mindNumber(r.path.removePrefix("r/"))
+            val label = ir.moalem28.app.ui.components.numPrefix(num) + (if (r.emoji.isNotEmpty()) r.emoji + " " else "") + r.text.fa()
             when (r.depth) {
                 0 -> HFrame(Modifier.padding(horizontal = HPadH, vertical = 3.dp).fillMaxWidth(), onClick = toggle, frame = col, bg = col, frameWidth = 2.dp) { f ->
                     Text(label, style = t.title, color = if (f) h.onMark else h.onBand)

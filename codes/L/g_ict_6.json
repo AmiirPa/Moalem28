@@ -1,10 +1,33 @@
 {
  "codes": [
   {
+   "title": "پسوندهای PowerPoint",
+   "code": "«pptx ویرایش می‌شود، ppsx یکراست Show می‌شود، potx الگوی (Template) تازه می‌سازد»",
+   "explain": "‎.pptx فایل ارائه پیش‌فرض؛ ‎.ppsx با باز شدن مستقیم وارد نمایش (Slide Show) می‌شود؛ ‎.potx الگو (Template). خروجی ویدیو mp4 و PDF هم ممکن است.",
+   "kind": "سرواژه",
+   "keys": [
+    [
+     "pptx ویرایش می‌شود",
+     "‎.pptx: ارائه عادی"
+    ],
+    [
+     "ppsx یکراست Show",
+     "‎.ppsx: نمایش مستقیم"
+    ],
+    [
+     "potx الگوی (Template)",
+     "‎.potx: الگو"
+    ]
+   ],
+   "emoji": "🎞️",
+   "sec": 5,
+   "sec_t": "پسوند فایل‌ها"
+  },
+  {
    "title": "Transition یا Animation",
    "code": "«ترانزیت بین شهرهاست (اسلایدها)؛ انیمیشن بازیگرِ داخل صحنه (اشیا)»",
    "explain": "Transition گذار بین اسلایدها (زبانه Transitions)؛ Animation روی متن، تصویر و شکلِ داخل اسلاید (زبانه Animations). تعویض خودکار اسلاید: Transitions ← After.",
-   "kind": "مقایسه/تقابل",
+   "kind": "تقابل",
    "keys": [
     [
      "ترانزیت",
@@ -15,13 +38,38 @@
      "Animation"
     ]
    ],
-   "emoji": "🎬"
+   "emoji": "🎬",
+   "sec": 7,
+   "sec_t": "Transition و Animation"
+  },
+  {
+   "title": "Duration، Delay، After",
+   "code": "«Duration طولِ خودِ رقص است، Delay مکثِ پیش از رقص، After زمانِ ماندن روی صحنه پیش از رفتن»",
+   "explain": "Duration مدت اجرای خود جلوه (پویانمایی یا گذار)؛ Delay تأخیر پیش از شروع پویانمایی؛ After (زبانه Transitions) مدت ماندن اسلاید پیش از رفتن خودکار به اسلاید بعد.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "طولِ خودِ رقص",
+     "Duration"
+    ],
+    [
+     "مکثِ پیش از رقص",
+     "Delay"
+    ],
+    [
+     "ماندن روی صحنه پیش از رفتن",
+     "After"
+    ]
+   ],
+   "emoji": "⏱️",
+   "sec": 7,
+   "sec_t": "Transition و Animation"
   },
   {
    "title": "چهار حرکت بازیگر",
    "code": "«بازیگر وارد می‌شود، فریاد می‌زند، بیرون می‌رود، در مسیر راه می‌رود»",
    "explain": "انواع Animation: Entrance (ورود)، Emphasis (تأکید)، Exit (خروج)، Motion Paths (مسیر حرکت). ترتیب و زمان‌بندی در Animation Pane.",
-   "kind": "داستان",
+   "kind": "داستان کوتاه",
    "keys": [
     [
      "وارد می‌شود",
@@ -40,13 +88,15 @@
      "Motion Paths"
     ]
    ],
-   "emoji": "🎭"
+   "emoji": "🎭",
+   "sec": 7,
+   "sec_t": "Transition و Animation"
   },
   {
    "title": "F5 و Shift + F5",
    "code": "«F5 از خانهٔ اول، شیفت + F5 از همین‌جا که هستی؛ Esc یعنی تمام»",
    "explain": "F5 شروع نمایش از اسلاید اول، Shift + F5 از اسلاید جاری، Esc پایان نمایش، عدد + Enter رفتن به همان اسلاید.",
-   "kind": "مقایسه/تقابل",
+   "kind": "تقابل",
    "keys": [
     [
      "F5",
@@ -61,24 +111,9 @@
      "پایان نمایش"
     ]
    ],
-   "emoji": "▶️"
-  },
-  {
-   "title": "B سیاه، W سفید",
-   "code": "«B مثل Black صفحه را سیاه می‌کند، W مثل White سفید»",
-   "explain": "در حین نمایش B صفحه را سیاه و W سفید می‌کند؛ فشار دوباره برمی‌گرداند.",
-   "kind": "سرواژه",
-   "keys": [
-    [
-     "B",
-     "Black"
-    ],
-    [
-     "W",
-     "White"
-    ]
-   ],
-   "emoji": "⬛"
+   "emoji": "▶️",
+   "sec": 8,
+   "sec_t": "کلیدهای میانبر"
   },
   {
    "title": "M و D در اسلایدها",
@@ -95,13 +130,38 @@
      "اسلاید تکراری"
     ]
    ],
-   "emoji": "➕"
+   "emoji": "➕",
+   "sec": 8,
+   "sec_t": "کلیدهای میانبر"
+  },
+  {
+   "title": "سه نوع نمایش Set Up Slide Show",
+   "code": "«سخنران تمام‌صفحه حرف می‌زند، تماشاگرِ تنها پشت پنجره می‌بیند، کیوسک بی‌وقفه می‌چرخد تا کسی Esc بزند»",
+   "explain": "سخنران روی صحنه تمام‌صفحه ← Presented by a speaker (full screen)؛ تماشاگرِ تنها پشت پنجره ← Browsed by an individual (window)؛ کیوسک که بی‌وقفه می‌چرخد ← Browsed at a kiosk (full screen) که Loop continuously until 'Esc' را خودکار فعال می‌کند. برای جلو رفتن خودکار، اسلایدها زمان‌بندی (After یا Rehearse Timings) می‌خواهند.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "سخنران تمام‌صفحه",
+     "Presented by a speaker (full screen)"
+    ],
+    [
+     "تماشاگرِ تنها پشت پنجره",
+     "Browsed by an individual (window)"
+    ],
+    [
+     "کیوسک بی‌وقفه می‌چرخد تا کسی Esc بزند",
+     "Browsed at a kiosk + Loop until Esc"
+    ]
+   ],
+   "emoji": "🔁",
+   "sec": 10,
+   "sec_t": "زبانه Slide Show و نمایش خودکار"
   },
   {
    "title": "Sorter، Master، Hide",
    "code": "«سورتر کارت‌ها را می‌چیند، مستر حکمش برای همه است، Hide قایم می‌کند نه حذف»",
    "explain": "Slide Sorter بهترین نما برای جابه‌جا کردن ترتیب اسلایدها (کلید ۱۳۹۹ Slide Show زده که غلط است)؛ Slide Master (زبانه View) تغییر را روی همه اسلایدها اعمال می‌کند؛ Hide Slide فقط در نمایش پنهان می‌کند.",
-   "kind": "مقایسه/تقابل",
+   "kind": "تصویرسازی",
    "keys": [
     [
      "سورتر",
@@ -116,49 +176,28 @@
      "Hide Slide"
     ]
    ],
-   "emoji": "🗂️"
+   "emoji": "🗂️",
+   "sec": 11,
+   "sec_t": "اصول یک ارائه کلاسی خوب"
   },
   {
-   "title": "سه نوع نمایش Set Up Slide Show",
-   "code": "«سخنران روی صحنهٔ تمام‌صفحه حرف می‌زند، تماشاگرِ تنها پشت پنجره نگاه می‌کند، کیوسکِ نمایشگاه بی‌وقفه می‌چرخد تا کسی Esc بزند»",
-   "explain": "سخنران روی صحنه تمام‌صفحه ← Presented by a speaker (full screen)؛ تماشاگرِ تنها پشت پنجره ← Browsed by an individual (window)؛ کیوسک که بی‌وقفه می‌چرخد ← Browsed at a kiosk (full screen) که Loop continuously until 'Esc' را خودکار فعال می‌کند. برای جلو رفتن خودکار، اسلایدها زمان‌بندی (After یا Rehearse Timings) می‌خواهند.",
-   "kind": "داستان",
+   "title": "B سیاه، W سفید",
+   "code": "«B مثل Black صفحه را سیاه می‌کند، W مثل White سفید»",
+   "explain": "در حین نمایش B صفحه را سیاه و W سفید می‌کند؛ فشار دوباره برمی‌گرداند.",
+   "kind": "سرواژه",
    "keys": [
     [
-     "سخنران روی صحنه",
-     "Presented by a speaker، تمام‌صفحه"
+     "B",
+     "Black"
     ],
     [
-     "تماشاگرِ تنها پشت پنجره",
-     "Browsed by an individual، پنجره"
-    ],
-    [
-     "کیوسکِ نمایشگاه بی‌وقفه می‌چرخد تا کسی Esc",
-     "Browsed at a kiosk + Loop until Esc"
+     "W",
+     "White"
     ]
    ],
-   "emoji": "🔁"
-  },
-  {
-   "title": "Duration، Delay، After",
-   "code": "«Duration طولِ خودِ رقص است، Delay مکثِ پیش از رقص، After زمانِ ماندن روی صحنه پیش از رفتن»",
-   "explain": "Duration مدت اجرای خود جلوه (پویانمایی یا گذار)؛ Delay تأخیر پیش از شروع پویانمایی؛ After (زبانه Transitions) مدت ماندن اسلاید پیش از رفتن خودکار به اسلاید بعد.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "طولِ خودِ رقص",
-     "Duration"
-    ],
-    [
-     "مکثِ پیش از رقص",
-     "Delay"
-    ],
-    [
-     "ماندن روی صحنه پیش از رفتن",
-     "After"
-    ]
-   ],
-   "emoji": "⏱️"
+   "emoji": "⬛",
+   "sec": 13,
+   "sec_t": "اگر فقط ۱۰ دقیقه وقت داری"
   }
  ],
  "mindmap": {
@@ -181,6 +220,21 @@
     ]
    },
    {
+    "t": "قالب فایل",
+    "e": "💾",
+    "c": [
+     {
+      "t": "ppsx: نمایش مستقیم"
+     },
+     {
+      "t": "potx: الگو"
+     },
+     {
+      "t": "خروجی mp4 و PDF"
+     }
+    ]
+   },
+   {
     "t": "نماها",
     "e": "👁️",
     "c": [
@@ -195,31 +249,6 @@
      },
      {
       "t": "Slide Show"
-     }
-    ]
-   },
-   {
-    "t": "جلوه‌ها",
-    "e": "✨",
-    "c": [
-     {
-      "t": "Transition: بین اسلایدها",
-      "c": [
-       {
-        "t": "گزینه After"
-       }
-      ]
-     },
-     {
-      "t": "Animation: روی اشیا",
-      "c": [
-       {
-        "t": "Entrance و Emphasis"
-       },
-       {
-        "t": "Exit و Motion Paths"
-       }
-      ]
      }
     ]
    },
@@ -260,21 +289,6 @@
     ]
    },
    {
-    "t": "قالب فایل",
-    "e": "💾",
-    "c": [
-     {
-      "t": "ppsx: نمایش مستقیم"
-     },
-     {
-      "t": "potx: الگو"
-     },
-     {
-      "t": "خروجی mp4 و PDF"
-     }
-    ]
-   },
-   {
     "t": "نمایش خودکار",
     "e": "🔁",
     "c": [
@@ -286,6 +300,31 @@
      },
      {
       "t": "زمان‌بندی ذخیره‌شده"
+     }
+    ]
+   },
+   {
+    "t": "جلوه‌ها",
+    "e": "✨",
+    "c": [
+     {
+      "t": "Transition: بین اسلایدها",
+      "c": [
+       {
+        "t": "گزینه After"
+       }
+      ]
+     },
+     {
+      "t": "Animation: روی اشیا",
+      "c": [
+       {
+        "t": "Entrance و Emphasis"
+       },
+       {
+        "t": "Exit و Motion Paths"
+       }
+      ]
      }
     ]
    }

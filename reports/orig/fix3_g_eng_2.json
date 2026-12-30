@@ -1,0 +1,308 @@
+{
+ "codes": [
+  {
+   "title": "فرمول مجهول",
+   "code": "«مجهول یعنی «بودنِ کارشده»: be در زمان جمله + شکل سوم فعل؛ زمان را از be بخوان»",
+   "explain": "«بودن» = فعل to be که زمان جمله را نشان می‌دهد (is، was، has been، will be، must be)؛ «کارشده» = شکل سوم (p.p.) که ثابت می‌ماند: is cleaned، is being cleaned، has been cleaned، must be cleaned. نکته تستی: زمان جمله مجهول را فقط از be تشخیص بده.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "بودن",
+     "to be در همان زمان جمله معلوم"
+    ],
+    [
+     "کارشده",
+     "شکل سوم فعل (p.p.)"
+    ],
+    [
+     "زمان را از be بخوان",
+     "is cleaned حال، was cleaned گذشته، has been cleaned حال کامل"
+    ]
+   ],
+   "emoji": "🅱️"
+  },
+  {
+   "title": "ناگذرها مجهول نمی‌شوند",
+   "code": "«اتفاق افتاد، رسید، مُرد، خوابید؛ هیچ‌کس را هیچ‌کاری نکرد، پس مجهول ندارد!»",
+   "explain": "happen، arrive، die، sleep مفعول ندارند، پس مجهول نمی‌شوند. نکته تستی: «The accident was happened» غلط است.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "اتفاق افتاد",
+     "happen"
+    ],
+    [
+     "رسید",
+     "arrive"
+    ],
+    [
+     "مُرد",
+     "die"
+    ],
+    [
+     "خوابید",
+     "sleep"
+    ]
+   ],
+   "emoji": "🚫"
+  },
+  {
+   "title": "چهار نوع شرطی",
+   "code": "«آب در صد درجه می‌جوشد (صفر: قانون همیشگی)؛ اگر فردا باران بیاید، خانه می‌مانم (اول: ممکن)؛ اگر پولدار بودم، سفر می‌رفتم (دوم: خیال)؛ اگر خوانده بودم، قبول شده بودم (سوم: حسرت گذشته)»",
+   "explain": "قانون همیشگی ← شرطی صفر: If you heat water, it boils (حال/حال)\nاگر فردا باران بیاید ← شرطی اول، اتفاق ممکن آینده: If it rains, I will stay (حال/will)\nاگر پولدار بودم ← شرطی دوم، خیال غیرواقعی حال: If I were rich, I would travel (گذشته/would)\nاگر خوانده بودم ← شرطی سوم، حسرت گذشته: If I had studied, I would have passed\nهرچه از واقعیت دورتر شویم، زمان فعل یک پله عقب‌تر می‌رود.\nنکته تستی: will در بخش if نمی‌آید؛ و در شرطی دوم If I were you درست است، نه was.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "قانون همیشگی",
+     "شرطی صفر: حال ساده / حال ساده"
+    ],
+    [
+     "اگر فردا باران بیاید",
+     "شرطی اول: حال ساده / will + فعل"
+    ],
+    [
+     "اگر پولدار بودم",
+     "شرطی دوم: گذشته ساده / would + فعل"
+    ],
+    [
+     "اگر خوانده بودم",
+     "شرطی سوم: had p.p. / would have p.p."
+    ]
+   ],
+   "emoji": "❓"
+  },
+  {
+   "title": "یک پله عقب در نقل‌قول",
+   "code": "«حرفِ دیروز را که نقل می‌کنی، هر فعل یک پله پایین می‌آید: will می‌شود would، can می‌شود could، may می‌شود might؛ must چون گذشته ندارد، دست به had to می‌گیرد»",
+   "explain": "will می‌شود would ← He said, \"I will come\" → He said he would come\ncan می‌شود could ← can → could\nmay می‌شود might ← may → might\nدست به had to ← must شکل گذشته ندارد، پس had to جایش می‌آید\nنکته تستی: پس‌روی زمان وقتی است که فعل گزارشی گذشته باشد (said, told).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "will می‌شود would",
+     "will → would"
+    ],
+    [
+     "can می‌شود could",
+     "can → could"
+    ],
+    [
+     "may می‌شود might",
+     "may → might"
+    ],
+    [
+     "دست به had to",
+     "must → had to"
+    ]
+   ],
+   "emoji": "⏪"
+  },
+  {
+   "title": "قیدها در نقل‌قول دور می‌شوند",
+   "code": "«گزارشگر دوربین را عقب می‌کشد و همه‌چیز دور می‌شود: now→then، here→there، this→that، these→those، tomorrow→the next day، yesterday→the day before، ago→before»",
+   "explain": "در نقل‌قول همه‌چیز «دور» می‌شود؛ today → that day، next week → the following week، last week → the previous week. نکته تستی: پرسش غیرمستقیم ترتیب خبری دارد (asked where I lived) و علامت سؤال ندارد.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "now→then",
+     "now → then"
+    ],
+    [
+     "here→there",
+     "here → there"
+    ],
+    [
+     "this→that",
+     "this → that"
+    ],
+    [
+     "tomorrow→the next day",
+     "tomorrow → the next day"
+    ],
+    [
+     "yesterday→the day before",
+     "yesterday → the day before"
+    ],
+    [
+     "these→those",
+     "these → those"
+    ],
+    [
+     "ago→before",
+     "two weeks ago → two weeks before"
+    ]
+   ],
+   "emoji": "🎥"
+  },
+  {
+   "title": "say، tell، unless",
+   "code": "«tell همیشه شنونده را مستقیم کنارش می‌نشاند: told me؛ say شنونده را با to می‌آورد: said to me. unless خودش «مگر اینکه» است، پس not دوباره نمی‌خواهد»",
+   "explain": "told me ← tell مستقیم شنونده می‌گیرد: He told me …\nsaid to me ← say بدون to شنونده نمی‌گیرد؛ said me غلط است\nمگر اینکه ← unless خودش منفی است = if … not\nنکته تستی: بعد از unless دوباره not نیاور؛ Unless you don't study غلط است.",
+   "kind": "مقایسه/تقابل",
+   "keys": [
+    [
+     "told me",
+     "tell + مفعول شخصی بدون to ✔"
+    ],
+    [
+     "said to me",
+     "say + to + شنونده؛ said me غلط"
+    ],
+    [
+     "مگر اینکه",
+     "unless = if … not"
+    ]
+   ],
+   "emoji": "🗣️"
+  },
+  {
+   "title": "شرطی بدون if (وارونه)",
+   "code": "«اگرِ رسمی کلاهش را برمی‌دارد و فعل کمکی جلو می‌دود: نوع یک Should، نوع دو Were، نوع سه Had»",
+   "explain": "کلاهش را برمی‌دارد ← if حذف می‌شود\nفعل کمکی جلو می‌دود ← جای فاعل و فعل کمکی عوض می‌شود (وارونگی)\nنوع یک ← Should you need help, …\nنوع دو ← Were I rich, … / Were he to come, …\nنوع سه ← Had I known, …\nنکته تستی: در شکل منفی، not بعد از فاعل می‌آید: Had I not seen…",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "کلاهش را برمی‌دارد",
+     "حذف if"
+    ],
+    [
+     "نوع یک",
+     "Should + فاعل + مصدر"
+    ],
+    [
+     "نوع دو",
+     "Were + فاعل + to + مصدر"
+    ],
+    [
+     "نوع سه",
+     "Had + فاعل + p.p."
+    ]
+   ],
+   "emoji": "🎩"
+  },
+  {
+   "title": "دو شکل مجهول غیرشخصی",
+   "code": "«می‌گویند پولدار است: یا «It گفته می‌شود که…» یا خودش «گفته می‌شود پولدار باشد»»",
+   "explain": "It گفته می‌شود که ← It is said that he is rich\nگفته می‌شود پولدار باشد ← خودِ شخص فاعل می‌شود: He is said to be rich\nنکته تستی: برای کار گذشته از to have p.p. استفاده می‌شود: He is said to have left.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "It گفته می‌شود که",
+     "It is said that + جمله"
+    ],
+    [
+     "گفته می‌شود پولدار باشد",
+     "He is said to be …"
+    ]
+   ],
+   "emoji": "🗞️"
+  }
+ ],
+ "mindmap": {
+  "t": "مجهول، شرطی، نقل‌قول",
+  "e": "🔄",
+  "c": [
+   {
+    "t": "مجهول",
+    "e": "🅿️",
+    "c": [
+     {
+      "t": "to be + شکل سوم"
+     },
+     {
+      "t": "فاعل با by"
+     },
+     {
+      "t": "ناگذر مجهول نمی‌شود",
+      "c": [
+       {
+        "t": "happen، arrive، die"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "شرطی",
+    "e": "❓",
+    "c": [
+     {
+      "t": "صفر: حال/حال"
+     },
+     {
+      "t": "اول: حال/will"
+     },
+     {
+      "t": "دوم: گذشته/would",
+      "c": [
+       {
+        "t": "If I were you"
+       }
+      ]
+     },
+     {
+      "t": "سوم: had p.p./would have"
+     }
+    ]
+   },
+   {
+    "t": "wish",
+    "e": "🌠",
+    "c": [
+     {
+      "t": "حال: wish + گذشته ساده"
+     },
+     {
+      "t": "گذشته: wish + گذشته کامل"
+     }
+    ]
+   },
+   {
+    "t": "نقل‌قول غیرمستقیم",
+    "e": "💬",
+    "c": [
+     {
+      "t": "یک پله عقب",
+      "c": [
+       {
+        "t": "will → would"
+       },
+       {
+        "t": "must → had to"
+       }
+      ]
+     },
+     {
+      "t": "قیدها",
+      "c": [
+       {
+        "t": "now → then"
+       },
+       {
+        "t": "here → there"
+       }
+      ]
+     },
+     {
+      "t": "پرسشی: ترتیب خبری"
+     },
+     {
+      "t": "امری: told to"
+     }
+    ]
+   },
+   {
+    "t": "دام‌ها",
+    "e": "⚠️",
+    "c": [
+     {
+      "t": "unless بی not"
+     },
+     {
+      "t": "told me، said to me"
+     }
+    ]
+   }
+  ]
+ },
+ "body": "این درس سه مبحث پرتست گرامر را پوشش می‌دهد: **مجهول**، **جملات شرطی و wish** و **نقل‌قول غیرمستقیم**.\n\n### ساختار مجهول (Passive)\n- فرمول کلی: **to be** (در همان زمان جمله معلوم) + **p.p.** (شکل سوم فعل).\n- مفعول جمله معلوم، **فاعل** جمله مجهول می‌شود.\n- فاعل اصلی در صورت لزوم با **by** می‌آید (اغلب حذف می‌شود).\n\n### چه وقت مجهول به کار می‌رود؟\n- وقتی **کننده کار** معلوم نیست، بدیهی است یا نمی‌خواهیم نامش را ببریم: My bike **was stolen**.\n- وقتی می‌خواهیم جمله را با **مهم‌ترین یا منطقی‌ترین اطلاعات** شروع کنیم (تمرکز روی خود کار یا مفعول).\n- در نوشته‌های **رسمی و علمی** بیشتر به کار می‌رود.\n- اصطلاح دستوری: کننده کار در جمله مجهول **agent** (عامل) نام دارد و با **by** می‌آید؛ بیشتر وقت‌ها ذکر نمی‌شود.\n\n### مراحل ساختن مجهول\n1. مفعول جمله معلوم را به اول جمله بیاور.\n2. زمان فعل اصلی را تشخیص بده.\n3. to be را در همان زمان بساز و با فاعل جدید مطابقت بده (is/are، was/were).\n4. شکل سوم فعل اصلی را بگذار و در صورت نیاز by + فاعل.\n\n### جدول مجهول در زمان‌ها\n\n| زمان | معلوم | مجهول |\n| حال ساده | They clean the class. | The class **is cleaned**. |\n| حال استمراری | They are cleaning the class. | The class **is being cleaned**. |\n| حال کامل | They have cleaned the class. | The class **has been cleaned**. |\n| گذشته ساده | They cleaned the class. | The class **was cleaned**. |\n| گذشته استمراری | They were cleaning the class. | The class **was being cleaned**. |\n| گذشته کامل | They had cleaned the class. | The class **had been cleaned**. |\n| آینده | They will clean the class. | The class **will be cleaned**. |\n| افعال وجهی | They must clean the class. | The class **must be cleaned**. |\n| be going to | They are going to clean it. | It **is going to be cleaned**. |\n\n- مثال: The new school **was built** last year. (سازنده مهم نیست؛ مهم خود ساختمان است.)\n- فعل **ناگذر** (بدون مفعول) مجهول نمی‌شود: **happen، arrive، die، sleep**.\n- پس «The accident **was happened**» غلط و «The accident **happened**» درست است.\n- مجهول پرسشی: **Was** the letter **written** by Ali?\n\n### ساختارهای ویژه مجهول\n\n| ساختار | معلوم | مجهول |\n| فعل دومفعولی (give، send، show، tell) | She gave John the ball. | **John was given** the ball. / **The ball was given to** John. |\n| وجهی کامل (modal + have been + p.p.) | They might have invited them. | They **might have been invited**. |\n| فعل حرف‌اضافه‌دار | People laughed at him. | He **was laughed at** (حرف اضافه حذف نمی‌شود). |\n| مجهول با get (غیررسمی) | Someone stole my bicycle. | My bicycle **got stolen**. |\n\n- در فعل‌های دومفعولی، **هر کدام از دو مفعول** می‌تواند فاعل جمله مجهول شود؛ اگر مفعول چیز (the ball) فاعل شود، شخص با **to** می‌آید.\n- **get** به‌جای be فقط برای **کار یا تغییر** به کار می‌رود، نه حالت: He got sacked درست؛ Charlie Chaplin got loved غلط است (was loved).\n\n### مجهول غیرشخصی (It is said that …)\nبا فعل‌های گزارشی مثل **say، believe، think، know، report، expect، estimate، consider، claim** دو شکل مجهول ساخته می‌شود:\n\n| شکل | الگو | مثال |\n| با it | It + be + p.p. + (that) + جمله | **It is believed that** the walls date from the 3rd century BCE. |\n| با فاعل شخصی | فاعل + be + p.p. + to + مصدر | The walls **are believed to date** from the 3rd century BCE. |\n| مصدر کامل (کار گذشته) | be + p.p. + to have + p.p. | The walls are believed **to have been built** in the 3rd century BCE. |\n| مصدر استمراری (کار در جریان) | be + p.p. + to be + V-ing | Mosquitoes are reported **to be transmitting** the disease. |\n\n- مثال تستی: People say he is rich. = **It is said that** he is rich. = **He is said to be** rich.\n\n### جملات شرطی\n\n| نوع | کاربرد | بخش if | بخش نتیجه | مثال |\n| صفر | حقیقت کلی | حال ساده | حال ساده | If you heat ice, it melts. |\n| اول | احتمال واقعی در آینده | حال ساده | will + V | If it rains, we will stay home. |\n| دوم | فرضی در حال یا آینده (غیرواقعی) | گذشته ساده | would + V | If I had more time, I would study more. |\n| سوم | فرضی در گذشته (افسوس) | گذشته کامل | would have + p.p. | If she had studied, she would have passed. |\n\n- در شرطی نوع دوم برای همه اشخاص **were** رایج‌تر است: If I **were** you, I would accept.\n- در بخش نتیجه به‌جای would می‌توان **could / might** هم آورد.\n- **unless** یعنی if … not: Unless you hurry, you will miss the bus = If you don't hurry, …\n- جای دو بخش عوض‌شدنی است؛ اگر بخش if اول بیاید، بعد از آن **کاما** می‌آید.\n- در بخش if معمولاً **will نمی‌آید**: If it **rains** (نه will rain).\n\n### شرطی با وجهی‌های دیگر و شرطی مختلط\n- در بخش نتیجه شرطی اول به‌جای will می‌توان **can، might، should** هم آورد: If the weather is good, the kids **can** play in the garden.\n\n| نوع مختلط | معنا | الگو | مثال |\n| گذشته ← حال | تغییر در گذشته با نتیجه در حال | If + گذشته کامل / would + V | If I **hadn't got** the job in Tokyo, I **wouldn't be** with my partner now. |\n| حال ← گذشته | وضع حال متفاوت، گذشته را هم عوض می‌کرد | If + گذشته ساده / would have + p.p. | If it **wasn't** important, I **wouldn't have called** you. |\n\n### شرطی بدون if (وارونگی، رسمی)\n\n| نوع | با if | بدون if (وارونه) |\n| اول | If you need any help, … | **Should you need** any help, … |\n| دوم | If the Sun disappeared, … | **Were the Sun to disappear**, … |\n| دوم با be | If California were a country, … | **Were California** a country, … |\n| سوم | If we had known, … | **Had we known**, … |\n| منفی | If I hadn't been busy, … | **Had I not** been busy, … (not بعد از فاعل) |\n\n- در شرطی وارونه، **if حذف** و فعل کمکی (should، were، had) **پیش از فاعل** می‌آید؛ جمله رسمی‌تر می‌شود.\n- not در شکل منفی **بعد از فاعل** می‌آید: Had I not … (نه Hadn't I …).\n\n### wish (آرزو و افسوس)\n\n| موقعیت | ساختار | مثال |\n| آرزو درباره حال | wish + گذشته ساده | I wish I **knew** the answer. |\n| افسوس درباره گذشته | wish + گذشته کامل | I wish I **had studied** harder. |\n\n- wish یک پله عقب‌تر از زمان واقعی است؛ مثل شرطی دوم و سوم.\n\n### جزئیات wish و if only\n\n| موقعیت | ساختار | مثال |\n| آرزو درباره آینده یا توانایی | wish + could | I wish I **could** get a better job. |\n| آزردگی از کار دیگران (خواستن تغییر) | wish + شخص دیگر + would | I wish it **would** stop. / I wish people **wouldn't** eat noisily. |\n| آرزوی حال با فعل استمراری | wish + گذشته استمراری | I wish we **were travelling** first class. |\n\n- **if only** همان کاربرد wish را دارد ولی **قوی‌تر** است: If only I'd studied harder.\n- بعد از I، he، she و it هم **was** و هم **were** درست است: I wish I was/were taller.\n- با **I** معمولاً wish + would نمی‌آید (I wish I would … نادرست)؛ به‌جایش گذشته ساده یا could.\n- برای آرزوی **ممکن و واقع‌بینانه** از **hope** + حال ساده استفاده می‌شود: I **hope** you **win** (نه I wish you win).\n- عبارات فرضی **what if، suppose، imagine** با گذشته ساده (بعید در حال/آینده) و با گذشته کامل (گذشته‌ای که رخ نداد) می‌آیند: Suppose you **hadn't passed** your exams, what **would** you **have done**?\n\n### نقل‌قول غیرمستقیم (Reported Speech)\nوقتی فعل گزارش (said، told) گذشته است، زمان **یک پله به عقب** می‌رود:\n\n| مستقیم | غیرمستقیم |\n| حال ساده (am/is) | گذشته ساده (was) |\n| حال استمراری | گذشته استمراری |\n| حال کامل / گذشته ساده | گذشته کامل |\n| will | would |\n| can | could |\n| may | might |\n| must | had to |\n\n### جدول کامل پس‌روی زمان‌ها و وجهی‌ها\n\n| مستقیم | غیرمستقیم |\n| حال کامل استمراری | گذشته کامل استمراری |\n| گذشته استمراری | گذشته کامل استمراری |\n| گذشته کامل | بدون تغییر (گذشته کامل) |\n| shall (پرسش پیشنهادی: Shall I open it?) | should (She asked if she should open it) |\n| may (اجازه) | could |\n| must (نتیجه‌گیری: It must be awful) | بدون تغییر |\n| could، should، would، might، needn't | بدون تغییر |\n| used to، ought to | بدون تغییر |\n\n### چه وقت زمان عقب نمی‌رود؟\n- وقتی گفته **هنوز درست یا مربوط** است: He told me his brother **works** for an Italian company.\n- وقتی **فعل گزارش حال ساده** است (says، tells): Sheila **says** they**'re closing** the road tomorrow.\n- حقیقت کلی: 'Dogs can't eat chocolate.' ← She said that dogs **can't** eat chocolate.\n- اگر گزارش **همان روز** باشد، yesterday و tomorrow لازم نیست عوض شوند.\n\n### تغییر قیدها و ضمایر اشاره\n\n| مستقیم | غیرمستقیم |\n| now | then |\n| today | that day |\n| tomorrow | the next day |\n| yesterday | the day before |\n| here | there |\n| this | that |\n\n### تغییرهای بیشتر زمان و مکان\n\n| مستقیم | غیرمستقیم |\n| these | those |\n| two weeks ago | two weeks before |\n| the day before yesterday | two days before |\n| the day after tomorrow | two days later / in two days' time |\n| next week | the following week |\n| last week | the previous week / the week before |\n| this week | that week |\n| this shirt (صفت اشاره) | the shirt |\n\n- ضمایر هم عوض می‌شوند: 'I like **your** car,' he said ← He told her he liked **her** car؛ اما اگر گوینده سخن خودش را نقل کند، I تغییر نمی‌کند.\n\n### سه نوع جمله در نقل‌قول\n\n| نوع | مستقیم | غیرمستقیم |\n| خبری | He said, “I am tired.” | He said (that) he **was** tired. |\n| پرسشی | She asked, “Where do you live?” | She asked me where I **lived**. |\n| پرسشی بله/خیر | He asked, “Are you ready?” | He asked **if/whether** I was ready. |\n| امری مثبت | “Open your books.” | The teacher told us **to open** our books. |\n| امری منفی | “Don't talk.” | He told us **not to** talk. |\n\n- در پرسش غیرمستقیم، ترتیب جمله **خبری** می‌شود (فاعل قبل از فعل) و do/did حذف می‌شود.\n- **say** مفعول شخص مستقیم نمی‌گیرد (said **to** me)، اما **tell** می‌گیرد (told **me**).\n\n### فعل‌های گزارشی دیگر\n\n| الگو | فعل‌ها | مثال |\n| + to + مصدر | agree، decide، offer، promise، refuse، claim، demand | She **promised to do** the report by Friday. |\n| + مفعول + to + مصدر | advise، encourage، invite، persuade، remind، tell، order، warn | They **advised us not to write** our passwords down. |\n| + V-ing | admit، apologise for، complain about، deny، insist on، mention، suggest | She **admitted breaking** the window. |\n\n- **suggest** با V-ing یا that می‌آید: He suggested **asking** Ali / He suggested **that we ask** Ali؛ «suggested to ask» غلط است.\n- **warn sb not to** = **warn sb against** + V-ing: The doctor warned me **not to eat** too much.\n- در پرسش غیرمستقیم **علامت سؤال** نمی‌آید: I asked him what he was doing. (نه …doing?)\n- اگر کلمه پرسشی خودش **فاعل** باشد، ترتیب از اول خبری است: I asked them **who came** to meet them.\n\n> مجهول = to be در زمان جمله + p.p.؛ زمان را از فعل to be تشخیص بده.\n> فعل ناگذر مثل happen و arrive مجهول نمی‌شود.\n> شرطی دوم با گذشته ساده و would؛ شرطی سوم با گذشته کامل و would have + p.p.\n> unless خودش منفی است؛ بعد از آن not نیاور.\n> در پرسش غیرمستقیم ترتیب خبری است: asked where I lived، نه where did I live. told me درست است؛ said me غلط است.\n\n### نکات تستی کامل\n\n| نکته | پاسخ درست / دام تستی |\n| فرمول مجهول | to be در همان زمان جمله معلوم + p.p. (شکل سوم) |\n| زمان جمله مجهول را از کجا بفهمیم؟ | از فعل to be: is cleaned حال، was cleaned گذشته، has been cleaned حال کامل |\n| مفعول جمله معلوم در مجهول | فاعل جمله مجهول می‌شود؛ فاعل اصلی با by می‌آید یا حذف می‌شود |\n| مجهول حال استمراری | is/are being + p.p.: The class is being cleaned |\n| مجهول حال کامل | has/have been + p.p.: The class has been cleaned |\n| مجهول گذشته ساده: The new school ____ last year | was built |\n| مجهول گذشته استمراری / گذشته کامل | was being cleaned / had been cleaned |\n| مجهول با will و افعال وجهی | will be + p.p.؛ must be done، can be done |\n| مجهول be going to | is going to be + p.p. |\n| مجهول پرسشی | Was the letter written by Ali? |\n| کدام مجهول نمی‌شود؟ | فعل ناگذر: happen، arrive، die، sleep؛ The accident was happened غلط |\n| شرطی نوع صفر | حال ساده / حال ساده؛ حقیقت کلی: If you heat ice, it melts |\n| شرطی نوع اول | حال ساده / will + V: If it rains, we will stay home |\n| شرطی نوع دوم | گذشته ساده / would + V؛ فرضی در حال یا آینده |\n| If I ____ you, I would accept | were (برای همه اشخاص در شرطی دوم رایج‌تر) |\n| شرطی نوع سوم | گذشته کامل / would have + p.p.؛ افسوس درباره گذشته |\n| جایگزین would در بخش نتیجه | could یا might |\n| will در بخش if | معمولاً نمی‌آید: If it rains (نه will rain) |\n| unless | = if … not؛ بعدش not نیاور |\n| کاما در جمله شرطی | اگر بخش if اول بیاید، بعدش کاما می‌آید |\n| wish درباره حال | wish + گذشته ساده: I wish I knew the answer |\n| wish درباره گذشته | wish + گذشته کامل: I wish I had studied harder |\n| نقل‌قول غیرمستقیم: قاعده کلی | با فعل گزارش گذشته (said، told) زمان یک پله عقب می‌رود |\n| تغییر زمان‌ها در نقل‌قول | حال ساده→گذشته ساده؛ حال استمراری→گذشته استمراری؛ حال کامل/گذشته ساده→گذشته کامل |\n| تغییر افعال وجهی در نقل‌قول | will→would، can→could، may→might، must→had to |\n| تغییر قیدها در نقل‌قول | now→then، today→that day، tomorrow→the next day، yesterday→the day before، here→there، this→that |\n| پرسش غیرمستقیم | ترتیب خبری و حذف do/did: asked where I lived (نه where did I live) |\n| پرسش بله/خیر غیرمستقیم | if یا whether: He asked if I was ready |\n| امری غیرمستقیم | told + مفعول + to + V؛ منفی: told us not to talk |\n| say در برابر tell | told me درست؛ said me غلط (said to me) |\n| چرا مجهول؟ | کننده نامعلوم/بدیهی/نامهم؛ شروع با اطلاعات مهم؛ نوشته رسمی و علمی |\n| The class ____ right now. | is being cleaned (مجهول حال استمراری) |\n| The work must ____ today. | be done (وجهی + be + p.p.) |\n| مجهول وجهی کامل | modal + have been + p.p.: They might have been invited |\n| مجهول فعل دومفعولی: She gave John the ball | John was given the ball / The ball was given to John |\n| مجهول فعل حرف‌اضافه‌دار | حرف اضافه می‌ماند: He was laughed at |\n| مجهول با get | غیررسمی؛ فقط کار یا تغییر: got stolen، got sacked؛ got loved غلط |\n| People say he is rich (دو شکل مجهول) | It is said that he is rich / He is said to be rich |\n| مجهول غیرشخصی برای کار گذشته | to have + p.p.: The walls are believed to have been built … |\n| وجهی در نتیجه شرطی اول | will یا can، might، should: If the weather is good, they can play |\n| شرطی مختلط گذشته ← حال | If + گذشته کامل / would + V: If I hadn't got the job, I wouldn't be here now |\n| شرطی مختلط حال ← گذشته | If + گذشته ساده / would have + p.p.: If it wasn't important, I wouldn't have called |\n| شرطی وارونه نوع اول | Should + فاعل + مصدر: Should you need help, … |\n| شرطی وارونه نوع دوم | Were + فاعل + to + مصدر: Were the Sun to disappear, …؛ با be: Were California a country |\n| شرطی وارونه نوع سوم | Had + فاعل + p.p.: Had we known, … |\n| شرطی وارونه منفی | not بعد از فاعل: Had I not been busy (نه Hadn't I) |\n| wish + could | آرزوی آینده یا توانایی: I wish I could get a better job |\n| wish + would | آزردگی و خواستن تغییر از دیگری: I wish it would stop؛ I wish I would غلط |\n| if only | همان wish ولی قوی‌تر: If only I'd studied harder |\n| I wish I ____ taller. | was یا were (هر دو درست) |\n| wish یا hope؟ | آرزوی ناممکن ← wish + گذشته؛ آرزوی ممکن ← hope + حال ساده: I hope you win |\n| Suppose you ____ your exams, what would you have done? | hadn't passed (فرض درباره گذشته) |\n| پس‌روی حال کامل استمراری / گذشته استمراری | هر دو ← گذشته کامل استمراری |\n| گذشته کامل در نقل‌قول | تغییر نمی‌کند |\n| shall در پرسش نقل‌قول | should: She asked if she should open it |\n| may اجازه در نقل‌قول | could: He said we could wait in the hallway |\n| must نتیجه‌گیری در نقل‌قول | تغییر نمی‌کند: She said it must be awful |\n| وجهی‌های بدون تغییر در نقل‌قول | could، should، would، might، needn't، used to، ought to |\n| کِی زمان عقب نمی‌رود؟ | گفته هنوز درست است، حقیقت کلی، یا فعل گزارش حال (says) |\n| these / ago در نقل‌قول | those / before (two weeks ago ← two weeks before) |\n| next week / last week در نقل‌قول | the following week / the previous week (the week before) |\n| the day before yesterday / the day after tomorrow | two days before / two days later |\n| suggest در نقل‌قول | + V-ing یا that: suggested asking؛ suggested to ask غلط |\n| admit، deny، apologise for | + V-ing: She admitted breaking the window |\n| promise، refuse، offer، agree | + to + مصدر: She promised to do the report |\n| advise، persuade، remind، warn | + مفعول + to: advised us not to write |\n| علامت سؤال در پرسش غیرمستقیم | نمی‌آید: I asked him what he was doing. |\n\n### جمع‌بندی در یک نگاه\n\n| مبحث | قاعده اصلی | دام تستی |\n| مجهول | to be (همان زمان) + p.p. | ناگذرها (happen، arrive) مجهول نمی‌شوند |\n| شرطی صفر و اول | حال/حال؛ حال/will | will در بخش if نمی‌آید |\n| شرطی دوم | گذشته ساده / would + V | If I were you |\n| شرطی سوم | had p.p. / would have p.p. | افسوس درباره گذشته |\n| unless | = if … not | بعدش not نیاور |\n| wish | حال ← گذشته ساده؛ گذشته ← گذشته کامل | یک پله عقب |\n| نقل‌قول | یک پله عقب؛ will→would، must→had to | قیدها: now→then، here→there |\n| پرسش غیرمستقیم | ترتیب خبری؛ if/whether برای بله/خیر | do/did حذف |\n| امری غیرمستقیم | told + مفعول + (not) to + V | said me غلط |\n| شرطی وارونه | Should / Were / Had + فاعل | not بعد از فاعل |\n| شرطی مختلط | گذشته کامل + would V؛ گذشته ساده + would have p.p. | زمان دو بخش فرق دارد |\n| مجهول غیرشخصی | It is said that … / He is said to … | to have p.p. برای گذشته |\n"
+}

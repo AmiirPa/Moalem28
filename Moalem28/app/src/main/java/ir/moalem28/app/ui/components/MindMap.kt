@@ -12,6 +12,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -139,6 +140,19 @@ private class MapLayout(val root: MapNode, val bounds: Rect, val radial: Boolean
     val nodes: List<MapNode> = ArrayList<MapNode>().also { out -> fun r(n: MapNode) { out.add(n); n.kids.forEach(::r) }; r(root) }
     val byPath: Map<String, MapNode> = nodes.associateBy { it.path }
 }
+
+/**
+ * Hierarchical number of a node from its path ("0/1/2" → «۱-۲-۳»), in content order; the root ("r") has none.
+ * Shared by the graphic map, the outline and the Hanofer list so a branch has the same number everywhere.
+ */
+fun mindNumber(path: String): String =
+    if (path == "r" || path.isEmpty()) "" else path.split('/').joinToString("-") { ((it.toIntOrNull() ?: 0) + 1).fa() }
+
+/**
+ * «۱-۲. » as a prefix for an RTL label: the number is bidi-isolated (LRI…PDI) so the dot and the dashes never jump
+ * to the wrong side of a Persian line. Empty for an empty number.
+ */
+fun numPrefix(num: String): String = if (num.isEmpty()) "" else "\u2066$num\u2069. "
 
 /** Optional emoji for a node: given in the JSON (`e` / `emoji`), else guessed for first-level branches. */
 private fun nodeEmoji(n: MindNode, depth: Int): String {
@@ -550,13 +564,15 @@ private fun buildLayout(
     measure: (String, Int) -> TextLayoutResult,
     padH: Float, padV: Float, hGap: Float, vGap: Float, iconPx: Float,
 ): MapLayout {
-    fun label(n: MindNode, depth: Int): String {
+    fun label(n: MindNode, depth: Int, path: String): String {
         val e = nodeEmoji(n, depth)
         val t = wrapWords(n.t.trim().ifBlank { "…" }.fa(), if (depth == 0) 16 else 18)
-        return if (e.isNotEmpty()) "$e  $t" else t
+        // Hierarchical number first (۱، ۱-۱، ۱-۱-۱): the reading order stays clear however the map is laid out.
+        val num = numPrefix(mindNumber(path))
+        return num + (if (e.isNotEmpty()) "$e  $t" else t)
     }
     fun build(n: MindNode, path: String, parent: String, depth: Int, branch: Int, side: Int): MapNode {
-        val tl = measure(label(n, depth), depth)
+        val tl = measure(label(n, depth, path), depth)
         val fold = path in collapsed
         val kids = if (fold || depth >= 6) emptyList() else n.c.mapIndexed { i, k -> build(k, "$path/$i", path, depth + 1, branch, side) }
         return MapNode(path, parent, n.t, depth, branch, side, tl, tl.size.width + 2 * padH, tl.size.height + 2 * padV, kids, if (fold) n.c.size else 0)
@@ -742,51 +758,97 @@ private suspend fun exportMap(ctx: android.content.Context, layout: MapLayout, c
 
 // ---------------------------------------------------------------- outline
 
-private data class OutlineRow(val path: String, val text: String, val depth: Int, val branch: Int, val hasKids: Boolean, val emoji: String)
+/**
+ * A row of the outline. [rails]: for each ancestor level 1..depth-1, whether a guide line continues past this row
+ * (that ancestor has later siblings); [last]: this row is the last child of its parent (its elbow ends here).
+ */
+private data class OutlineRow(
+    val path: String, val text: String, val depth: Int, val branch: Int, val hasKids: Boolean, val emoji: String,
+    val rails: List<Boolean> = emptyList(), val last: Boolean = true,
+)
 
-/** Accessible, collapsible indented outline of the mind map (rows animate in and out). */
+/**
+ * Accessible, collapsible indented outline of the mind map: hierarchical numbers (۱، ۱-۱، ۱-۱-۱), one colour per
+ * first-level branch, tree guide lines by depth, fold per branch and «باز کردن همه / بستن همه».
+ */
 @Composable
 private fun MindOutline(root: MindNode, accent: Color, modifier: Modifier) {
     val cs = MaterialTheme.colorScheme
+    val small = Compact.on
     var open by remember(root) {
         mutableStateOf(buildSet { add("r"); root.c.indices.forEach { add("$it") } })
+    }
+    val allPaths = remember(root) {
+        buildSet { add("r"); fun w(n: MindNode, p: String) { if (n.c.isNotEmpty()) add(p); n.c.forEachIndexed { i, k -> w(k, if (p == "r") "$i" else "$p/$i") } }; w(root, "r") }
     }
     val rows = remember(root, open) {
         val out = ArrayList<OutlineRow>()
         out.add(OutlineRow("r", root.t, 0, 0, root.c.isNotEmpty(), ""))
-        fun walk(n: MindNode, path: String, depth: Int, branch: Int) {
-            out.add(OutlineRow(path, n.t, depth, branch, n.c.isNotEmpty(), nodeEmoji(n, depth)))
-            if (path in open) n.c.forEachIndexed { i, k -> walk(k, "$path/$i", depth + 1, branch) }
+        fun walk(n: MindNode, path: String, depth: Int, branch: Int, rails: List<Boolean>, last: Boolean) {
+            out.add(OutlineRow(path, n.t, depth, branch, n.c.isNotEmpty(), nodeEmoji(n, depth), rails, last))
+            if (path in open) n.c.forEachIndexed { i, k -> walk(k, "$path/$i", depth + 1, branch, rails + !last, i == n.c.lastIndex) }
         }
-        if ("r" in open) root.c.forEachIndexed { i, k -> walk(k, "$i", 1, i) }
+        if ("r" in open) root.c.forEachIndexed { i, k -> walk(k, "$i", 1, i, emptyList(), i == root.c.lastIndex) }
         out
     }
+    val base = if (small) 4 else 12
+    val step = if (small) 12 else 20
     LazyColumn(modifier, contentPadding = PaddingValues(bottom = 24.dp)) {
+        if (allPaths.size > 1) item(key = "_all") {
+            WrapRow(Modifier.fillMaxWidth().padding(horizontal = if (small) 6.dp else 16.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 8.dp) {
+                AppChip(selected = open.containsAll(allPaths), onClick = { open = allPaths }, color = accent, label = { Text("باز کردن همه") })
+                AppChip(selected = open.size <= 1, onClick = { open = setOf("r") }, color = accent, label = { Text("بستن همه") })
+            }
+        }
         items(rows, key = { it.path }) { row ->
             val col = if (row.depth == 0) accent else BranchColors[row.branch % BranchColors.size]
             val isOpen = row.path in open
             val shade = when (row.depth) { 0, 1 -> col.copy(alpha = if (cs.isDark) 0.30f else 0.18f); 2 -> col.copy(alpha = 0.10f); else -> col.copy(alpha = 0.05f) }
             val anim = if (Motion.reduce) Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null) else Modifier.animateItem()
+            val num = mindNumber(row.path)
+            val vPad = if (small) 2 else 3
+            Box(
+                anim.contentWidth().drawBehind {
+                    // Tree guide lines (start side): ancestors' rails that continue, then this row's elbow.
+                    if (row.depth == 0) return@drawBehind
+                    val rtl = layoutDirection == LayoutDirection.Rtl
+                    val sw = (if (row.depth == 1) 2.5f else 2f) * density
+                    fun x(level: Int): Float { val d = (base + step * (level - 1) + step / 2f) * density; return if (rtl) size.width - d else d }
+                    val railCol = col.copy(alpha = if (cs.isDark) 0.65f else 0.55f)
+                    row.rails.forEachIndexed { i, cont -> if (cont) drawLine(railCol, Offset(x(i + 1), 0f), Offset(x(i + 1), size.height), sw) }
+                    val ex = x(row.depth); val my = size.height / 2f
+                    drawLine(railCol, Offset(ex, 0f), Offset(ex, if (row.last) my else size.height), sw)
+                    val rowStart = (base + step * row.depth) * density
+                    drawLine(railCol, Offset(ex, my), Offset(if (rtl) size.width - rowStart else rowStart, my), sw, StrokeCap.Round)
+                },
+            ) {
             Row(
-                anim.contentWidth()
-                    .padding(start = if (Compact.on) (4 + 10 * row.depth).dp else (12 + 18 * row.depth).dp, end = if (Compact.on) 4.dp else 12.dp, top = if (Compact.on) 2.dp else 3.dp, bottom = if (Compact.on) 2.dp else 3.dp)
-                    .focusRing(RoundedCornerShape(if (Compact.on) 8.dp else 14.dp))
-                    .clip(RoundedCornerShape(if (Compact.on) 8.dp else 14.dp))
+                Modifier.fillMaxWidth()
+                    .padding(start = (base + step * row.depth).dp, end = if (small) 4.dp else 12.dp, top = vPad.dp, bottom = vPad.dp)
+                    .focusRing(RoundedCornerShape(if (small) 8.dp else 14.dp))
+                    .clip(RoundedCornerShape(if (small) 8.dp else 14.dp))
                     .background(shade)
-                    .border(1.dp, col.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+                    .border(if (row.depth <= 1) 1.5.dp else 1.dp, col.copy(alpha = if (row.depth <= 1) 0.75f else 0.45f), RoundedCornerShape(if (small) 8.dp else 14.dp))
                     // Every row takes D-pad focus (so a keypad can walk the whole outline); rows with children fold.
                     .then(if (row.hasKids) Modifier.clickable { open = if (isOpen) open - row.path else open + row.path } else Modifier.focusable())
-                    .padding(horizontal = if (Compact.on) 6.dp else 10.dp, vertical = if (Compact.on) 5.dp else 8.dp),
+                    .semantics { contentDescription = (if (num.isNotEmpty()) "$num. " else "") + row.text + if (row.hasKids) (if (isOpen) "، باز" else "، بسته") else "" }
+                    .padding(horizontal = if (small) 6.dp else 10.dp, vertical = if (small) 5.dp else 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(col))
-                Spacer(Modifier.width(8.dp))
+                if (num.isEmpty()) Box(Modifier.size(10.dp).clip(CircleShape).background(col))
+                else Text(
+                    num, Modifier.clip(RoundedCornerShape(6.dp)).background(if (row.depth == 1) col else col.copy(alpha = if (cs.isDark) 0.45f else 0.22f)).padding(horizontal = if (small) 4.dp else 6.dp, vertical = 1.dp),
+                    style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Black,
+                    color = if (row.depth == 1) readableOn(col) else cs.onSurface, maxLines = 1,
+                )
+                Spacer(Modifier.width(if (small) 5.dp else 8.dp))
                 Text(
                     (if (row.emoji.isNotEmpty()) row.emoji + "  " else "") + row.text.fa(), Modifier.weight(1f),
                     style = when (row.depth) { 0 -> MaterialTheme.typography.titleMedium; 1 -> MaterialTheme.typography.labelLarge; else -> MaterialTheme.typography.bodyMedium },
                     fontWeight = if (row.depth <= 1) FontWeight.Bold else FontWeight.Normal,
                 )
                 if (row.hasKids) Icon(if (isOpen) Icons.Rounded.ExpandMore else Icons.Rounded.ChevronLeft, if (isOpen) "بستن" else "باز کردن", tint = col)
+            }
             }
         }
     }

@@ -1,0 +1,386 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2' is experimental.
+
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin UP-TO-DATE
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:packageReleaseUnitTestForUnitTest
+> Task :app:generateReleaseUnitTestConfig
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testReleaseUnitTest
+
+CodesMindSmallTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+    [Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+
+CodesMindSmallTest > codesAndMindmapAreNumbered STANDARD_OUT
+    CODES small numbered texts: [۱, ۱-۱. رحمت خدا و عمل (آل‌عمران ۱۳۲)]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/codesmind_small_codes.png 240x320
+    MAP small numbered texts: [۱. 📘 کتاب و محدوده منبع, ۱-۱. سخنرانی رمضان ۱۳۵۳ در مشهد]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/codesmind_small_map.png 240x320
+
+CodesMindSmallTest > codesAndMindmapAreNumbered PASSED
+
+CodesMindTest > grouping PASSED
+
+CodesMindTest > codesAndMindmapAreNumbered STANDARD_OUT
+    CODES normal numbered texts: [۱۰, ۱۲, ۳, ۱, ۱-۱. رحمت خدا و عمل (آل‌عمران ۱۳۲)]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/codesmind_normal_codes.png 1078x2338
+    MAP normal numbered texts: [۱۰, ۱۲, ۳, ۱, ۱-۱, ۱-۲, ۲, ۲-۱]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/codesmind_normal_map.png 1078x2338
+
+CodesMindTest > codesAndMindmapAreNumbered PASSED
+
+DpadSmallTest > dpadDownUpInSmallMode STANDARD_OUT
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes/g_maaref start: بازگشت @8 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 1: تست این درس (۹۶۱ سؤال) @60 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 2: همه کدینگ‌ها (۲۶۸) @102 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 3: ۱ @148 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes/g_maaref down 4: ۲ @207 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/d01_lessons_after_down.png 240x320
+    DPAD notes/g_maaref up 1: ۱ @88
+    DPAD notes/g_maaref up 2: همه کدینگ‌ها (۲۶۸) @51
+    DPAD notes/g_maaref up 3: تست این درس (۹۶۱ سؤال) @51
+    DPAD notes/g_maaref up 4: بازگشت @8
+    DPAD ok: notes/g_maaref (4 down + 4 up)
+    DPAD focus before keys: 1 node(s), view=null
+    DPAD notes start: جست‌وجو در درسنامه‌ها @57 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 1: معارف اسلامی @145 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 2: اطلاعات عمومی و دانش اجتماعی @179 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    DPAD notes down 3: قوانین و مقررات اداری و قانون  @179 [curFocus=null winFocus=true cv.focused=false cv.hasFocus=true touch=false]
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/d01_subjects_after_down.png 240x320
+    DPAD notes up 1: اطلاعات عمومی و دانش اجتماعی @76
+    DPAD notes up 2: معارف اسلامی @51
+    DPAD notes up 3: جست‌وجو در درسنامه‌ها @51
+    DPAD ok: notes (3 down + 3 up)
+
+DpadSmallTest > dpadDownUpInSmallMode PASSED
+
+HanoferLdpiDarkTest > hanoferRealPixels STANDARD_OUT
+    H240 ldpi_dark display 240x320 px, densityDpi=120, sw=320dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h01_home_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h02_subjects_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h03_subject_lessons_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h04_lesson_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h05_lesson_scrolled_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h06_codes_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h07_mindmap_list_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h08_mindmap_graphic_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h09_quiz_home_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h10_quiz_question_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h11_flashcard_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h12_past_exam_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h13_settings_ldpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h14_more_ldpi_dark.png 240x320
+
+HanoferLdpiDarkTest > hanoferRealPixels PASSED
+
+HanoferLdpiLightTest > hanoferRealPixels STANDARD_OUT
+    H240 ldpi_light display 240x320 px, densityDpi=120, sw=320dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h01_home_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h02_subjects_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h03_subject_lessons_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h04_lesson_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h05_lesson_scrolled_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h06_codes_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h07_mindmap_list_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h08_mindmap_graphic_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h09_quiz_home_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h10_quiz_question_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h11_flashcard_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h12_past_exam_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h13_settings_ldpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h14_more_ldpi_light.png 240x320
+
+HanoferLdpiLightTest > hanoferRealPixels PASSED
+
+HanoferMdpiDarkTest > hanoferRealPixels STANDARD_OUT
+    H240 mdpi_dark display 240x320 px, densityDpi=160, sw=240dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h01_home_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h02_subjects_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h03_subject_lessons_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h04_lesson_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h05_lesson_scrolled_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h06_codes_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h07_mindmap_list_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h08_mindmap_graphic_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h09_quiz_home_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h10_quiz_question_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h11_flashcard_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h12_past_exam_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h13_settings_mdpi_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h14_more_mdpi_dark.png 240x320
+
+HanoferMdpiDarkTest > hanoferRealPixels PASSED
+
+HanoferMdpiLightTest > hanoferRealPixels STANDARD_OUT
+    H240 mdpi_light display 240x320 px, densityDpi=160, sw=240dp, compact=true
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h01_home_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h02_subjects_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h03_subject_lessons_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h04_lesson_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h05_lesson_scrolled_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h06_codes_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h07_mindmap_list_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h08_mindmap_graphic_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h09_quiz_home_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h10_quiz_question_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h11_flashcard_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h12_past_exam_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h13_settings_mdpi_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/h14_more_mdpi_light.png 240x320
+
+HanoferMdpiLightTest > hanoferRealPixels PASSED
+
+ScreensDarkTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/01_home_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/02_subject_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/03_notes_maaref_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/04_lesson_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/05_mindmap_maaref_1_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/06_planner_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/07_advice_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/08_quiz_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/09_more_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/10_notes_home_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/11_domains_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12_lesson_callouts_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12b_lesson_traps_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12c_lesson_quick_dark.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12d_lesson_summary_dark.png 1078x2338
+
+ScreensDarkTest > screens PASSED
+
+ScreensHanoferDarkTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s01_home_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s02_subject_maaref_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s03_notes_maaref_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s04_lesson_maaref_1_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s05_mindmap_outline_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s06_mindmap_graphic_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s07_planner_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s08_quiz_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s09_quizrun_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s10_settings_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s11_more_hanofer_dark.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12_lesson_focus_hanofer_dark.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12b_home_focus_hanofer_dark.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s13_key2_tab_hanofer_dark.png 240x320
+
+ScreensHanoferDarkTest > smallScreens PASSED
+
+ScreensHanoferTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s01_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s02_subject_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s03_notes_maaref_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s04_lesson_maaref_1_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s05_mindmap_outline_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s06_mindmap_graphic_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s07_planner_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s08_quiz_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s09_quizrun_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s10_settings_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s11_more_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x01_notes_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x02_domains_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x03_hourly_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x04_quizset_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x05_flash_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x06_books_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x07_advice_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x08_exams_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x09_jobs_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x10_interview_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x11_timer_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x12_psych_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x13_job_primary_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x14_codes_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x15_lesson_codes_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x16_past_home_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/x17_past_exam_hanofer_light.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12_lesson_focus_hanofer_light.png 240x320
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12b_home_focus_hanofer_light.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s13_key2_tab_hanofer_light.png 240x320
+
+ScreensHanoferTest > smallScreens PASSED
+
+ScreensLightTest > screens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/01_home_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/02_subject_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/03_notes_maaref_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/04_lesson_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/05_mindmap_maaref_1_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/06_planner_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/07_advice_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/08_quiz_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/09_more_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/10_notes_home_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/11_domains_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12_lesson_callouts_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12b_lesson_traps_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12c_lesson_quick_light.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/12d_lesson_summary_light.png 1078x2338
+
+ScreensLightTest > screens PASSED
+
+ScreensSmallMdpiTest > smallScreens STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s01_home_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s02_subject_maaref_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s03_notes_maaref_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s04_lesson_maaref_1_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s05_mindmap_outline_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s06_mindmap_graphic_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s07_planner_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s08_quiz_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s09_quizrun_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s10_settings_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s11_more_mdpi320x480.png 320x480
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12_lesson_focus_mdpi320x480.png 320x480
+    DPAD focus before keys: 1 node(s), view=null
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s12b_home_focus_mdpi320x480.png 320x480
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/s13_key2_tab_mdpi320x480.png 320x480
+
+ScreensSmallMdpiTest > smallScreens PASSED
+
+SmokeSmallTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeSmallTest > tabsAndAllRoutes PASSED
+
+SmokeTest > tabsAndAllRoutes STANDARD_OUT
+    TAB ok: درسنامه
+    TAB ok: آزمون
+    TAB ok: بیشتر
+    TAB ok: خانه
+    ROUTE ok: domains
+    ROUTE ok: planner
+    ROUTE ok: hourly
+    ROUTE ok: quiz
+    ROUTE ok: quizset/g_maaref
+    ROUTE ok: more
+    ROUTE ok: subject/g_maaref
+    ROUTE ok: flash/g_maaref
+    ROUTE ok: quizrun/g_maaref/10
+    ROUTE ok: books
+    ROUTE ok: books/tarh
+    ROUTE ok: advice
+    ROUTE ok: exams
+    ROUTE ok: jobs
+    ROUTE ok: interview
+    ROUTE ok: timer
+    ROUTE ok: psych
+    ROUTE ok: job/primary
+    ROUTE ok: notes
+    ROUTE ok: notes/g_maaref
+    ROUTE ok: codes/g_maaref
+    ROUTE ok: lesson/g_maaref/0
+    ROUTE ok: lessonm/g_maaref/0/1
+    ROUTE ok: lessonm/g_maaref/0/2
+    ROUTE ok: past
+    ROUTE ok: past/ia_1707193375_amuzegari-tir-1401
+    ROUTE ok: settings
+    ROUTE ok: home
+
+SmokeTest > tabsAndAllRoutes PASSED
+
+StudyExtrasDarkTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_dark_keypoints.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_dark_cloze.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_dark_frequent.png 1078x2338
+
+StudyExtrasDarkTest > studySections PASSED
+
+StudyExtrasHanoferDarkTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_dark_keypoints.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_dark_cloze.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_dark_frequent.png 240x320
+
+StudyExtrasHanoferDarkTest > studySections PASSED
+
+StudyExtrasHanoferLightTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_light_keypoints.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_light_cloze.png 240x320
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_hanofer_light_frequent.png 240x320
+
+StudyExtrasHanoferLightTest > studySections PASSED
+
+StudyExtrasLightTest > oldLessonParses PASSED
+
+StudyExtrasLightTest > studySections STANDARD_OUT
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_light_keypoints.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_light_cloze.png 1078x2338
+    SCREEN /workspace/work/moalem2/reports/screens/20261230-115252/study_light_frequent.png 1078x2338
+
+StudyExtrasLightTest > studySections PASSED
+
+BUILD SUCCESSFUL in 1m 35s
+27 actionable tasks: 9 executed, 18 up-to-date

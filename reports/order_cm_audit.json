@@ -1,0 +1,354 @@
+[
+ {
+  "lesson": "c_principles_1",
+  "kind": "leaf",
+  "text": "اصول و نقش مشاور > داوطلبانه و رازدارانه",
+  "also_in": []
+ },
+ {
+  "lesson": "c_principles_10",
+  "kind": "leaf",
+  "text": "مقدمه و تعاریف > پانزده تعریف",
+  "also_in": []
+ },
+ {
+  "lesson": "c_psychometric_2",
+  "kind": "leaf",
+  "text": "هنجار و نمره استاندارد > هوشبهر صد و پانزده",
+  "also_in": []
+ },
+ {
+  "lesson": "c_psychopath_10",
+  "kind": "leaf",
+  "text": "انگ > انگ دیرتر کمک خواستن",
+  "also_in": []
+ },
+ {
+  "lesson": "c_psychopath_12",
+  "kind": "leaf",
+  "text": "تصمیم اخلاقی > کد و قانون را ببین",
+  "also_in": []
+ },
+ {
+  "lesson": "c_psychopath_6",
+  "kind": "leaf",
+  "text": "خودکشی و مدرسه > تنها نگذار، اطلاع بده، ارجاع کن",
+  "also_in": []
+ },
+ {
+  "lesson": "c_theory_2",
+  "kind": "leaf",
+  "text": "ترتیب تولد > اولی: از تخت پادشاهی افتاده",
+  "also_in": []
+ },
+ {
+  "lesson": "c_theory_4",
+  "kind": "leaf",
+  "text": "مقاومت‌های تماس > فرافکنی: عیب به گردن دیگری",
+  "also_in": []
+ },
+ {
+  "lesson": "d_defa_1_3",
+  "kind": "leaf",
+  "text": "دشمنی آمریکا > مسدودکردن دارایی‌ها",
+  "also_in": []
+ },
+ {
+  "lesson": "g_ict_8",
+  "kind": "leaf",
+  "text": "مفاهیم اینترنت > WWW یک خدمت",
+  "also_in": []
+ },
+ {
+  "lesson": "g_info_2",
+  "kind": "code",
+  "text": "شمشیر؟ دو نمودار هم‌جهت",
+  "also_in": [
+   "c_principles_1"
+  ]
+ },
+ {
+  "lesson": "g_info_3",
+  "kind": "leaf",
+  "text": "کتابسوزی > فاقد سند",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_1",
+  "kind": "code",
+  "text": "مربع و مکعب: شطرنج دوتاجه",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_2",
+  "kind": "leaf",
+  "text": "حل سری حروف > حروف دوتایی",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_2",
+  "kind": "leaf",
+  "text": "جملات رمزی > بی‌اعتنایی به جایگاه",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_3",
+  "kind": "leaf",
+  "text": "روش قیاس > جمله یک‌خطی",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_3",
+  "kind": "leaf",
+  "text": "روش قیاس > آزمون گزینه‌ها",
+  "also_in": []
+ },
+ {
+  "lesson": "g_iq_8",
+  "kind": "leaf",
+  "text": "دفترچه خطا > علت اشتباه",
+  "also_in": []
+ },
+ {
+  "lesson": "g_law_10",
+  "kind": "leaf",
+  "text": "ماده ۹: ۱۱ تنبیه > الف تا ج: سبک",
+  "also_in": []
+ },
+ {
+  "lesson": "g_maaref_11",
+  "kind": "leaf",
+  "text": "نبوت و امامت > چهار عامل ختم نبوت",
+  "also_in": []
+ },
+ {
+  "lesson": "g_maaref_13",
+  "kind": "leaf",
+  "text": "منشور روحانیت > خطاب به حوزه‌ها",
+  "also_in": []
+ },
+ {
+  "lesson": "g_maaref_23",
+  "kind": "leaf",
+  "text": "اسراء تا مؤمنون > حساب همگانی",
+  "also_in": []
+ },
+ {
+  "lesson": "g_maaref_24",
+  "kind": "leaf",
+  "text": "حدیبیه و خبر > شایعه‌پراکنی",
+  "also_in": [
+   "d_defa_2_2",
+   "d_defa_4_5",
+   "g_law_10",
+   "g_law_16"
+  ]
+ },
+ {
+  "lesson": "g_maaref_25",
+  "kind": "leaf",
+  "text": "توبه و نفاق > ثعلبه: پیمان‌شکنی در زکات",
+  "also_in": []
+ },
+ {
+  "lesson": "g_math_10",
+  "kind": "leaf",
+  "text": "درجه دوم و شرط ریشه‌ها > S = −b/a و P = c/a",
+  "also_in": [
+   "g_math_4"
+  ]
+ },
+ {
+  "lesson": "g_math_4",
+  "kind": "leaf",
+  "text": "درجه دوم > دلتا > مثبت دو ریشه",
+  "also_in": []
+ },
+ {
+  "lesson": "g_math_8",
+  "kind": "leaf",
+  "text": "نمودار ون > سه‌تایی به‌علاوه",
+  "also_in": []
+ },
+ {
+  "lesson": "g_math_9",
+  "kind": "leaf",
+  "text": "مجموعه‌ها > نمادها > ∈ و ⊆",
+  "also_in": []
+ },
+ {
+  "lesson": "g_math_9",
+  "kind": "leaf",
+  "text": "مجموعه‌ها > نمادها > ∪ و ∩",
+  "also_in": []
+ },
+ {
+  "lesson": "p_farsi_10",
+  "kind": "leaf",
+  "text": "ارکان تشبیه > «چون» = چگونه",
+  "also_in": []
+ },
+ {
+  "lesson": "p_farsi_12",
+  "kind": "leaf",
+  "text": "اهداف درس‌ها > فردوسی و حماسه",
+  "also_in": []
+ },
+ {
+  "lesson": "p_quran_3",
+  "kind": "leaf",
+  "text": "نمادها > ة: ت و ه",
+  "also_in": []
+ },
+ {
+  "lesson": "p_quran_6",
+  "kind": "leaf",
+  "text": "اصول ۱۴گانه > اقلیت‌ها جدا",
+  "also_in": []
+ },
+ {
+  "lesson": "p_science_2",
+  "kind": "leaf",
+  "text": "زمینه‌محور > ساخت‌گرایی",
+  "also_in": [
+   "c_theory_7",
+   "p_farsi_11",
+   "p_science_3",
+   "s_teach_16"
+  ]
+ },
+ {
+  "lesson": "p_science_8",
+  "kind": "leaf",
+  "text": "نکات محتوایی > گرانش در اوج",
+  "also_in": []
+ },
+ {
+  "lesson": "s_dev_1",
+  "kind": "leaf",
+  "text": "برونفن‌برنر: نظام‌های بوم‌شناختی > زمان‌نظام: رویدادهای زندگی",
+  "also_in": []
+ },
+ {
+  "lesson": "s_dev_7",
+  "kind": "leaf",
+  "text": "جایگاه > یک تشخیص واحد",
+  "also_in": [
+   "c_psychopath_3"
+  ]
+ },
+ {
+  "lesson": "s_edpsy_14",
+  "kind": "leaf",
+  "text": "اسناد و فنون انگیزش > هدایت به تلاش",
+  "also_in": []
+ },
+ {
+  "lesson": "s_edpsy_20",
+  "kind": "leaf",
+  "text": "اسارت و رهایی > عشق بزرگ‌تر > شناخت سبزکننده",
+  "also_in": []
+ },
+ {
+  "lesson": "s_edpsy_7",
+  "kind": "leaf",
+  "text": "انواع و اصول > پاداش: کی مفید؟",
+  "also_in": []
+ },
+ {
+  "lesson": "s_measure_14",
+  "kind": "leaf",
+  "text": "نمره‌ها > z و T",
+  "also_in": [
+   "c_psychometric_2",
+   "c_psychometric_9",
+   "s_measure_7"
+  ]
+ },
+ {
+  "lesson": "s_measure_2",
+  "kind": "leaf",
+  "text": "هدف آموزشی > گرانلاند: دوسطحی",
+  "also_in": []
+ },
+ {
+  "lesson": "s_measure_3",
+  "kind": "leaf",
+  "text": "تعیین وزن محتوا > اهمیت مطلب",
+  "also_in": [
+   "t_religion_19"
+  ]
+ },
+ {
+  "lesson": "s_teach_13",
+  "kind": "leaf",
+  "text": "یادسپاری > همکاری ضعیف",
+  "also_in": []
+ },
+ {
+  "lesson": "s_tech_14",
+  "kind": "leaf",
+  "text": "اصول شریعتمداری > افراط در آزادی: لاابالی‌گری",
+  "also_in": []
+ },
+ {
+  "lesson": "s_tech_15",
+  "kind": "leaf",
+  "text": "انسان‌دوستی > قاعده همه ادیان",
+  "also_in": []
+ },
+ {
+  "lesson": "s_tech_3",
+  "kind": "leaf",
+  "text": "مخروط دیل > درصدها جعلی",
+  "also_in": []
+ },
+ {
+  "lesson": "t_care_14",
+  "kind": "leaf",
+  "text": "شناسنامه > مصوب ۱۳۹۹",
+  "also_in": [
+   "c_principles_4",
+   "c_psychopath_8",
+   "t_care_1"
+  ]
+ },
+ {
+  "lesson": "t_care_5",
+  "kind": "leaf",
+  "text": "آیین‌نامه ماده ۶ > مهلت سه ماه",
+  "also_in": []
+ },
+ {
+  "lesson": "t_goals_13",
+  "kind": "leaf",
+  "text": "اصول > رازداری نسبی",
+  "also_in": [
+   "t_goals_14"
+  ]
+ },
+ {
+  "lesson": "t_goals_15",
+  "kind": "leaf",
+  "text": "عوامل تربیتی > رقابت نه تحقیر",
+  "also_in": []
+ },
+ {
+  "lesson": "t_religion_18",
+  "kind": "leaf",
+  "text": "نسخ > انواع > تلاوت: نامعقول",
+  "also_in": []
+ },
+ {
+  "lesson": "t_religion_19",
+  "kind": "leaf",
+  "text": "امثال > شش نوع تمثیل",
+  "also_in": []
+ },
+ {
+  "lesson": "t_role_12",
+  "kind": "leaf",
+  "text": "ارزشیابی و ساختار > درس‌های ویژه جنسیتی",
+  "also_in": []
+ }
+]

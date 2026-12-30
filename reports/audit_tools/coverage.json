@@ -1,0 +1,8434 @@
+{
+ "coverage": {
+  "g_maaref": [
+   {
+    "ref": "OFF tarh",
+    "topic": "طرح کلی: جلسات ۱ تا ۷ بخش ایمان",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "g_maaref_3",
+     "g_maaref_10"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_10",
+     "g_maaref_3"
+    ]
+   },
+   {
+    "ref": "OFF hamrazman",
+    "topic": "همرزمان حسین: ده گفتار",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "g_maaref_5"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_5"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "تقلید و اجتهاد",
+    "status": "covered",
+    "mentions": 81,
+    "lessons": [
+     "g_maaref_14",
+     "g_maaref_2",
+     "g_maaref_10",
+     "g_maaref_15",
+     "g_maaref_21"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_14"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "طهارت (نجاسات/مطهرات/وضو/غسل/تیمم)",
+    "status": "covered",
+    "mentions": 177,
+    "lessons": [
+     "g_maaref_29",
+     "g_maaref_6",
+     "g_maaref_28",
+     "g_maaref_16",
+     "g_maaref_17"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_29",
+     "g_maaref_6"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "نماز جماعت",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "g_maaref_21"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_21"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "نماز جمعه",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "g_maaref_31",
+     "g_maaref_7",
+     "g_maaref_24",
+     "g_maaref_19",
+     "g_maaref_20"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_31"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "نماز قضا و نماز استیجاری",
+    "status": "covered",
+    "mentions": 466,
+    "lessons": [
+     "g_maaref_34",
+     "g_maaref_33",
+     "g_maaref_8",
+     "g_maaref_21",
+     "g_maaref_7"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_33",
+     "g_maaref_34",
+     "g_maaref_7"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "نماز مسافر",
+    "status": "covered",
+    "mentions": 61,
+    "lessons": [
+     "g_maaref_32",
+     "g_maaref_7",
+     "g_maaref_34",
+     "g_maaref_8",
+     "g_maaref_33"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_32",
+     "g_maaref_34",
+     "g_maaref_7"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "نماز آیات",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "g_maaref_33",
+     "g_maaref_7",
+     "g_maaref_18",
+     "g_maaref_31",
+     "g_maaref_23"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_33"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "روزه و کفاره",
+    "status": "covered",
+    "mentions": 129,
+    "lessons": [
+     "g_maaref_34",
+     "g_maaref_8",
+     "g_maaref_21",
+     "g_maaref_26",
+     "g_maaref_33"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_34"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "اعتکاف",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_maaref_25",
+     "g_maaref_33",
+     "g_maaref_34",
+     "g_maaref_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "خمس",
+    "status": "covered",
+    "mentions": 168,
+    "lessons": [
+     "g_maaref_15",
+     "g_maaref_8",
+     "g_maaref_22",
+     "g_maaref_11",
+     "g_maaref_23"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_15",
+     "g_maaref_8"
+    ]
+   },
+   {
+    "ref": "OFF ahkam (scope lists انفال)",
+    "topic": "انفال",
+    "status": "covered",
+    "mentions": 78,
+    "lessons": [
+     "g_maaref_1",
+     "g_maaref_22",
+     "g_maaref_10",
+     "g_maaref_15",
+     "g_maaref_2"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_1",
+     "g_maaref_15",
+     "g_maaref_2",
+     "g_maaref_22",
+     "g_maaref_25"
+    ]
+   },
+   {
+    "ref": "OFF ahkam (scope lists جهاد)",
+    "topic": "جهاد و دفاع (احکام)",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "g_maaref_15",
+     "g_maaref_26",
+     "g_maaref_13",
+     "g_maaref_14"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "امر به معروف و نهی از منکر: شرایط و مراتب",
+    "status": "covered",
+    "mentions": 1,
+    "lessons": [
+     "g_maaref_8"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_15"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "احکام مسجد",
+    "status": "covered",
+    "mentions": 201,
+    "lessons": [
+     "g_maaref_18",
+     "g_maaref_28",
+     "g_maaref_22",
+     "g_maaref_24",
+     "g_maaref_32"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_18"
+    ]
+   },
+   {
+    "ref": "OFF ahkam",
+    "topic": "احکام میت (غسل/کفن/نماز میت)",
+    "status": "covered",
+    "mentions": 86,
+    "lessons": [
+     "g_maaref_17",
+     "g_maaref_16",
+     "g_maaref_6",
+     "g_maaref_15",
+     "g_maaref_2"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_17"
+    ]
+   },
+   {
+    "ref": "OFF daghayegh",
+    "topic": "دقایقی با قرآن (تفسیر نور، قرائتی)",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "g_maaref_9",
+     "g_maaref_22",
+     "g_maaref_23",
+     "g_maaref_25",
+     "g_maaref_24"
+    ],
+    "in_title_or_heading": [
+     "g_maaref_22",
+     "g_maaref_23",
+     "g_maaref_24",
+     "g_maaref_25",
+     "g_maaref_26"
+    ]
+   }
+  ],
+  "g_info": [
+   {
+    "ref": "OFF khadamat",
+    "topic": "خدمات متقابل: بخش اول (اسلام و ملیت)",
+    "status": "covered",
+    "mentions": 78,
+    "lessons": [
+     "g_info_1",
+     "g_info_13",
+     "g_info_8",
+     "g_info_14",
+     "g_info_6"
+    ],
+    "in_title_or_heading": [
+     "g_info_1"
+    ]
+   },
+   {
+    "ref": "OFF khadamat",
+    "topic": "بخش دوم: خدمات اسلام به ایران",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "g_info_1",
+     "g_info_13"
+    ],
+    "in_title_or_heading": [
+     "g_info_13",
+     "g_info_3"
+    ]
+   },
+   {
+    "ref": "OFF khadamat",
+    "topic": "بخش سوم: خدمات ایران به اسلام",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "g_info_1",
+     "g_info_13"
+    ],
+    "in_title_or_heading": [
+     "g_info_13",
+     "g_info_4"
+    ]
+   },
+   {
+    "ref": "OFF khadamat",
+    "topic": "شعوبیه",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "g_info_13",
+     "g_info_1",
+     "g_info_2"
+    ],
+    "in_title_or_heading": [
+     "g_info_13"
+    ]
+   },
+   {
+    "ref": "OFF avini",
+    "topic": "آوینی: توسعه و مبانی تمدن غرب",
+    "status": "covered",
+    "mentions": 95,
+    "lessons": [
+     "g_info_15",
+     "g_info_14",
+     "g_info_8"
+    ],
+    "in_title_or_heading": [
+     "g_info_14",
+     "g_info_15",
+     "g_info_8"
+    ]
+   },
+   {
+    "ref": "OFF soud40",
+    "topic": "صعود چهل‌ساله: علم و فناوری",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_info_9",
+     "g_info_7"
+    ],
+    "in_title_or_heading": [
+     "g_info_9"
+    ]
+   },
+   {
+    "ref": "OFF soud40",
+    "topic": "صعود چهل‌ساله: سلامت",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "g_info_9",
+     "g_info_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF soud40",
+    "topic": "صعود چهل‌ساله: زنان",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "g_info_9",
+     "g_info_6",
+     "g_info_3",
+     "g_info_11",
+     "g_info_12"
+    ],
+    "in_title_or_heading": [
+     "g_info_3",
+     "g_info_9"
+    ]
+   },
+   {
+    "ref": "OFF soud40",
+    "topic": "صعود چهل‌ساله: زیرساخت (برق/گاز/راه/آب)",
+    "status": "covered",
+    "mentions": 55,
+    "lessons": [
+     "g_info_15",
+     "g_info_14",
+     "g_info_12",
+     "g_info_4",
+     "g_info_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF vasiyat",
+    "topic": "وصیت‌نامه امام خمینی",
+    "status": "covered",
+    "mentions": 80,
+    "lessons": [
+     "g_info_6",
+     "g_info_12",
+     "g_info_11"
+    ],
+    "in_title_or_heading": [
+     "g_info_11",
+     "g_info_12",
+     "g_info_6"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "بیانیه گام دوم",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "g_info_5",
+     "g_info_10"
+    ],
+    "in_title_or_heading": [
+     "g_info_5"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "مناسبت‌ها و تقویم رسمی",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "g_info_7",
+     "g_info_11",
+     "g_info_14",
+     "g_info_8",
+     "g_info_10"
+    ],
+    "in_title_or_heading": [
+     "g_info_10",
+     "g_info_7"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "جغرافیای ایران",
+    "status": "covered",
+    "mentions": 179,
+    "lessons": [
+     "g_info_10",
+     "g_info_3",
+     "g_info_2",
+     "g_info_7",
+     "g_info_14"
+    ],
+    "in_title_or_heading": [
+     "g_info_10",
+     "g_info_2",
+     "g_info_3"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "سازمان‌های بین‌المللی",
+    "status": "covered",
+    "mentions": 64,
+    "lessons": [
+     "g_info_7",
+     "g_info_10",
+     "g_info_9"
+    ],
+    "in_title_or_heading": []
+   }
+  ],
+  "g_law": [
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 1",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "g_law_1",
+     "g_law_2",
+     "g_law_13",
+     "g_law_5"
+    ],
+    "in_title_or_heading": [
+     "g_law_1",
+     "g_law_2"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 2",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "g_law_2",
+     "g_law_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 3",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "g_law_2",
+     "g_law_13",
+     "g_law_1",
+     "g_law_12"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 4",
+    "status": "covered",
+    "mentions": 63,
+    "lessons": [
+     "g_law_3",
+     "g_law_13",
+     "g_law_17",
+     "g_law_14",
+     "g_law_11"
+    ],
+    "in_title_or_heading": [
+     "g_law_3"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 5",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "g_law_3",
+     "g_law_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 6",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "g_law_4",
+     "g_law_12",
+     "g_law_5",
+     "g_law_13",
+     "g_law_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 7",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "g_law_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 8",
+    "status": "covered",
+    "mentions": 44,
+    "lessons": [
+     "g_law_5",
+     "g_law_12",
+     "g_law_1",
+     "g_law_4",
+     "g_law_13"
+    ],
+    "in_title_or_heading": [
+     "g_law_5"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 9",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "g_law_6",
+     "g_law_12",
+     "g_law_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 10",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "g_law_6",
+     "g_law_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 11",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "g_law_12",
+     "g_law_7",
+     "g_law_13",
+     "g_law_3"
+    ],
+    "in_title_or_heading": [
+     "g_law_7"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 12",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "g_law_12",
+     "g_law_1",
+     "g_law_13",
+     "g_law_7"
+    ],
+    "in_title_or_heading": [
+     "g_law_7"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 13",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "g_law_12",
+     "g_law_1",
+     "g_law_13",
+     "g_law_7"
+    ],
+    "in_title_or_heading": [
+     "g_law_7"
+    ]
+   },
+   {
+    "ref": "DOC qanoon",
+    "topic": "قانون اساسی فصل 14",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "g_law_1",
+     "g_law_12",
+     "g_law_13",
+     "g_law_3",
+     "g_law_7"
+    ],
+    "in_title_or_heading": [
+     "g_law_1",
+     "g_law_7"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: ورود به خدمت و استخدام (رسمی/پیمانی)",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "g_law_14",
+     "g_law_8",
+     "g_law_16",
+     "g_law_9",
+     "g_law_10"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: دوره آزمایشی",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "g_law_8",
+     "g_law_14",
+     "g_law_4",
+     "g_law_13",
+     "g_law_9"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: نظام پرداخت (فصل ۱۰)",
+    "status": "covered",
+    "mentions": 95,
+    "lessons": [
+     "g_law_9",
+     "g_law_14",
+     "g_law_16",
+     "g_law_11",
+     "g_law_10"
+    ],
+    "in_title_or_heading": [
+     "g_law_9"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: حقوق و تکالیف کارمندان (فصل ۱۱)",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "g_law_14",
+     "g_law_8",
+     "g_law_9"
+    ],
+    "in_title_or_heading": [
+     "g_law_14",
+     "g_law_9"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: مرخصی",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "g_law_14",
+     "g_law_9",
+     "g_law_16",
+     "g_law_8",
+     "g_law_10"
+    ],
+    "in_title_or_heading": [
+     "g_law_9"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: ارزیابی عملکرد/ارتقا (فصل ۹)",
+    "status": "covered",
+    "mentions": 67,
+    "lessons": [
+     "g_law_14",
+     "g_law_8",
+     "g_law_11",
+     "g_law_17",
+     "g_law_9"
+    ],
+    "in_title_or_heading": [
+     "g_law_11",
+     "g_law_14",
+     "g_law_8",
+     "g_law_9"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: آموزش و توانمندسازی کارمندان",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "g_law_14",
+     "g_law_8",
+     "g_law_9"
+    ],
+    "in_title_or_heading": [
+     "g_law_14"
+    ]
+   },
+   {
+    "ref": "OFF khedmat",
+    "topic": "خدمات کشوری: بازنشستگی/تعدیل/بازخرید",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "g_law_14",
+     "g_law_10",
+     "g_law_9",
+     "g_law_16",
+     "g_law_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF takhallofat",
+    "topic": "تخلفات اداری: هیئت بدوی و تجدیدنظر",
+    "status": "covered",
+    "mentions": 77,
+    "lessons": [
+     "g_law_16",
+     "g_law_10",
+     "g_law_15",
+     "g_law_6",
+     "g_law_13"
+    ],
+    "in_title_or_heading": [
+     "g_law_10"
+    ]
+   },
+   {
+    "ref": "OFF takhallofat",
+    "topic": "تخلفات اداری: ۳۸ تخلف ماده ۸",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "g_law_10",
+     "g_law_16"
+    ],
+    "in_title_or_heading": [
+     "g_law_10"
+    ]
+   },
+   {
+    "ref": "OFF takhallofat",
+    "topic": "تخلفات اداری: تنبیهات ماده ۹",
+    "status": "covered",
+    "mentions": 34,
+    "lessons": [
+     "g_law_14",
+     "g_law_17",
+     "g_law_10",
+     "g_law_11",
+     "g_law_16"
+    ],
+    "in_title_or_heading": [
+     "g_law_10",
+     "g_law_11",
+     "g_law_17"
+    ]
+   },
+   {
+    "ref": "OFF takhallofat",
+    "topic": "تخلفات اداری: آماده به خدمت/ماده ۱۷ (اختیار مدیر)",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "g_law_16",
+     "g_law_10",
+     "g_law_14",
+     "g_law_9",
+     "g_law_8"
+    ],
+    "in_title_or_heading": [
+     "g_law_16",
+     "g_law_8"
+    ]
+   },
+   {
+    "ref": "OFF takhallofat",
+    "topic": "تخلفات اداری: دیوان عدالت اداری",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "g_law_7",
+     "g_law_12",
+     "g_law_13",
+     "g_law_10",
+     "g_law_16"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF gam_dovom",
+    "topic": "بیانیه گام دوم (در منابع قوانین)",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "g_law_12",
+     "g_law_15"
+    ],
+    "in_title_or_heading": [
+     "g_law_15"
+    ]
+   },
+   {
+    "ref": "OFF barname7",
+    "topic": "برنامه هفتم فصل ۱۹ مواد ۸۷–۹۲",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "g_law_17",
+     "g_law_11",
+     "g_law_14"
+    ],
+    "in_title_or_heading": [
+     "g_law_11",
+     "g_law_17"
+    ]
+   }
+  ],
+  "g_ict": [
+   {
+    "ref": "OFF icdl",
+    "topic": "مفاهیم IT / سخت‌افزار",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "g_ict_1",
+     "g_ict_8"
+    ],
+    "in_title_or_heading": [
+     "g_ict_1"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "ویندوز",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "g_ict_2",
+     "g_ict_1",
+     "g_ict_4",
+     "g_ict_5",
+     "g_ict_6"
+    ],
+    "in_title_or_heading": [
+     "g_ict_2"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Word: ادغام پستی",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "g_ict_3",
+     "g_ict_4"
+    ],
+    "in_title_or_heading": [
+     "g_ict_3"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Word: سبک‌ها/فهرست مطالب",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "g_ict_3"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Excel: نمودار",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "g_ict_4",
+     "g_ict_6",
+     "g_ict_3"
+    ],
+    "in_title_or_heading": [
+     "g_ict_4"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Excel: VLOOKUP/IF",
+    "status": "covered",
+    "mentions": 90,
+    "lessons": [
+     "g_ict_5",
+     "g_ict_4",
+     "g_ict_6",
+     "g_ict_2"
+    ],
+    "in_title_or_heading": [
+     "g_ict_5"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Excel: مرتب‌سازی/فیلتر",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "g_ict_4",
+     "g_ict_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "PowerPoint: اسلاید مستر/انیمیشن",
+    "status": "covered",
+    "mentions": 46,
+    "lessons": [
+     "g_ict_6"
+    ],
+    "in_title_or_heading": [
+     "g_ict_6"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Access: جدول/کلید اصلی/رابطه",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "g_ict_7"
+    ],
+    "in_title_or_heading": [
+     "g_ict_7"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "Access: پرس‌وجو، فرم، گزارش",
+    "status": "covered",
+    "mentions": 41,
+    "lessons": [
+     "g_ict_7"
+    ],
+    "in_title_or_heading": [
+     "g_ict_7"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "اینترنت و مرورگر",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "g_ict_8",
+     "g_ict_1",
+     "g_ict_2"
+    ],
+    "in_title_or_heading": [
+     "g_ict_8"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "ایمیل / Outlook",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "g_ict_8",
+     "g_ict_3",
+     "g_ict_7"
+    ],
+    "in_title_or_heading": [
+     "g_ict_8"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "امنیت: ویروس، فایروال، پشتیبان‌گیری",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "g_ict_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "ارگونومی و سلامت",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "g_ict_1"
+    ],
+    "in_title_or_heading": [
+     "g_ict_1"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "حق نشر و حریم خصوصی",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "g_ict_1",
+     "g_ict_8"
+    ],
+    "in_title_or_heading": [
+     "g_ict_8"
+    ]
+   },
+   {
+    "ref": "OFF icdl",
+    "topic": "کلیدهای میانبر",
+    "status": "covered",
+    "mentions": 399,
+    "lessons": [
+     "g_ict_3",
+     "g_ict_4",
+     "g_ict_2",
+     "g_ict_6",
+     "g_ict_8"
+    ],
+    "in_title_or_heading": [
+     "g_ict_2",
+     "g_ict_3",
+     "g_ict_4",
+     "g_ict_6"
+    ]
+   }
+  ],
+  "g_eng": [
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "زمان‌های فعل",
+    "status": "covered",
+    "mentions": 40,
+    "lessons": [
+     "g_eng_1",
+     "g_eng_2",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_1"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "مجهول",
+    "status": "covered",
+    "mentions": 67,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_3",
+     "g_eng_8",
+     "g_eng_6",
+     "g_eng_7"
+    ],
+    "in_title_or_heading": [
+     "g_eng_2"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "شرطی",
+    "status": "covered",
+    "mentions": 51,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_8",
+     "g_eng_1",
+     "g_eng_3",
+     "g_eng_7"
+    ],
+    "in_title_or_heading": [
+     "g_eng_2",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "نقل قول",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_2",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "ضمایر موصولی",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "g_eng_3",
+     "g_eng_8",
+     "g_eng_9",
+     "g_eng_7"
+    ],
+    "in_title_or_heading": [
+     "g_eng_3",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "افعال وجهی",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_3",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_2",
+     "g_eng_3",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "gerund/infinitive",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_3"
+    ],
+    "in_title_or_heading": [
+     "g_eng_3"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "مقایسه صفات",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "g_eng_7",
+     "g_eng_4",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_4"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "حروف تعریف",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "g_eng_6",
+     "g_eng_4",
+     "g_eng_5"
+    ],
+    "in_title_or_heading": [
+     "g_eng_4"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "حروف اضافه",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "g_eng_4"
+    ],
+    "in_title_or_heading": [
+     "g_eng_4"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "حروف ربط",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "g_eng_6",
+     "g_eng_4",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_4",
+     "g_eng_6"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "سؤال ضمیمه (tag question)",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "g_eng_4",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_4",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "سببی (causative have/get)",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "wish / I'd rather",
+    "status": "covered",
+    "mentions": 61,
+    "lessons": [
+     "g_eng_2",
+     "g_eng_8",
+     "g_eng_1"
+    ],
+    "in_title_or_heading": [
+     "g_eng_2",
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "کمیت‌نماها (much/many/few)",
+    "status": "covered",
+    "mentions": 24,
+    "lessons": [
+     "g_eng_4",
+     "g_eng_6",
+     "g_eng_7",
+     "g_eng_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "افعال دوکلمه‌ای (phrasal verbs)",
+    "status": "covered",
+    "mentions": 1,
+    "lessons": [
+     "g_eng_8"
+    ],
+    "in_title_or_heading": [
+     "g_eng_8"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "واژه‌سازی (پیشوند/پسوند)",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "g_eng_5",
+     "g_eng_9"
+    ],
+    "in_title_or_heading": [
+     "g_eng_5",
+     "g_eng_9"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "کلوز تست",
+    "status": "covered",
+    "mentions": 26,
+    "lessons": [
+     "g_eng_6",
+     "g_eng_5",
+     "g_eng_7"
+    ],
+    "in_title_or_heading": [
+     "g_eng_6"
+    ]
+   },
+   {
+    "ref": "syllabus (general BA English)",
+    "topic": "درک مطلب",
+    "status": "covered",
+    "mentions": 17,
+    "lessons": [
+     "g_eng_7",
+     "g_eng_1",
+     "g_eng_5",
+     "g_eng_3"
+    ],
+    "in_title_or_heading": [
+     "g_eng_7"
+    ]
+   }
+  ],
+  "g_fa": [
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "املا و هم‌آواها",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "g_fa_1",
+     "g_fa_10"
+    ],
+    "in_title_or_heading": [
+     "g_fa_1"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "جمله و اجزا",
+    "status": "covered",
+    "mentions": 79,
+    "lessons": [
+     "g_fa_2",
+     "g_fa_10",
+     "g_fa_1",
+     "g_fa_9",
+     "g_fa_3"
+    ],
+    "in_title_or_heading": [
+     "g_fa_2"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "فعل (زمان، وجه، گذرا)",
+    "status": "covered",
+    "mentions": 44,
+    "lessons": [
+     "g_fa_2",
+     "g_fa_7",
+     "g_fa_5"
+    ],
+    "in_title_or_heading": [
+     "g_fa_2"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "گروه اسمی و وابسته‌ها",
+    "status": "covered",
+    "mentions": 66,
+    "lessons": [
+     "g_fa_3",
+     "g_fa_2",
+     "g_fa_10",
+     "g_fa_1",
+     "g_fa_5"
+    ],
+    "in_title_or_heading": [
+     "g_fa_3"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "نقش‌ها (متمم، مسند، مفعول)",
+    "status": "covered",
+    "mentions": 53,
+    "lessons": [
+     "g_fa_2",
+     "g_fa_9",
+     "g_fa_3",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": [
+     "g_fa_2"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "تشبیه",
+    "status": "covered",
+    "mentions": 92,
+    "lessons": [
+     "g_fa_4",
+     "g_fa_8",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": [
+     "g_fa_4",
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "استعاره",
+    "status": "covered",
+    "mentions": 93,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_4",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": [
+     "g_fa_4",
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "مجاز",
+    "status": "covered",
+    "mentions": 81,
+    "lessons": [
+     "g_fa_4",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": [
+     "g_fa_4",
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "کنایه",
+    "status": "covered",
+    "mentions": 58,
+    "lessons": [
+     "g_fa_4",
+     "g_fa_8",
+     "g_fa_11",
+     "g_fa_5"
+    ],
+    "in_title_or_heading": [
+     "g_fa_4",
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "جناس",
+    "status": "covered",
+    "mentions": 38,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "سجع",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_6",
+     "g_fa_11"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "واج‌آرایی",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "ایهام",
+    "status": "covered",
+    "mentions": 36,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "تلمیح",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_5"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "تضاد/متناقض‌نما",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "حس‌آمیزی",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_5",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "اغراق",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8",
+     "g_fa_11"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "حسن تعلیل",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_5",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "مراعات نظیر",
+    "status": "covered",
+    "mentions": 38,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8",
+     "g_fa_9"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "لف و نشر",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "اسلوب معادله",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_5",
+     "g_fa_6"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "تضمین",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "وزن عروضی",
+    "status": "covered",
+    "mentions": 102,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_6",
+     "g_fa_11",
+     "g_fa_5",
+     "g_fa_7"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "قافیه و ردیف",
+    "status": "covered",
+    "mentions": 79,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_6",
+     "g_fa_5",
+     "g_fa_7"
+    ],
+    "in_title_or_heading": [
+     "g_fa_8"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "قالب‌ها: قصیده، غزل، مثنوی، رباعی، دوبیتی، قطعه",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "g_fa_6",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "ترجیع‌بند/ترکیب‌بند/مستزاد",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "g_fa_8",
+     "g_fa_6",
+     "g_fa_11"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "شعر نیمایی/نو",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "g_fa_6",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "سبک خراسانی/عراقی/هندی/بازگشت",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "g_fa_6",
+     "g_fa_5",
+     "g_fa_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "قرابت معنایی",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "g_fa_7",
+     "g_fa_11",
+     "g_fa_1"
+    ],
+    "in_title_or_heading": [
+     "g_fa_11",
+     "g_fa_7"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "نگارش و ویرایش",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_fa_11",
+     "g_fa_10"
+    ],
+    "in_title_or_heading": [
+     "g_fa_10"
+    ]
+   },
+   {
+    "ref": "syllabus (Persian BA general / علوم و فنون)",
+    "topic": "نشانه‌گذاری",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "g_fa_10"
+    ],
+    "in_title_or_heading": [
+     "g_fa_10"
+    ]
+   }
+  ],
+  "g_math": [
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "اعداد و بخش‌پذیری",
+    "status": "covered",
+    "mentions": 65,
+    "lessons": [
+     "g_math_1",
+     "g_math_9",
+     "g_math_8",
+     "g_math_7"
+    ],
+    "in_title_or_heading": [
+     "g_math_1"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "ب.م.م و ک.م.م",
+    "status": "covered",
+    "mentions": 28,
+    "lessons": [
+     "g_math_1"
+    ],
+    "in_title_or_heading": [
+     "g_math_1"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "کسر و اعشار",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "g_math_1",
+     "g_math_2"
+    ],
+    "in_title_or_heading": [
+     "g_math_1",
+     "g_math_2"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "درصد و سود",
+    "status": "covered",
+    "mentions": 107,
+    "lessons": [
+     "g_math_2",
+     "g_math_8",
+     "g_math_1",
+     "g_math_6",
+     "g_math_3"
+    ],
+    "in_title_or_heading": [
+     "g_math_1",
+     "g_math_2",
+     "g_math_3"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "نسبت و تناسب",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "g_math_3",
+     "g_math_1"
+    ],
+    "in_title_or_heading": [
+     "g_math_1",
+     "g_math_3"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "معادله و دستگاه",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "g_math_4",
+     "g_math_10",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_4"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "نامعادله و قدر مطلق",
+    "status": "covered",
+    "mentions": 24,
+    "lessons": [
+     "g_math_9",
+     "g_math_4",
+     "g_math_6",
+     "g_math_5"
+    ],
+    "in_title_or_heading": [
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "دنباله حسابی/هندسی",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "g_math_5",
+     "g_math_8",
+     "g_math_10"
+    ],
+    "in_title_or_heading": [
+     "g_math_5"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "توان و رادیکال",
+    "status": "covered",
+    "mentions": 36,
+    "lessons": [
+     "g_math_9",
+     "g_math_10",
+     "g_math_1",
+     "g_math_4"
+    ],
+    "in_title_or_heading": [
+     "g_math_1",
+     "g_math_4",
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "لگاریتم",
+    "status": "covered",
+    "mentions": 28,
+    "lessons": [
+     "g_math_9",
+     "g_math_10"
+    ],
+    "in_title_or_heading": [
+     "g_math_10",
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "مجموعه‌ها",
+    "status": "covered",
+    "mentions": 65,
+    "lessons": [
+     "g_math_9",
+     "g_math_7",
+     "g_math_8",
+     "g_math_1"
+    ],
+    "in_title_or_heading": [
+     "g_math_1",
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "تابع",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "g_math_10",
+     "g_math_9"
+    ],
+    "in_title_or_heading": [
+     "g_math_10",
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "معادله درجه دوم",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "g_math_10",
+     "g_math_4",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_10",
+     "g_math_4"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "هندسه پایه (زاویه، مساحت، محیط، حجم)",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "g_math_2",
+     "g_math_4",
+     "g_math_10",
+     "g_math_3"
+    ],
+    "in_title_or_heading": [
+     "g_math_2"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "فیثاغورس / مثلث قائم‌الزاویه",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "g_math_10",
+     "g_math_4",
+     "g_math_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "دایره (محیط/مساحت)",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "g_math_6",
+     "g_math_10",
+     "g_math_4",
+     "g_math_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "شمارش: جایگشت و ترکیب",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "g_math_7",
+     "g_math_10",
+     "g_math_5",
+     "g_math_3",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_10",
+     "g_math_5",
+     "g_math_7",
+     "g_math_8",
+     "g_math_9"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "احتمال",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "g_math_7",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_7"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "میانگین/میانه/مد",
+    "status": "covered",
+    "mentions": 56,
+    "lessons": [
+     "g_math_6",
+     "g_math_8",
+     "g_math_3"
+    ],
+    "in_title_or_heading": [
+     "g_math_3",
+     "g_math_6"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "واریانس و انحراف معیار",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "g_math_6",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_6"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "چارک و نمودار جعبه‌ای",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "g_math_6",
+     "g_math_8"
+    ],
+    "in_title_or_heading": [
+     "g_math_6"
+    ]
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "ضریب تغییرات",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "g_math_8",
+     "g_math_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "نمودارهای آماری",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "g_math_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus (riyazi va amar moghadamati)",
+    "topic": "مثلثات مقدماتی (sin/cos)",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   }
+  ],
+  "g_iq": [
+   {
+    "ref": "syllabus",
+    "topic": "سری اعداد",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "g_iq_8",
+     "g_iq_1"
+    ],
+    "in_title_or_heading": [
+     "g_iq_1"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "سری حروف",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "g_iq_2",
+     "g_iq_8",
+     "g_iq_1",
+     "g_iq_10"
+    ],
+    "in_title_or_heading": [
+     "g_iq_1",
+     "g_iq_2"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "قیاس/تمثیل",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "g_iq_3"
+    ],
+    "in_title_or_heading": [
+     "g_iq_3"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "ماتریس/شکلی",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "g_iq_4",
+     "g_iq_8",
+     "g_iq_1"
+    ],
+    "in_title_or_heading": [
+     "g_iq_1",
+     "g_iq_4"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "تجسم فضایی/مکعب",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "g_iq_4",
+     "g_iq_1",
+     "g_iq_3",
+     "g_iq_8"
+    ],
+    "in_title_or_heading": [
+     "g_iq_4"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "استدلال منطقی",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "g_iq_9",
+     "g_iq_5",
+     "g_iq_8",
+     "g_iq_3",
+     "g_iq_6"
+    ],
+    "in_title_or_heading": [
+     "g_iq_3",
+     "g_iq_5",
+     "g_iq_6",
+     "g_iq_9"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "ساعت و تقویم",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "g_iq_6",
+     "g_iq_8",
+     "g_iq_10"
+    ],
+    "in_title_or_heading": [
+     "g_iq_10",
+     "g_iq_6"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "درک مطلب استعداد",
+    "status": "covered",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": [
+     "g_iq_9"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "ویژگی‌های رفتاری/موقعیتی",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "g_iq_7",
+     "g_iq_8"
+    ],
+    "in_title_or_heading": [
+     "g_iq_7"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "جهت‌یابی/نقشه",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "g_iq_5"
+    ],
+    "in_title_or_heading": [
+     "g_iq_5"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "کفایت داده‌ها",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "g_iq_10"
+    ],
+    "in_title_or_heading": [
+     "g_iq_10"
+    ]
+   }
+  ],
+  "s_asnad": [
+   {
+    "ref": "DOC sanad",
+    "topic": "بیانیه ارزش‌ها",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "s_asnad_2",
+     "s_asnad_1"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_2"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "بیانیه مأموریت",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "s_asnad_2",
+     "s_asnad_1"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_2"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "چشم‌انداز",
+    "status": "covered",
+    "mentions": 62,
+    "lessons": [
+     "s_asnad_3",
+     "s_asnad_1",
+     "s_asnad_2",
+     "s_asnad_7",
+     "s_asnad_5"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_2",
+     "s_asnad_3"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "هدف‌های کلان (۸)",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "s_asnad_13",
+     "s_asnad_3",
+     "s_asnad_4",
+     "s_asnad_12",
+     "s_asnad_1"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_13",
+     "s_asnad_3"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "راهبردهای کلان",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "s_asnad_1",
+     "s_asnad_13",
+     "s_asnad_4",
+     "s_asnad_3"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_13",
+     "s_asnad_4"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "۲۳ هدف عملیاتی",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "s_asnad_4",
+     "s_asnad_12",
+     "s_asnad_1",
+     "s_asnad_13"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_12",
+     "s_asnad_13",
+     "s_asnad_4"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "چارچوب نظام اجرایی (فصل ۸)",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "s_asnad_1",
+     "s_asnad_4"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_4"
+    ]
+   },
+   {
+    "ref": "DOC sanad",
+    "topic": "شورای عالی آموزش و پرورش و نهادهای اجرایی",
+    "status": "covered",
+    "mentions": 49,
+    "lessons": [
+     "s_asnad_1",
+     "s_asnad_15",
+     "s_asnad_10",
+     "s_asnad_6",
+     "s_asnad_9"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF siasat",
+    "topic": "سیاست‌های کلی ۱۳۹۲ (۱۳ بند)",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "s_asnad_1",
+     "s_asnad_5",
+     "s_asnad_6",
+     "s_asnad_2",
+     "s_asnad_15"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_5",
+     "s_asnad_6"
+    ]
+   },
+   {
+    "ref": "OFF aeen",
+    "topic": "آیین‌نامه اجرایی مدارس ۱۴۰۰",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "s_asnad_3",
+     "s_asnad_1",
+     "s_asnad_5",
+     "s_asnad_11",
+     "s_asnad_6"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_11",
+     "s_asnad_6",
+     "s_asnad_7",
+     "s_asnad_8"
+    ]
+   },
+   {
+    "ref": "OFF aeen",
+    "topic": "شورای مدرسه/معلمان/دانش‌آموزی/انجمن اولیا",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "s_asnad_7",
+     "s_asnad_15",
+     "s_asnad_10",
+     "s_asnad_11",
+     "s_asnad_8"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_7"
+    ]
+   },
+   {
+    "ref": "OFF aeen",
+    "topic": "مقررات انضباطی/تشویق و تنبیه",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "s_asnad_8",
+     "s_asnad_12",
+     "s_asnad_14",
+     "s_asnad_9"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_8"
+    ]
+   },
+   {
+    "ref": "OFF ahdaf",
+    "topic": "قانون اهداف و وظایف ۱۳۶۶",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "s_asnad_9",
+     "s_asnad_1",
+     "s_asnad_10",
+     "s_asnad_14",
+     "s_asnad_7"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_14",
+     "s_asnad_9"
+    ]
+   },
+   {
+    "ref": "OFF shoraha",
+    "topic": "قانون شوراهای آموزش و پرورش ۱۳۷۲",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "s_asnad_15",
+     "s_asnad_13",
+     "s_asnad_9",
+     "s_asnad_1",
+     "s_asnad_10"
+    ],
+    "in_title_or_heading": [
+     "s_asnad_10",
+     "s_asnad_13",
+     "s_asnad_15"
+    ]
+   }
+  ],
+  "s_teach": [
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "سخنرانی",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "s_teach_13",
+     "s_teach_4",
+     "s_teach_11",
+     "s_teach_1",
+     "s_teach_17"
+    ],
+    "in_title_or_heading": [
+     "s_teach_11",
+     "s_teach_13",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "پرسش و پاسخ (سقراطی)",
+    "status": "covered",
+    "mentions": 49,
+    "lessons": [
+     "s_teach_4",
+     "s_teach_13",
+     "s_teach_18",
+     "s_teach_11",
+     "s_teach_1"
+    ],
+    "in_title_or_heading": [
+     "s_teach_13",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "نمایشی/نمایش علمی",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "s_teach_4",
+     "s_teach_13",
+     "s_teach_15"
+    ],
+    "in_title_or_heading": [
+     "s_teach_13",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "گردش علمی",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "s_teach_4",
+     "s_teach_14",
+     "s_teach_13",
+     "s_teach_19",
+     "s_teach_9"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "بحث گروهی",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "s_teach_13",
+     "s_teach_4",
+     "s_teach_1"
+    ],
+    "in_title_or_heading": [
+     "s_teach_13",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "ایفای نقش/نمایش خلاق",
+    "status": "covered",
+    "mentions": 49,
+    "lessons": [
+     "s_teach_4",
+     "s_teach_13",
+     "s_teach_15",
+     "s_teach_18",
+     "s_teach_5"
+    ],
+    "in_title_or_heading": [
+     "s_teach_13",
+     "s_teach_4"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "آزمایشی",
+    "status": "covered",
+    "mentions": 17,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_15",
+     "s_teach_13"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "حل مسئله",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_15",
+     "s_teach_5",
+     "s_teach_10",
+     "s_teach_1"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14",
+     "s_teach_5"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "اکتشافی",
+    "status": "covered",
+    "mentions": 44,
+    "lessons": [
+     "s_teach_5",
+     "s_teach_14",
+     "s_teach_11",
+     "s_teach_1",
+     "s_teach_13"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14",
+     "s_teach_5"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "پروژه",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_5",
+     "s_teach_9",
+     "s_teach_1",
+     "s_teach_13"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14",
+     "s_teach_5"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "روش واحد (واحد کار/موضوع/تجربی)",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "s_teach_14"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "آموزش انفرادی/برنامه‌ای",
+    "status": "covered",
+    "mentions": 73,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_5",
+     "s_teach_13",
+     "s_teach_15",
+     "s_teach_18"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14",
+     "s_teach_5"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "سیستم شخصی کلر",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_13"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "بارش مغزی",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "s_teach_4"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "مشارکتی (جیگ‌ساو/STAD)",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "s_teach_6",
+     "s_teach_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "بدیعه‌پردازی (گوردون)",
+    "status": "covered",
+    "mentions": 56,
+    "lessons": [
+     "s_teach_13",
+     "s_teach_5",
+     "s_teach_8",
+     "s_teach_15"
+    ],
+    "in_title_or_heading": [
+     "s_teach_13",
+     "s_teach_8"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "کاوشگری (ساچمن)",
+    "status": "covered",
+    "mentions": 66,
+    "lessons": [
+     "s_teach_14",
+     "s_teach_15",
+     "s_teach_5",
+     "s_teach_13",
+     "s_teach_9"
+    ],
+    "in_title_or_heading": [
+     "s_teach_14"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "پیش‌سازمان‌دهنده (آزوبل)",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "s_teach_5",
+     "s_teach_15",
+     "s_teach_1",
+     "s_teach_11"
+    ],
+    "in_title_or_heading": [
+     "s_teach_5"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "کسب مفهوم (برونر)",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "s_teach_15",
+     "s_teach_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "تفکر استقرایی (تابا)",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "s_teach_15",
+     "s_teach_5",
+     "s_teach_14"
+    ],
+    "in_title_or_heading": [
+     "s_teach_15"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "مدیریت کلاس (فصل ۴)",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "s_teach_19",
+     "s_teach_8",
+     "s_teach_12",
+     "s_teach_17",
+     "s_teach_9"
+    ],
+    "in_title_or_heading": [
+     "s_teach_19",
+     "s_teach_8"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "طرح درس ترمی و روزانه (فصل ۷)",
+    "status": "covered",
+    "mentions": 17,
+    "lessons": [
+     "s_teach_19",
+     "s_teach_3",
+     "s_teach_18",
+     "s_teach_12"
+    ],
+    "in_title_or_heading": [
+     "s_teach_18",
+     "s_teach_19",
+     "s_teach_3"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "ارزشیابی آغازین/تکوینی/پایانی",
+    "status": "covered",
+    "mentions": 35,
+    "lessons": [
+     "s_teach_3",
+     "s_teach_5",
+     "s_teach_1",
+     "s_teach_18",
+     "s_teach_19"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "هدف‌های رفتاری",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "s_teach_19",
+     "s_teach_3",
+     "s_teach_2"
+    ],
+    "in_title_or_heading": [
+     "s_teach_2"
+    ]
+   },
+   {
+    "ref": "OFF shabani (بخش ۲ و ۳) TOC",
+    "topic": "تدریس تیمی/گروهی",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "s_teach_13",
+     "s_teach_14"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF chandpaye ch1,3,5",
+    "topic": "چندپایه فصل ۱",
+    "status": "covered",
+    "mentions": 73,
+    "lessons": [
+     "s_teach_17",
+     "s_teach_9",
+     "s_teach_6",
+     "s_teach_18",
+     "s_teach_7"
+    ],
+    "in_title_or_heading": [
+     "s_teach_17",
+     "s_teach_18",
+     "s_teach_6",
+     "s_teach_9"
+    ]
+   },
+   {
+    "ref": "OFF chandpaye ch1,3,5",
+    "topic": "چندپایه فصل ۳ راهبردها",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "s_teach_17",
+     "s_teach_18"
+    ],
+    "in_title_or_heading": [
+     "s_teach_17"
+    ]
+   },
+   {
+    "ref": "OFF chandpaye ch1,3,5",
+    "topic": "چندپایه فصل ۵ نمونه طراحی",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "s_teach_18",
+     "s_teach_17"
+    ],
+    "in_title_or_heading": [
+     "s_teach_17",
+     "s_teach_18"
+    ]
+   }
+  ],
+  "s_edpsy": [
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "شرطی‌سازی کلاسیک",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "s_edpsy_1",
+     "s_edpsy_2",
+     "s_edpsy_12",
+     "s_edpsy_3"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_1"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "شرطی‌سازی کنشگر",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "s_edpsy_2",
+     "s_edpsy_11",
+     "s_edpsy_1"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_11",
+     "s_edpsy_2"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "ثرندایک",
+    "status": "covered",
+    "mentions": 58,
+    "lessons": [
+     "s_edpsy_1",
+     "s_edpsy_6",
+     "s_edpsy_15",
+     "s_edpsy_3",
+     "s_edpsy_11"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_1"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "یادگیری مشاهده‌ای/شناختی-اجتماعی",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "s_edpsy_3",
+     "s_edpsy_12",
+     "s_edpsy_7",
+     "s_edpsy_11",
+     "s_edpsy_2"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_12",
+     "s_edpsy_3",
+     "s_edpsy_7"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "خبرپردازی و حافظه",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "s_edpsy_4",
+     "s_edpsy_10",
+     "s_edpsy_5"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_10",
+     "s_edpsy_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "فراموشی",
+    "status": "covered",
+    "mentions": 58,
+    "lessons": [
+     "s_edpsy_13",
+     "s_edpsy_4",
+     "s_edpsy_5",
+     "s_edpsy_1"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_13",
+     "s_edpsy_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "سازنده‌گرایی",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "s_edpsy_5",
+     "s_edpsy_13"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_13",
+     "s_edpsy_5"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "فراشناخت",
+    "status": "covered",
+    "mentions": 41,
+    "lessons": [
+     "s_edpsy_6",
+     "s_edpsy_13",
+     "s_edpsy_12",
+     "s_edpsy_15",
+     "s_edpsy_17"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "انتقال یادگیری",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "s_edpsy_15",
+     "s_edpsy_6",
+     "s_edpsy_1"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_15",
+     "s_edpsy_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "انگیزش",
+    "status": "covered",
+    "mentions": 62,
+    "lessons": [
+     "s_edpsy_7",
+     "s_edpsy_13",
+     "s_edpsy_14",
+     "s_edpsy_3",
+     "s_edpsy_12"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_13",
+     "s_edpsy_14",
+     "s_edpsy_7"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "اسناد (واینر)",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "s_edpsy_7",
+     "s_edpsy_14"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_7"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "خودکارآمدی",
+    "status": "covered",
+    "mentions": 34,
+    "lessons": [
+     "s_edpsy_3",
+     "s_edpsy_7",
+     "s_edpsy_12"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_3",
+     "s_edpsy_7"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "هوش",
+    "status": "covered",
+    "mentions": 215,
+    "lessons": [
+     "s_edpsy_8",
+     "s_edpsy_9",
+     "s_edpsy_14",
+     "s_edpsy_17",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_8",
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "آفرینندگی",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "s_edpsy_8",
+     "s_edpsy_14",
+     "s_edpsy_15",
+     "s_edpsy_9"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_8"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "حل مسئله",
+    "status": "covered",
+    "mentions": 74,
+    "lessons": [
+     "s_edpsy_15",
+     "s_edpsy_8",
+     "s_edpsy_14",
+     "s_edpsy_5",
+     "s_edpsy_12"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_15",
+     "s_edpsy_8"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "سبک‌های یادگیری/شناختی",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "s_edpsy_14",
+     "s_edpsy_6"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "تفاوت‌های فردی/جنسی/فرهنگی",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "s_edpsy_14",
+     "s_edpsy_6"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "مدیریت کلاس (سیف)",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "آموزش مستقیم/روش‌های آموزش",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "s_edpsy_17"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF seif_parvareshi (بخش ۲–۵) TOC",
+    "topic": "ارزشیابی پیشرفت (سیف بخش آخر)",
+    "status": "covered",
+    "mentions": 40,
+    "lessons": [
+     "s_edpsy_15",
+     "s_edpsy_11",
+     "s_edpsy_14",
+     "s_edpsy_6",
+     "s_edpsy_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF mesoliat ch2,3,4,10",
+    "topic": "مسئولیت و سازندگی (صفایی حائری)",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "s_edpsy_19",
+     "s_edpsy_20"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_19",
+     "s_edpsy_20"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "کم‌توانی ذهنی",
+    "status": "covered",
+    "mentions": 24,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_18",
+     "s_edpsy_2",
+     "s_edpsy_8",
+     "s_edpsy_17"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "ناتوانی یادگیری",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_17"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "ADHD",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_17",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "اختلالات هیجانی-رفتاری",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "s_edpsy_9"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "طیف اوتیسم",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "s_edpsy_17",
+     "s_edpsy_9",
+     "s_edpsy_18",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_17",
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "اختلالات ارتباطی/گفتار و زبان",
+    "status": "covered",
+    "mentions": 58,
+    "lessons": [
+     "s_edpsy_17",
+     "s_edpsy_9",
+     "s_edpsy_10",
+     "s_edpsy_18",
+     "s_edpsy_13"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "آسیب شنوایی",
+    "status": "covered",
+    "mentions": 78,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_17",
+     "s_edpsy_18",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_17",
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "آسیب بینایی",
+    "status": "covered",
+    "mentions": 81,
+    "lessons": [
+     "s_edpsy_18",
+     "s_edpsy_17",
+     "s_edpsy_9",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_17",
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "ناتوانی جسمی و سلامت (صرع، فلج مغزی)",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_17",
+     "s_edpsy_18"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "ناشنوا-نابینایی/چندمعلولیتی",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "تیزهوشی",
+    "status": "covered",
+    "mentions": 43,
+    "lessons": [
+     "s_edpsy_9",
+     "s_edpsy_16",
+     "s_edpsy_17",
+     "s_edpsy_14",
+     "s_edpsy_8"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_14",
+     "s_edpsy_9"
+    ]
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "فراگیرسازی/تلفیق",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "s_edpsy_16",
+     "s_edpsy_9",
+     "s_edpsy_18",
+     "s_edpsy_10",
+     "s_edpsy_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF hallahan TOC",
+    "topic": "مداخله زودهنگام/گذار",
+    "status": "covered",
+    "mentions": 50,
+    "lessons": [
+     "s_edpsy_14",
+     "s_edpsy_16",
+     "s_edpsy_19",
+     "s_edpsy_10",
+     "s_edpsy_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF davarmanesh",
+    "topic": "اصول توانبخشی معلولان (داورمنش)",
+    "status": "covered",
+    "mentions": 101,
+    "lessons": [
+     "s_edpsy_18",
+     "s_edpsy_9",
+     "s_edpsy_16"
+    ],
+    "in_title_or_heading": [
+     "s_edpsy_18",
+     "s_edpsy_9"
+    ]
+   }
+  ],
+  "s_measure": [
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "هدف‌های آموزشی",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "s_measure_1",
+     "s_measure_10",
+     "s_measure_14",
+     "s_measure_2",
+     "s_measure_3"
+    ],
+    "in_title_or_heading": [
+     "s_measure_2"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "طبقه‌بندی بلوم",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "s_measure_2",
+     "s_measure_13",
+     "s_measure_1",
+     "s_measure_3",
+     "s_measure_17"
+    ],
+    "in_title_or_heading": [
+     "s_measure_2"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "حیطه عاطفی (کراتول)",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "s_measure_2",
+     "s_measure_13",
+     "s_measure_3",
+     "s_measure_5"
+    ],
+    "in_title_or_heading": [
+     "s_measure_13",
+     "s_measure_2"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "حیطه روانی-حرکتی (سیمپسون/هرو)",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "s_measure_2",
+     "s_measure_13"
+    ],
+    "in_title_or_heading": [
+     "s_measure_2"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "جدول مشخصات",
+    "status": "covered",
+    "mentions": 38,
+    "lessons": [
+     "s_measure_3",
+     "s_measure_8",
+     "s_measure_14",
+     "s_measure_12",
+     "s_measure_2"
+    ],
+    "in_title_or_heading": [
+     "s_measure_14",
+     "s_measure_3"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "صحیح-غلط",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "s_measure_4",
+     "s_measure_14",
+     "s_measure_1",
+     "s_measure_17"
+    ],
+    "in_title_or_heading": [
+     "s_measure_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "جورکردنی",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "s_measure_17",
+     "s_measure_4",
+     "s_measure_1",
+     "s_measure_14",
+     "s_measure_15"
+    ],
+    "in_title_or_heading": [
+     "s_measure_17",
+     "s_measure_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "چندگزینه‌ای",
+    "status": "covered",
+    "mentions": 56,
+    "lessons": [
+     "s_measure_17",
+     "s_measure_4",
+     "s_measure_1",
+     "s_measure_14",
+     "s_measure_3"
+    ],
+    "in_title_or_heading": [
+     "s_measure_17",
+     "s_measure_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "کوتاه‌پاسخ/تکمیلی",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "s_measure_4",
+     "s_measure_14"
+    ],
+    "in_title_or_heading": [
+     "s_measure_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "تشریحی (گسترده/محدود)",
+    "status": "covered",
+    "mentions": 74,
+    "lessons": [
+     "s_measure_17",
+     "s_measure_4",
+     "s_measure_14",
+     "s_measure_8",
+     "s_measure_1"
+    ],
+    "in_title_or_heading": [
+     "s_measure_17",
+     "s_measure_4"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "نمره‌گذاری تشریحی",
+    "status": "covered",
+    "mentions": 61,
+    "lessons": [
+     "s_measure_4",
+     "s_measure_12",
+     "s_measure_5",
+     "s_measure_8",
+     "s_measure_1"
+    ],
+    "in_title_or_heading": [
+     "s_measure_12",
+     "s_measure_4",
+     "s_measure_5"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "عملکردی",
+    "status": "covered",
+    "mentions": 84,
+    "lessons": [
+     "s_measure_12",
+     "s_measure_15",
+     "s_measure_5",
+     "s_measure_9",
+     "s_measure_8"
+    ],
+    "in_title_or_heading": [
+     "s_measure_12",
+     "s_measure_5"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "کارپوشه",
+    "status": "covered",
+    "mentions": 89,
+    "lessons": [
+     "s_measure_12",
+     "s_measure_15",
+     "s_measure_5",
+     "s_measure_9",
+     "s_measure_11"
+    ],
+    "in_title_or_heading": [
+     "s_measure_12",
+     "s_measure_15",
+     "s_measure_5"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "تحلیل سؤال",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "s_measure_6",
+     "s_measure_14"
+    ],
+    "in_title_or_heading": [
+     "s_measure_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "اجرای آزمون",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "s_measure_1",
+     "s_measure_10",
+     "s_measure_3"
+    ],
+    "in_title_or_heading": [
+     "s_measure_3"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "تفسیر نمره: ملاکی/هنجاری",
+    "status": "covered",
+    "mentions": 90,
+    "lessons": [
+     "s_measure_1",
+     "s_measure_6",
+     "s_measure_9",
+     "s_measure_3",
+     "s_measure_14"
+    ],
+    "in_title_or_heading": [
+     "s_measure_1",
+     "s_measure_3",
+     "s_measure_6"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "روایی",
+    "status": "covered",
+    "mentions": 113,
+    "lessons": [
+     "s_measure_8",
+     "s_measure_14",
+     "s_measure_3",
+     "s_measure_11",
+     "s_measure_17"
+    ],
+    "in_title_or_heading": [
+     "s_measure_14",
+     "s_measure_8"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "پایایی",
+    "status": "covered",
+    "mentions": 154,
+    "lessons": [
+     "s_measure_8",
+     "s_measure_14",
+     "s_measure_3",
+     "s_measure_12",
+     "s_measure_4"
+    ],
+    "in_title_or_heading": [
+     "s_measure_12",
+     "s_measure_14",
+     "s_measure_3",
+     "s_measure_8"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "نمره‌های استاندارد",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "s_measure_7",
+     "s_measure_14"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "گزارش پیشرفت/کارنامه",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "s_measure_16",
+     "s_measure_15",
+     "s_measure_14",
+     "s_measure_9"
+    ],
+    "in_title_or_heading": [
+     "s_measure_15",
+     "s_measure_16"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "ارزشیابی تشخیصی/تکوینی/پایانی",
+    "status": "covered",
+    "mentions": 77,
+    "lessons": [
+     "s_measure_1",
+     "s_measure_10",
+     "s_measure_5",
+     "s_measure_9",
+     "s_measure_16"
+    ],
+    "in_title_or_heading": [
+     "s_measure_10"
+    ]
+   },
+   {
+    "ref": "OFF seif_sanjesh ch5–16 TOC",
+    "topic": "آزمون معلم‌ساخته در برابر استاندارد",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "s_measure_1",
+     "s_measure_9",
+     "s_measure_8"
+    ],
+    "in_title_or_heading": [
+     "s_measure_8"
+    ]
+   },
+   {
+    "ref": "OFF tosifi",
+    "topic": "ارزشیابی توصیفی: اصول، ابزارها، بازخورد",
+    "status": "covered",
+    "mentions": 68,
+    "lessons": [
+     "s_measure_15",
+     "s_measure_9",
+     "s_measure_1",
+     "s_measure_16",
+     "s_measure_14"
+    ],
+    "in_title_or_heading": [
+     "s_measure_1",
+     "s_measure_15",
+     "s_measure_16",
+     "s_measure_9"
+    ]
+   },
+   {
+    "ref": "OFF tosifi",
+    "topic": "سطوح چهارگانه/خیلی خوب...نیاز به تلاش",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "s_measure_9",
+     "s_measure_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF tosifi",
+    "topic": "آزمون عملکردی/چک‌لیست/مقیاس درجه‌بندی",
+    "status": "covered",
+    "mentions": 63,
+    "lessons": [
+     "s_measure_11",
+     "s_measure_15",
+     "s_measure_5",
+     "s_measure_9",
+     "s_measure_12"
+    ],
+    "in_title_or_heading": [
+     "s_measure_14"
+    ]
+   }
+  ],
+  "s_dev": [
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "پیاژه",
+    "status": "covered",
+    "mentions": 120,
+    "lessons": [
+     "s_dev_1",
+     "s_dev_10",
+     "s_dev_15",
+     "s_dev_3",
+     "s_dev_6"
+    ],
+    "in_title_or_heading": [
+     "s_dev_1",
+     "s_dev_10",
+     "s_dev_15",
+     "s_dev_3"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "ویگوتسکی",
+    "status": "covered",
+    "mentions": 51,
+    "lessons": [
+     "s_dev_1",
+     "s_dev_6",
+     "s_dev_15",
+     "s_dev_11"
+    ],
+    "in_title_or_heading": [
+     "s_dev_1",
+     "s_dev_6"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "برونفن‌برنر",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "s_dev_1"
+    ],
+    "in_title_or_heading": [
+     "s_dev_1"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "خبرپردازی در رشد",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "s_dev_15"
+    ],
+    "in_title_or_heading": [
+     "s_dev_15"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "اریکسون",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "s_dev_2",
+     "s_dev_13",
+     "s_dev_4",
+     "s_dev_10",
+     "s_dev_5"
+    ],
+    "in_title_or_heading": [
+     "s_dev_13",
+     "s_dev_2",
+     "s_dev_4"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "مارسیا",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "s_dev_2",
+     "s_dev_13",
+     "s_dev_15"
+    ],
+    "in_title_or_heading": [
+     "s_dev_13",
+     "s_dev_2"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "کلبرگ",
+    "status": "covered",
+    "mentions": 54,
+    "lessons": [
+     "s_dev_3",
+     "s_dev_13",
+     "s_dev_10"
+    ],
+    "in_title_or_heading": [
+     "s_dev_3"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "گیلیگان",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "s_dev_3",
+     "s_dev_13"
+    ],
+    "in_title_or_heading": [
+     "s_dev_3"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "فروید",
+    "status": "covered",
+    "mentions": 49,
+    "lessons": [
+     "s_dev_4",
+     "s_dev_2",
+     "s_dev_12",
+     "s_dev_3",
+     "s_dev_5"
+    ],
+    "in_title_or_heading": [
+     "s_dev_12",
+     "s_dev_2",
+     "s_dev_4"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "دلبستگی",
+    "status": "covered",
+    "mentions": 50,
+    "lessons": [
+     "s_dev_5",
+     "s_dev_12"
+    ],
+    "in_title_or_heading": [
+     "s_dev_5"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "رشد زبان",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "s_dev_15",
+     "s_dev_6"
+    ],
+    "in_title_or_heading": [
+     "s_dev_6"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "رشد جسمی و حرکتی",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "رشد پیش از تولد",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "s_dev_11",
+     "s_dev_15"
+    ],
+    "in_title_or_heading": [
+     "s_dev_11"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "نوجوانی و بلوغ",
+    "status": "covered",
+    "mentions": 36,
+    "lessons": [
+     "s_dev_13",
+     "s_dev_4",
+     "s_dev_11",
+     "s_dev_6",
+     "s_dev_2"
+    ],
+    "in_title_or_heading": [
+     "s_dev_13"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "بزرگسالی و پیری",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "s_dev_13",
+     "s_dev_15",
+     "s_dev_2"
+    ],
+    "in_title_or_heading": [
+     "s_dev_13"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "اختلال یادگیری خاص",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "s_dev_7",
+     "s_dev_14",
+     "s_dev_8"
+    ],
+    "in_title_or_heading": [
+     "s_dev_14",
+     "s_dev_7"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "ADHD",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "s_dev_8",
+     "s_dev_13",
+     "s_dev_7",
+     "s_dev_14",
+     "s_dev_9"
+    ],
+    "in_title_or_heading": [
+     "s_dev_13",
+     "s_dev_8"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "اوتیسم",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "s_dev_8",
+     "s_dev_9",
+     "s_dev_7"
+    ],
+    "in_title_or_heading": [
+     "s_dev_8"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "ناتوانی هوشی",
+    "status": "covered",
+    "mentions": 40,
+    "lessons": [
+     "s_dev_8",
+     "s_dev_7",
+     "s_dev_11",
+     "s_dev_9"
+    ],
+    "in_title_or_heading": [
+     "s_dev_8"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "اختلالات ارتباطی",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "s_dev_9",
+     "s_dev_7",
+     "s_dev_8"
+    ],
+    "in_title_or_heading": [
+     "s_dev_9"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "خلق‌وخو",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "s_dev_12",
+     "s_dev_5"
+    ],
+    "in_title_or_heading": [
+     "s_dev_12"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "سبک‌های فرزندپروری (باومریند)",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "s_dev_2"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "رشد مفاهیم دینی (گلدمن/فاولر)",
+    "status": "covered",
+    "mentions": 80,
+    "lessons": [
+     "s_dev_10",
+     "s_dev_13"
+    ],
+    "in_title_or_heading": [
+     "s_dev_10",
+     "s_dev_13"
+    ]
+   },
+   {
+    "ref": "OFF roshd (scope) + syllabus",
+    "topic": "خودپنداره و عزت نفس",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "s_dev_15",
+     "s_dev_5"
+    ],
+    "in_title_or_heading": [
+     "s_dev_15"
+    ]
+   }
+  ],
+  "s_tech": [
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "شش ساحت",
+    "status": "covered",
+    "mentions": 247,
+    "lessons": [
+     "s_tech_2",
+     "s_tech_1",
+     "s_tech_8",
+     "s_tech_11",
+     "s_tech_12"
+    ],
+    "in_title_or_heading": [
+     "s_tech_1",
+     "s_tech_11",
+     "s_tech_2",
+     "s_tech_21",
+     "s_tech_8"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: اصول حاکم",
+    "status": "covered",
+    "mentions": 76,
+    "lessons": [
+     "s_tech_22",
+     "s_tech_20",
+     "s_tech_12",
+     "s_tech_1",
+     "s_tech_23"
+    ],
+    "in_title_or_heading": [
+     "s_tech_12",
+     "s_tech_20",
+     "s_tech_21",
+     "s_tech_22",
+     "s_tech_23"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: شایستگی‌های پایه",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "s_tech_20",
+     "s_tech_21",
+     "s_tech_17",
+     "s_tech_22"
+    ],
+    "in_title_or_heading": [
+     "s_tech_20"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: ۱۱ حوزه تربیت و یادگیری",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "s_tech_21",
+     "s_tech_12",
+     "s_tech_20",
+     "s_tech_22"
+    ],
+    "in_title_or_heading": [
+     "s_tech_12",
+     "s_tech_21"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: عناصر پنج‌گانه (تفکر، ایمان، علم، عمل، اخلاق)",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "s_tech_23",
+     "s_tech_20"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: رویکرد فطرت‌گرا",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "s_tech_20",
+     "s_tech_23"
+    ],
+    "in_title_or_heading": [
+     "s_tech_20"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: ارزشیابی",
+    "status": "covered",
+    "mentions": 117,
+    "lessons": [
+     "s_tech_22",
+     "s_tech_20",
+     "s_tech_3",
+     "s_tech_12",
+     "s_tech_5"
+    ],
+    "in_title_or_heading": [
+     "s_tech_12",
+     "s_tech_22",
+     "s_tech_5"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "برنامه درسی ملی: جدول زمان دوره‌ها",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "مبانی نظری: فلسفه تربیت رسمی و عمومی",
+    "status": "covered",
+    "mentions": 86,
+    "lessons": [
+     "s_tech_17",
+     "s_tech_10",
+     "s_tech_11",
+     "s_tech_1",
+     "s_tech_12"
+    ],
+    "in_title_or_heading": [
+     "s_tech_10",
+     "s_tech_11",
+     "s_tech_17"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "مبانی نظری: مدرسه صالح",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "s_tech_11",
+     "s_tech_17"
+    ],
+    "in_title_or_heading": [
+     "s_tech_11"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "فناوری آموزشی",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "s_tech_16",
+     "s_tech_3",
+     "s_tech_8",
+     "s_tech_6",
+     "s_tech_20"
+    ],
+    "in_title_or_heading": [
+     "s_tech_16",
+     "s_tech_3",
+     "s_tech_6"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "مایر چندرسانه‌ای",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "s_tech_4",
+     "s_tech_8",
+     "s_tech_6",
+     "s_tech_5"
+    ],
+    "in_title_or_heading": [
+     "s_tech_4",
+     "s_tech_8"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "بار شناختی",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "s_tech_4"
+    ],
+    "in_title_or_heading": [
+     "s_tech_4"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "یادگیری الکترونیکی",
+    "status": "covered",
+    "mentions": 61,
+    "lessons": [
+     "s_tech_5",
+     "s_tech_16",
+     "s_tech_9",
+     "s_tech_22"
+    ],
+    "in_title_or_heading": [
+     "s_tech_16",
+     "s_tech_5"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "شاد",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "s_tech_6",
+     "s_tech_8",
+     "s_tech_9",
+     "s_tech_4"
+    ],
+    "in_title_or_heading": [
+     "s_tech_6"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "هوش مصنوعی",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "s_tech_7"
+    ],
+    "in_title_or_heading": [
+     "s_tech_7"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "سواد رسانه‌ای",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "s_tech_7",
+     "s_tech_8",
+     "s_tech_11"
+    ],
+    "in_title_or_heading": [
+     "s_tech_7"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "مخروط تجربه دیل",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "s_tech_3",
+     "s_tech_2",
+     "s_tech_11",
+     "s_tech_19",
+     "s_tech_22"
+    ],
+    "in_title_or_heading": [
+     "s_tech_3"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "الگوی ADDIE/ASSURE",
+    "status": "covered",
+    "mentions": 38,
+    "lessons": [
+     "s_tech_3",
+     "s_tech_8"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "واقعیت مجازی/افزوده",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "s_tech_16"
+    ],
+    "in_title_or_heading": [
+     "s_tech_16"
+    ]
+   },
+   {
+    "ref": "OFF barname_melli (DOC) / mabani + tech syllabus",
+    "topic": "یادگیری سیار",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "s_tech_5",
+     "s_tech_6",
+     "s_tech_21",
+     "s_tech_9",
+     "s_tech_10"
+    ],
+    "in_title_or_heading": []
+   }
+  ],
+  "c_psychopath": [
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱ رفتار نابهنجار/تاریخچه",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "c_psychopath_10"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_10"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۲ طبقه‌بندی و برنامه درمان",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "c_psychopath_10",
+     "c_psychopath_1"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_10"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۳ سنجش (مصاحبه، MSE، آزمون‌ها، تصویربرداری)",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "c_psychopath_1",
+     "c_psychopath_12"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۴ دیدگاه‌های نظری",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "c_psychopath_1",
+     "c_psychopath_11",
+     "c_psychopath_10",
+     "c_psychopath_8",
+     "c_psychopath_12"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_1",
+     "c_psychopath_10",
+     "c_psychopath_11"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۵ عصبی-رشدی",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "c_psychopath_2",
+     "c_psychopath_1",
+     "c_psychopath_9"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_2",
+     "c_psychopath_3"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۶ اسکیزوفرنی",
+    "status": "covered",
+    "mentions": 83,
+    "lessons": [
+     "c_psychopath_7",
+     "c_psychopath_1",
+     "c_psychopath_8",
+     "c_psychopath_9",
+     "c_psychopath_10"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_7"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۷ افسردگی و دوقطبی",
+    "status": "covered",
+    "mentions": 59,
+    "lessons": [
+     "c_psychopath_6",
+     "c_psychopath_4",
+     "c_psychopath_1",
+     "c_psychopath_7",
+     "c_psychopath_8"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_6"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "خودکشی",
+    "status": "covered",
+    "mentions": 35,
+    "lessons": [
+     "c_psychopath_6",
+     "c_psychopath_1",
+     "c_psychopath_10",
+     "c_psychopath_8",
+     "c_psychopath_12"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_6"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۸ اضطرابی/وسواسی/آسیب",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "c_psychopath_5",
+     "c_psychopath_8",
+     "c_psychopath_11",
+     "c_psychopath_3",
+     "c_psychopath_9"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_5"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "PTSD",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "c_psychopath_5",
+     "c_psychopath_1",
+     "c_psychopath_9"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_5"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۹ تجزیه‌ای و جسمانی",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "c_psychopath_7",
+     "c_psychopath_5",
+     "c_psychopath_3",
+     "c_psychopath_8"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_7"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۰ خوردن",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "c_psychopath_7",
+     "c_psychopath_4",
+     "c_psychopath_9",
+     "c_psychopath_5",
+     "c_psychopath_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "دفع",
+    "status": "covered",
+    "mentions": 36,
+    "lessons": [
+     "c_psychopath_4",
+     "c_psychopath_9",
+     "c_psychopath_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "خواب-بیداری",
+    "status": "covered",
+    "mentions": 287,
+    "lessons": [
+     "c_psychopath_9",
+     "c_psychopath_6",
+     "c_psychopath_5",
+     "c_psychopath_11",
+     "c_psychopath_10"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_9"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "جنسی/ملال جنسیتی/پارافیلیا",
+    "status": "covered",
+    "mentions": 97,
+    "lessons": [
+     "c_psychopath_9",
+     "c_psychopath_12",
+     "c_psychopath_1",
+     "c_psychopath_4",
+     "c_psychopath_2"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_9"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۱ اخلالگر/کنترل تکانه/سلوک",
+    "status": "covered",
+    "mentions": 72,
+    "lessons": [
+     "c_psychopath_4",
+     "c_psychopath_8",
+     "c_psychopath_5",
+     "c_psychopath_9",
+     "c_psychopath_6"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_4"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۲ مواد",
+    "status": "covered",
+    "mentions": 170,
+    "lessons": [
+     "c_psychopath_11",
+     "c_psychopath_7",
+     "c_psychopath_9",
+     "c_psychopath_1",
+     "c_psychopath_4"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_11",
+     "c_psychopath_7"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۳ عصبی-شناختی (آلزایمر/زوال)",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "c_psychopath_9",
+     "c_psychopath_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۴ شخصیت",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "c_psychopath_10",
+     "c_psychopath_11",
+     "c_psychopath_8",
+     "c_psychopath_1",
+     "c_psychopath_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_11",
+     "c_psychopath_8"
+    ]
+   },
+   {
+    "ref": "OFF halgin TOC (9th ed.)",
+    "topic": "فصل ۱۵ اخلاقی-قانونی",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "c_psychopath_12",
+     "c_psychopath_8"
+    ],
+    "in_title_or_heading": [
+     "c_psychopath_12"
+    ]
+   }
+  ],
+  "c_principles": [
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "تعاریف راهنمایی و مشاوره",
+    "status": "covered",
+    "mentions": 129,
+    "lessons": [
+     "c_principles_8",
+     "c_principles_1",
+     "c_principles_10",
+     "c_principles_6",
+     "c_principles_9"
+    ],
+    "in_title_or_heading": [
+     "c_principles_1",
+     "c_principles_10",
+     "c_principles_6",
+     "c_principles_7",
+     "c_principles_8"
+    ]
+   },
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "تاریخچه راهنمایی (پارسونز، ایران)",
+    "status": "covered",
+    "mentions": 28,
+    "lessons": [
+     "c_principles_1",
+     "c_principles_5"
+    ],
+    "in_title_or_heading": [
+     "c_principles_5"
+    ]
+   },
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "اصول راهنمایی",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "c_principles_1"
+    ],
+    "in_title_or_heading": [
+     "c_principles_1"
+    ]
+   },
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "انواع راهنمایی (تحصیلی/شغلی/خانوادگی)",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "c_principles_1",
+     "c_principles_5",
+     "c_principles_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "خدمات راهنمایی",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "c_principles_10",
+     "c_principles_1",
+     "c_principles_6",
+     "c_principles_11"
+    ],
+    "in_title_or_heading": [
+     "c_principles_1"
+    ]
+   },
+   {
+    "ref": "OFF shafi_moghadamat TOC",
+    "topic": "نقش مدیر/معلم/مشاور مدرسه",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "c_principles_10",
+     "c_principles_6"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF shafi_ravesh",
+    "topic": "مصاحبه بالینی و ۴۴ فن",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "c_principles_9",
+     "c_principles_12",
+     "c_principles_11"
+    ],
+    "in_title_or_heading": [
+     "c_principles_12",
+     "c_principles_9"
+    ]
+   },
+   {
+    "ref": "OFF shafi_ravesh",
+    "topic": "بازی‌درمانی",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "c_principles_9",
+     "c_principles_11"
+    ],
+    "in_title_or_heading": [
+     "c_principles_11",
+     "c_principles_9"
+    ]
+   },
+   {
+    "ref": "OFF shafi_ravesh",
+    "topic": "مشاوره سوگ",
+    "status": "covered",
+    "mentions": 125,
+    "lessons": [
+     "c_principles_11",
+     "c_principles_9",
+     "c_principles_13",
+     "c_principles_1",
+     "c_principles_3"
+    ],
+    "in_title_or_heading": [
+     "c_principles_11",
+     "c_principles_9"
+    ]
+   },
+   {
+    "ref": "OFF maharat",
+    "topic": "مهارت‌های پایه (انعکاس، خلاصه، سؤال باز)",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "c_principles_9",
+     "c_principles_12",
+     "c_principles_13",
+     "c_principles_11",
+     "c_principles_2"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF maharat",
+    "topic": "مهارت‌های پیشرفته (تقابل، تفسیر، خودافشایی)",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "c_principles_2",
+     "c_principles_3",
+     "c_principles_12",
+     "c_principles_9",
+     "c_principles_13"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF nezam_moshavere",
+    "topic": "نظام جامع راهنمایی و مشاوره",
+    "status": "covered",
+    "mentions": 46,
+    "lessons": [
+     "c_principles_6",
+     "c_principles_10",
+     "c_principles_1",
+     "c_principles_5",
+     "c_principles_7"
+    ],
+    "in_title_or_heading": [
+     "c_principles_1",
+     "c_principles_10",
+     "c_principles_6"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat",
+    "topic": "نماد",
+    "status": "covered",
+    "mentions": 78,
+    "lessons": [
+     "c_principles_7",
+     "c_principles_6",
+     "c_principles_12",
+     "c_principles_10",
+     "c_principles_9"
+    ],
+    "in_title_or_heading": [
+     "c_principles_7"
+    ]
+   },
+   {
+    "ref": "OFF hemayat (in c_principles bookIds)",
+    "topic": "قانون حمایت از اطفال و نوجوانان",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "c_principles_4",
+     "c_principles_7"
+    ],
+    "in_title_or_heading": [
+     "c_principles_4"
+    ]
+   },
+   {
+    "ref": "OFF pishgiri (in c_principles bookIds)",
+    "topic": "پیشگیری اولیه از اعتیاد (کتاب معلم ۵۳/۸)",
+    "status": "partial",
+    "mentions": 2,
+    "lessons": [
+     "c_principles_3",
+     "c_principles_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF ramzgosha (in c_principles bookIds)",
+    "topic": "رمزگشایی از دنیای نوجوانی",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "syllabus",
+    "topic": "مشاوره گروهی",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "c_principles_9",
+     "c_principles_3"
+    ],
+    "in_title_or_heading": [
+     "c_principles_3"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "نظریه‌های انتخاب شغل (هالند، سوپر، گینزبرگ)",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "c_principles_5"
+    ],
+    "in_title_or_heading": [
+     "c_principles_5"
+    ]
+   },
+   {
+    "ref": "syllabus",
+    "topic": "مشاوره اسلامی",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "c_principles_8",
+     "c_principles_10",
+     "c_principles_6",
+     "c_principles_7"
+    ],
+    "in_title_or_heading": [
+     "c_principles_8"
+    ]
+   }
+  ],
+  "c_theory": [
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱ مقدمه",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "c_theory_11",
+     "c_theory_9",
+     "c_theory_12"
+    ],
+    "in_title_or_heading": [
+     "c_theory_11",
+     "c_theory_12"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۲ مشاور به‌عنوان فرد",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "c_theory_10"
+    ],
+    "in_title_or_heading": [
+     "c_theory_10"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۳ اخلاق",
+    "status": "covered",
+    "mentions": 82,
+    "lessons": [
+     "c_theory_10",
+     "c_theory_1",
+     "c_theory_12",
+     "c_theory_5",
+     "c_theory_11"
+    ],
+    "in_title_or_heading": [
+     "c_theory_10"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۴ روانکاوی",
+    "status": "covered",
+    "mentions": 62,
+    "lessons": [
+     "c_theory_1",
+     "c_theory_3",
+     "c_theory_2",
+     "c_theory_4",
+     "c_theory_7"
+    ],
+    "in_title_or_heading": [
+     "c_theory_1",
+     "c_theory_3",
+     "c_theory_4"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۵ آدلری",
+    "status": "covered",
+    "mentions": 176,
+    "lessons": [
+     "c_theory_2",
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_3",
+     "c_theory_7"
+    ],
+    "in_title_or_heading": [
+     "c_theory_2"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۶ وجودی",
+    "status": "covered",
+    "mentions": 135,
+    "lessons": [
+     "c_theory_3",
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_4",
+     "c_theory_9"
+    ],
+    "in_title_or_heading": [
+     "c_theory_3"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۷ شخص‌محور",
+    "status": "covered",
+    "mentions": 77,
+    "lessons": [
+     "c_theory_3",
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_4",
+     "c_theory_7"
+    ],
+    "in_title_or_heading": [
+     "c_theory_3",
+     "c_theory_4"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۸ گشتالت",
+    "status": "covered",
+    "mentions": 109,
+    "lessons": [
+     "c_theory_4",
+     "c_theory_11",
+     "c_theory_9",
+     "c_theory_12",
+     "c_theory_3"
+    ],
+    "in_title_or_heading": [
+     "c_theory_4"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۹ رفتاری",
+    "status": "covered",
+    "mentions": 75,
+    "lessons": [
+     "c_theory_5",
+     "c_theory_12",
+     "c_theory_11",
+     "c_theory_8",
+     "c_theory_9"
+    ],
+    "in_title_or_heading": [
+     "c_theory_3",
+     "c_theory_5",
+     "c_theory_8"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۰ شناختی-رفتاری (الیس، بک، مایکنبام)",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "c_theory_6",
+     "c_theory_11",
+     "c_theory_5",
+     "c_theory_8"
+    ],
+    "in_title_or_heading": [
+     "c_theory_6"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۱ انتخاب/واقعیت‌درمانی",
+    "status": "covered",
+    "mentions": 59,
+    "lessons": [
+     "c_theory_7",
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_9"
+    ],
+    "in_title_or_heading": [
+     "c_theory_7"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۲ فمینیستی",
+    "status": "covered",
+    "mentions": 57,
+    "lessons": [
+     "c_theory_8",
+     "c_theory_12",
+     "c_theory_11"
+    ],
+    "in_title_or_heading": [
+     "c_theory_8"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۳ پست‌مدرن (راه‌حل‌محور، روایتی)",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "c_theory_7",
+     "c_theory_11",
+     "c_theory_6"
+    ],
+    "in_title_or_heading": [
+     "c_theory_7"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۴ خانواده (بوئن، ساتیر، مینوچین)",
+    "status": "covered",
+    "mentions": 38,
+    "lessons": [
+     "c_theory_7",
+     "c_theory_10",
+     "c_theory_11"
+    ],
+    "in_title_or_heading": [
+     "c_theory_10",
+     "c_theory_7"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۵ یکپارچه",
+    "status": "covered",
+    "mentions": 113,
+    "lessons": [
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_9",
+     "c_theory_4",
+     "c_theory_1"
+    ],
+    "in_title_or_heading": [
+     "c_theory_11",
+     "c_theory_12",
+     "c_theory_9"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "فصل ۱۶ مورد استن",
+    "status": "covered",
+    "mentions": 164,
+    "lessons": [
+     "c_theory_11",
+     "c_theory_6",
+     "c_theory_3",
+     "c_theory_9",
+     "c_theory_1"
+    ],
+    "in_title_or_heading": [
+     "c_theory_11"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "روان‌پویشی معاصر (روابط شیء، کوهات، یونگ)",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "c_theory_10",
+     "c_theory_1",
+     "c_theory_2"
+    ],
+    "in_title_or_heading": [
+     "c_theory_10"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "مصاحبه انگیزشی",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "c_theory_3",
+     "c_theory_9",
+     "c_theory_5"
+    ],
+    "in_title_or_heading": [
+     "c_theory_3"
+    ]
+   },
+   {
+    "ref": "OFF corey TOC (16 ch.)",
+    "topic": "ACT/DBT/MBCT",
+    "status": "covered",
+    "mentions": 131,
+    "lessons": [
+     "c_theory_8",
+     "c_theory_9",
+     "c_theory_5",
+     "c_theory_12"
+    ],
+    "in_title_or_heading": [
+     "c_theory_8"
+    ]
+   }
+  ],
+  "c_psychometric": [
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "تاریخچه (گالتون، بینه، کتل)",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "c_psychometric_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "کاربرد آزمون‌ها (فصل ۳)",
+    "status": "covered",
+    "mentions": 82,
+    "lessons": [
+     "c_psychometric_11",
+     "c_psychometric_9",
+     "c_psychometric_5",
+     "c_psychometric_7",
+     "c_psychometric_8"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_10",
+     "c_psychometric_11",
+     "c_psychometric_5",
+     "c_psychometric_9"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "طبقه‌بندی آزمون‌ها (فصل ۴)",
+    "status": "covered",
+    "mentions": 46,
+    "lessons": [
+     "c_psychometric_11",
+     "c_psychometric_5",
+     "c_psychometric_1",
+     "c_psychometric_3",
+     "c_psychometric_8"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_11",
+     "c_psychometric_3",
+     "c_psychometric_5"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "آزمون‌سازی/مراحل ساخت",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "c_psychometric_11",
+     "c_psychometric_8",
+     "c_psychometric_12",
+     "c_psychometric_2",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_12",
+     "c_psychometric_8"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "روش‌های آماری (فصل ۷)",
+    "status": "covered",
+    "mentions": 78,
+    "lessons": [
+     "c_psychometric_12",
+     "c_psychometric_2",
+     "c_psychometric_9",
+     "c_psychometric_8",
+     "c_psychometric_1"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_12"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "اجرا و نمره‌گذاری (فصل ۱۱)",
+    "status": "covered",
+    "mentions": 103,
+    "lessons": [
+     "c_psychometric_5",
+     "c_psychometric_8",
+     "c_psychometric_12",
+     "c_psychometric_6",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_10",
+     "c_psychometric_12",
+     "c_psychometric_8"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "پایایی",
+    "status": "covered",
+    "mentions": 206,
+    "lessons": [
+     "c_psychometric_2",
+     "c_psychometric_9",
+     "c_psychometric_8",
+     "c_psychometric_7",
+     "c_psychometric_12"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_10",
+     "c_psychometric_2",
+     "c_psychometric_8",
+     "c_psychometric_9"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "روایی",
+    "status": "covered",
+    "mentions": 162,
+    "lessons": [
+     "c_psychometric_2",
+     "c_psychometric_12",
+     "c_psychometric_9",
+     "c_psychometric_4",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_10",
+     "c_psychometric_2",
+     "c_psychometric_9"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "هنجار",
+    "status": "covered",
+    "mentions": 148,
+    "lessons": [
+     "c_psychometric_7",
+     "c_psychometric_8",
+     "c_psychometric_2",
+     "c_psychometric_11",
+     "c_psychometric_1"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_1",
+     "c_psychometric_2",
+     "c_psychometric_7",
+     "c_psychometric_9"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "وکسلر",
+    "status": "covered",
+    "mentions": 65,
+    "lessons": [
+     "c_psychometric_3",
+     "c_psychometric_1",
+     "c_psychometric_2",
+     "c_psychometric_7",
+     "c_psychometric_9"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_3"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "استنفورد-بینه",
+    "status": "covered",
+    "mentions": 88,
+    "lessons": [
+     "c_psychometric_3",
+     "c_psychometric_1",
+     "c_psychometric_7",
+     "c_psychometric_9",
+     "c_psychometric_11"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_3"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "ریون",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "c_psychometric_3",
+     "c_psychometric_11",
+     "c_psychometric_7",
+     "c_psychometric_1"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_3"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "آدمک گودیناف",
+    "status": "covered",
+    "mentions": 39,
+    "lessons": [
+     "c_psychometric_5",
+     "c_psychometric_3"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "بندر-گشتالت",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "c_psychometric_5"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "MMPI",
+    "status": "covered",
+    "mentions": 57,
+    "lessons": [
+     "c_psychometric_4",
+     "c_psychometric_11",
+     "c_psychometric_7",
+     "c_psychometric_5"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "16PF کتل",
+    "status": "covered",
+    "mentions": 55,
+    "lessons": [
+     "c_psychometric_4",
+     "c_psychometric_3",
+     "c_psychometric_1",
+     "c_psychometric_11",
+     "c_psychometric_12"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "آیزنک (EPQ)",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "c_psychometric_4",
+     "c_psychometric_11"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "NEO",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "c_psychometric_4",
+     "c_psychometric_7",
+     "c_psychometric_11",
+     "c_psychometric_12",
+     "c_psychometric_5"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "MBTI",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "c_psychometric_4"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "رورشاخ",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "c_psychometric_5",
+     "c_psychometric_11",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_5"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "TAT/CAT",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "c_psychometric_5",
+     "c_psychometric_11",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_5"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "تکمیل جمله",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "c_psychometric_11",
+     "c_psychometric_10"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "علاقه شغلی (استرانگ، کودر، هالند)",
+    "status": "covered",
+    "mentions": 43,
+    "lessons": [
+     "c_psychometric_6",
+     "c_psychometric_2",
+     "c_psychometric_8",
+     "c_psychometric_9",
+     "c_psychometric_4"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_6"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "استعداد (DAT/GATB)",
+    "status": "covered",
+    "mentions": 40,
+    "lessons": [
+     "c_psychometric_6",
+     "c_psychometric_11"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "افسردگی بک",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "c_psychometric_4",
+     "c_psychometric_8",
+     "c_psychometric_5",
+     "c_psychometric_6",
+     "c_psychometric_12"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_4"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "IRT",
+    "status": "covered",
+    "mentions": 55,
+    "lessons": [
+     "c_psychometric_9",
+     "c_psychometric_11",
+     "c_psychometric_8",
+     "c_psychometric_7"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_9"
+    ]
+   },
+   {
+    "ref": "OFF karami TOC + syllabus",
+    "topic": "سنجش نگرش (لیکرت/ترستون)",
+    "status": "covered",
+    "mentions": 54,
+    "lessons": [
+     "c_psychometric_10",
+     "c_psychometric_2",
+     "c_psychometric_8",
+     "c_psychometric_4",
+     "c_psychometric_6"
+    ],
+    "in_title_or_heading": [
+     "c_psychometric_10"
+    ]
+   }
+  ],
+  "t_goals": [
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "راه رشد جلد ۱",
+    "status": "covered",
+    "mentions": 41,
+    "lessons": [
+     "t_goals_1",
+     "t_goals_11",
+     "t_goals_9",
+     "t_goals_3",
+     "t_goals_10"
+    ],
+    "in_title_or_heading": [
+     "t_goals_1",
+     "t_goals_10",
+     "t_goals_11",
+     "t_goals_12",
+     "t_goals_3"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "فطرت",
+    "status": "covered",
+    "mentions": 117,
+    "lessons": [
+     "t_goals_9",
+     "t_goals_1",
+     "t_goals_10",
+     "t_goals_3",
+     "t_goals_7"
+    ],
+    "in_title_or_heading": [
+     "t_goals_9"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "مراحل سه‌گانه تربیت (۷ سال)",
+    "status": "covered",
+    "mentions": 54,
+    "lessons": [
+     "t_goals_10",
+     "t_goals_3",
+     "t_goals_4",
+     "t_goals_8"
+    ],
+    "in_title_or_heading": [
+     "t_goals_10",
+     "t_goals_3"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "ویژگی‌های مربی",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "t_goals_10"
+    ],
+    "in_title_or_heading": [
+     "t_goals_10"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "نقش والدین",
+    "status": "covered",
+    "mentions": 88,
+    "lessons": [
+     "t_goals_12",
+     "t_goals_6",
+     "t_goals_10",
+     "t_goals_11",
+     "t_goals_9"
+    ],
+    "in_title_or_heading": [
+     "t_goals_10",
+     "t_goals_6"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "تشویق و تنبیه",
+    "status": "covered",
+    "mentions": 121,
+    "lessons": [
+     "t_goals_11",
+     "t_goals_5",
+     "t_goals_4",
+     "t_goals_15",
+     "t_goals_14"
+    ],
+    "in_title_or_heading": [
+     "t_goals_11",
+     "t_goals_5"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "الگو",
+    "status": "covered",
+    "mentions": 145,
+    "lessons": [
+     "t_goals_4",
+     "t_goals_14",
+     "t_goals_11",
+     "t_goals_3",
+     "t_goals_6"
+    ],
+    "in_title_or_heading": [
+     "t_goals_11",
+     "t_goals_14",
+     "t_goals_4",
+     "t_goals_6",
+     "t_goals_7"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "قصه",
+    "status": "covered",
+    "mentions": 28,
+    "lessons": [
+     "t_goals_11",
+     "t_goals_4",
+     "t_goals_12",
+     "t_goals_1",
+     "t_goals_9"
+    ],
+    "in_title_or_heading": [
+     "t_goals_11"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "انتقال معارف دینی",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "t_goals_12"
+    ],
+    "in_title_or_heading": [
+     "t_goals_12"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "شیوه‌های آسیب‌زا",
+    "status": "covered",
+    "mentions": 13,
+    "lessons": [
+     "t_goals_12",
+     "t_goals_9"
+    ],
+    "in_title_or_heading": [
+     "t_goals_12"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "اصول تربیت اسلامی (باقری)",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "t_goals_8"
+    ],
+    "in_title_or_heading": [
+     "t_goals_8"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "مقدمات راهنمایی و مشاوره",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "t_goals_13",
+     "t_goals_14"
+    ],
+    "in_title_or_heading": [
+     "t_goals_13",
+     "t_goals_14"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "تاریخچه راهنمایی",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "t_goals_13"
+    ],
+    "in_title_or_heading": [
+     "t_goals_13"
+    ]
+   },
+   {
+    "ref": "OFF rah_roshd (4 vols) + shafi_moghadamat",
+    "topic": "فنون راهنمایی",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "t_goals_14",
+     "t_goals_13",
+     "t_goals_15"
+    ],
+    "in_title_or_heading": [
+     "t_goals_14",
+     "t_goals_15"
+    ]
+   }
+  ],
+  "t_role": [
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "رمزگشایی از دنیای نوجوانی",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "t_role_10",
+     "t_role_6",
+     "t_role_5"
+    ],
+    "in_title_or_heading": [
+     "t_role_10"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "نیازهای نوجوان",
+    "status": "covered",
+    "mentions": 69,
+    "lessons": [
+     "t_role_10",
+     "t_role_4",
+     "t_role_12",
+     "t_role_5",
+     "t_role_6"
+    ],
+    "in_title_or_heading": [
+     "t_role_10",
+     "t_role_6"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "هویت",
+    "status": "covered",
+    "mentions": 116,
+    "lessons": [
+     "t_role_10",
+     "t_role_6",
+     "t_role_9",
+     "t_role_11",
+     "t_role_12"
+    ],
+    "in_title_or_heading": [
+     "t_role_6"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "تفکر و پژوهش",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "t_role_11",
+     "t_role_8",
+     "t_role_7"
+    ],
+    "in_title_or_heading": [
+     "t_role_11",
+     "t_role_8"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "آداب و مهارت‌های زندگی",
+    "status": "covered",
+    "mentions": 163,
+    "lessons": [
+     "t_role_12",
+     "t_role_7",
+     "t_role_9",
+     "t_role_11",
+     "t_role_8"
+    ],
+    "in_title_or_heading": [
+     "t_role_12",
+     "t_role_7",
+     "t_role_9"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "صلاحیت‌های معلم تفکر",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "t_role_8",
+     "t_role_11",
+     "t_role_7"
+    ],
+    "in_title_or_heading": [
+     "t_role_11"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "اجتماع پژوهشی (فبک)",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "t_role_11"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "ارزشیابی تفکر و سبک زندگی",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "t_role_12",
+     "t_role_8",
+     "t_role_11",
+     "t_role_9",
+     "t_role_7"
+    ],
+    "in_title_or_heading": [
+     "t_role_11",
+     "t_role_12",
+     "t_role_8",
+     "t_role_9"
+    ]
+   },
+   {
+    "ref": "OFF ramzgosha + sabk (≤ p.205)",
+    "topic": "آیین‌نامه اجرایی مدارس/مربی",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "t_role_1",
+     "t_role_2"
+    ],
+    "in_title_or_heading": [
+     "t_role_1"
+    ]
+   }
+  ],
+  "t_care": [
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "نماد: آیین‌نامه ۱۴۰۳ (۳۱ ماده)",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "t_care_2",
+     "t_care_13",
+     "t_care_1"
+    ],
+    "in_title_or_heading": [
+     "t_care_13"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "نماد: سطوح خدمت",
+    "status": "covered",
+    "mentions": 16,
+    "lessons": [
+     "t_care_3",
+     "t_care_1",
+     "t_care_13",
+     "t_care_4",
+     "t_care_8"
+    ],
+    "in_title_or_heading": [
+     "t_care_1",
+     "t_care_3",
+     "t_care_8",
+     "t_care_9"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "حمایت از اطفال: وضعیت مخاطره‌آمیز",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "t_care_10",
+     "t_care_5",
+     "t_care_14",
+     "t_care_7",
+     "t_care_2"
+    ],
+    "in_title_or_heading": [
+     "t_care_10",
+     "t_care_14",
+     "t_care_5"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "حمایت از اطفال: جرائم و مجازات",
+    "status": "covered",
+    "mentions": 126,
+    "lessons": [
+     "t_care_6",
+     "t_care_14",
+     "t_care_5",
+     "t_care_7"
+    ],
+    "in_title_or_heading": [
+     "t_care_14",
+     "t_care_6"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "حمایت از اطفال: تکلیف گزارش",
+    "status": "covered",
+    "mentions": 151,
+    "lessons": [
+     "t_care_6",
+     "t_care_7",
+     "t_care_14",
+     "t_care_4",
+     "t_care_13"
+    ],
+    "in_title_or_heading": [
+     "t_care_14",
+     "t_care_4",
+     "t_care_6"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "حمایت از اطفال: ۵۱ ماده",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "t_care_14",
+     "t_care_5",
+     "t_care_1"
+    ],
+    "in_title_or_heading": [
+     "t_care_14"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "پیشگیری اولیه: اصول ۱۶گانه",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "t_care_9",
+     "t_care_11",
+     "t_care_12"
+    ],
+    "in_title_or_heading": [
+     "t_care_11",
+     "t_care_9"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "عوامل خطر و محافظ",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "t_care_1",
+     "t_care_10",
+     "t_care_9",
+     "t_care_8",
+     "t_care_3"
+    ],
+    "in_title_or_heading": [
+     "t_care_1",
+     "t_care_10"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "مهارت‌های خودمراقبتی",
+    "status": "covered",
+    "mentions": 34,
+    "lessons": [
+     "t_care_10",
+     "t_care_12",
+     "t_care_9",
+     "t_care_8",
+     "t_care_2"
+    ],
+    "in_title_or_heading": [
+     "t_care_12"
+    ]
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "کودک‌آزاری و نشانه‌ها",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "آسیب‌های فضای مجازی",
+    "status": "covered",
+    "mentions": 22,
+    "lessons": [
+     "t_care_4",
+     "t_care_13",
+     "t_care_1",
+     "t_care_6",
+     "t_care_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF moraghebat/hemayat/pishgiri",
+    "topic": "قلدری",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "t_care_12",
+     "t_care_1"
+    ],
+    "in_title_or_heading": [
+     "t_care_1"
+    ]
+   }
+  ],
+  "t_religion": [
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "دعوت به نماز فصل ۱",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "t_religion_9",
+     "t_religion_11"
+    ],
+    "in_title_or_heading": [
+     "t_religion_9"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۲ اصول",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "t_religion_10",
+     "t_religion_18",
+     "t_religion_9",
+     "t_religion_8",
+     "t_religion_17"
+    ],
+    "in_title_or_heading": [
+     "t_religion_10",
+     "t_religion_8"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۳ ویژگی دعوت‌کننده",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "t_religion_10",
+     "t_religion_9"
+    ],
+    "in_title_or_heading": [
+     "t_religion_10"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۴ علل سستی",
+    "status": "covered",
+    "mentions": 24,
+    "lessons": [
+     "t_religion_11"
+    ],
+    "in_title_or_heading": [
+     "t_religion_11"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۵ شیوه‌ها",
+    "status": "covered",
+    "mentions": 173,
+    "lessons": [
+     "t_religion_12",
+     "t_religion_9",
+     "t_religion_15",
+     "t_religion_13",
+     "t_religion_1"
+    ],
+    "in_title_or_heading": [
+     "t_religion_1",
+     "t_religion_10",
+     "t_religion_11",
+     "t_religion_12",
+     "t_religion_13"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۶ نهادها",
+    "status": "covered",
+    "mentions": 28,
+    "lessons": [
+     "t_religion_13",
+     "t_religion_9",
+     "t_religion_11",
+     "t_religion_16",
+     "t_religion_15"
+    ],
+    "in_title_or_heading": [
+     "t_religion_13"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "فصل ۷ آسیب‌ها و موانع",
+    "status": "covered",
+    "mentions": 17,
+    "lessons": [
+     "t_religion_9",
+     "t_religion_8",
+     "t_religion_19"
+    ],
+    "in_title_or_heading": [
+     "t_religion_13"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "وحی",
+    "status": "covered",
+    "mentions": 167,
+    "lessons": [
+     "t_religion_1",
+     "t_religion_17",
+     "t_religion_3",
+     "t_religion_16",
+     "t_religion_11"
+    ],
+    "in_title_or_heading": [
+     "t_religion_1",
+     "t_religion_16",
+     "t_religion_17"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "نزول",
+    "status": "covered",
+    "mentions": 198,
+    "lessons": [
+     "t_religion_17",
+     "t_religion_2",
+     "t_religion_14",
+     "t_religion_3",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_14",
+     "t_religion_17",
+     "t_religion_2"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "مکی و مدنی",
+    "status": "covered",
+    "mentions": 86,
+    "lessons": [
+     "t_religion_17",
+     "t_religion_2",
+     "t_religion_14",
+     "t_religion_16",
+     "t_religion_8"
+    ],
+    "in_title_or_heading": [
+     "t_religion_14",
+     "t_religion_17",
+     "t_religion_2"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "جمع و تدوین",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "t_religion_1",
+     "t_religion_17",
+     "t_religion_18",
+     "t_religion_4",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_3",
+     "t_religion_4"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "قرائات",
+    "status": "covered",
+    "mentions": 47,
+    "lessons": [
+     "t_religion_18",
+     "t_religion_4",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_18",
+     "t_religion_4"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "اعجاز",
+    "status": "covered",
+    "mentions": 88,
+    "lessons": [
+     "t_religion_5",
+     "t_religion_19",
+     "t_religion_1",
+     "t_religion_16",
+     "t_religion_17"
+    ],
+    "in_title_or_heading": [
+     "t_religion_19",
+     "t_religion_5"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "محکم و متشابه",
+    "status": "covered",
+    "mentions": 57,
+    "lessons": [
+     "t_religion_6",
+     "t_religion_18",
+     "t_religion_1",
+     "t_religion_14",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_18",
+     "t_religion_6"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "ناسخ و منسوخ",
+    "status": "covered",
+    "mentions": 24,
+    "lessons": [
+     "t_religion_6",
+     "t_religion_17",
+     "t_religion_14",
+     "t_religion_18",
+     "t_religion_7"
+    ],
+    "in_title_or_heading": [
+     "t_religion_6"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "تفسیر و روش‌ها",
+    "status": "covered",
+    "mentions": 119,
+    "lessons": [
+     "t_religion_14",
+     "t_religion_1",
+     "t_religion_7",
+     "t_religion_18",
+     "t_religion_17"
+    ],
+    "in_title_or_heading": [
+     "t_religion_1",
+     "t_religion_14",
+     "t_religion_6",
+     "t_religion_7"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "اسباب نزول",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "t_religion_14",
+     "t_religion_2",
+     "t_religion_17",
+     "t_religion_7",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_14",
+     "t_religion_17",
+     "t_religion_2"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "تحریف‌ناپذیری",
+    "status": "covered",
+    "mentions": 89,
+    "lessons": [
+     "t_religion_19",
+     "t_religion_3",
+     "t_religion_1",
+     "t_religion_16",
+     "t_religion_11"
+    ],
+    "in_title_or_heading": [
+     "t_religion_19",
+     "t_religion_3"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "حروف مقطعه",
+    "status": "covered",
+    "mentions": 35,
+    "lessons": [
+     "t_religion_18",
+     "t_religion_6",
+     "t_religion_17",
+     "t_religion_16"
+    ],
+    "in_title_or_heading": [
+     "t_religion_18",
+     "t_religion_6"
+    ]
+   },
+   {
+    "ref": "OFF davat_namaz + olum_qurani TOC",
+    "topic": "امثال و قصص",
+    "status": "covered",
+    "mentions": 43,
+    "lessons": [
+     "t_religion_19",
+     "t_religion_7",
+     "t_religion_10",
+     "t_religion_1",
+     "t_religion_14"
+    ],
+    "in_title_or_heading": [
+     "t_religion_19",
+     "t_religion_7"
+    ]
+   }
+  ],
+  "d_defa_1": [
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "امنیت و تهدید (سخت/نیمه‌سخت/نرم)",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "d_defa_1_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "جنگ نرم",
+    "status": "covered",
+    "mentions": 4,
+    "lessons": [
+     "d_defa_1_1",
+     "d_defa_1_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "بسیج",
+    "status": "covered",
+    "mentions": 169,
+    "lessons": [
+     "d_defa_1_4",
+     "d_defa_1_1",
+     "d_defa_1_x1",
+     "d_defa_1_3",
+     "d_defa_1_2"
+    ],
+    "in_title_or_heading": [
+     "d_defa_1_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "پدافند غیرعامل",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "d_defa_1_x1",
+     "d_defa_1_1",
+     "d_defa_1_4"
+    ],
+    "in_title_or_heading": [
+     "d_defa_1_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "نیروهای مسلح",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "d_defa_1_1",
+     "d_defa_1_4",
+     "d_defa_1_2"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "آشنایی با سلاح (کلاشینکف)",
+    "status": "covered",
+    "mentions": 29,
+    "lessons": [
+     "d_defa_1_2",
+     "d_defa_1_1",
+     "d_defa_1_x1",
+     "d_defa_1_4"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "نقشه‌خوانی و جهت‌یابی",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "امداد و کمک‌های اولیه (خونریزی، شکستگی، احیا)",
+    "status": "partial",
+    "mentions": 2,
+    "lessons": [
+     "d_defa_1_2"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "ایمنی و زلزله",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "d_defa_1_x1",
+     "d_defa_1_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "آتش‌سوزی و آتش‌نشانی",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "d_defa_1_x1",
+     "d_defa_1_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "حملات شیمیایی/میکروبی/هسته‌ای",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "مین و مهمات عمل‌نکرده",
+    "status": "covered",
+    "mentions": 9,
+    "lessons": [
+     "d_defa_1_1",
+     "d_defa_1_2",
+     "d_defa_1_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "دفاع مقدس",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "d_defa_1_4",
+     "d_defa_1_1",
+     "d_defa_1_x1",
+     "d_defa_1_2"
+    ],
+    "in_title_or_heading": [
+     "d_defa_1_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "احکام دفاع/جهاد",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "d_defa_1_3",
+     "d_defa_1_4",
+     "d_defa_1_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "مقاومت و محور مقاومت",
+    "status": "covered",
+    "mentions": 32,
+    "lessons": [
+     "d_defa_1_4",
+     "d_defa_1_1",
+     "d_defa_1_3",
+     "d_defa_1_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "سربازی/خدمت وظیفه",
+    "status": "partial",
+    "mentions": 2,
+    "lessons": [
+     "d_defa_1_1"
+    ],
+    "in_title_or_heading": []
+   }
+  ],
+  "d_defa_2": [
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "امنیت و تهدید (سخت/نیمه‌سخت/نرم)",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "جنگ نرم",
+    "status": "covered",
+    "mentions": 56,
+    "lessons": [
+     "d_defa_2_2"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_2"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "بسیج",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "d_defa_2_x1",
+     "d_defa_2_1",
+     "d_defa_2_2"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "پدافند غیرعامل",
+    "status": "covered",
+    "mentions": 50,
+    "lessons": [
+     "d_defa_2_3",
+     "d_defa_2_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_3"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "نیروهای مسلح",
+    "status": "covered",
+    "mentions": 43,
+    "lessons": [
+     "d_defa_2_1",
+     "d_defa_2_x1",
+     "d_defa_2_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_1",
+     "d_defa_2_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "آشنایی با سلاح (کلاشینکف)",
+    "status": "covered",
+    "mentions": 74,
+    "lessons": [
+     "d_defa_2_1",
+     "d_defa_2_3",
+     "d_defa_2_2",
+     "d_defa_2_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_1",
+     "d_defa_2_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "نقشه‌خوانی و جهت‌یابی",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "امداد و کمک‌های اولیه (خونریزی، شکستگی، احیا)",
+    "status": "covered",
+    "mentions": 34,
+    "lessons": [
+     "d_defa_2_4"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "ایمنی و زلزله",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "d_defa_2_4",
+     "d_defa_2_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "آتش‌سوزی و آتش‌نشانی",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "d_defa_2_4"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "حملات شیمیایی/میکروبی/هسته‌ای",
+    "status": "covered",
+    "mentions": 23,
+    "lessons": [
+     "d_defa_2_x1",
+     "d_defa_2_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "مین و مهمات عمل‌نکرده",
+    "status": "partial",
+    "mentions": 2,
+    "lessons": [
+     "d_defa_2_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "دفاع مقدس",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "d_defa_2_x1",
+     "d_defa_2_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "احکام دفاع/جهاد",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "d_defa_2_1",
+     "d_defa_2_3",
+     "d_defa_2_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "مقاومت و محور مقاومت",
+    "status": "covered",
+    "mentions": 12,
+    "lessons": [
+     "d_defa_2_3",
+     "d_defa_2_2",
+     "d_defa_2_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_amadegi grade 9 & 10 TOC (general knowledge)",
+    "topic": "سربازی/خدمت وظیفه",
+    "status": "covered",
+    "mentions": 19,
+    "lessons": [
+     "d_defa_2_1",
+     "d_defa_2_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_2_1",
+     "d_defa_2_x1"
+    ]
+   }
+  ],
+  "d_defa_3": [
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "ریشه‌های جنگ و قرارداد ۱۹۷۵ الجزایر",
+    "status": "covered",
+    "mentions": 11,
+    "lessons": [
+     "d_defa_3_1",
+     "d_defa_3_4",
+     "d_defa_3_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "آغاز جنگ ۳۱ شهریور ۱۳۵۹",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "d_defa_3_1",
+     "d_defa_3_2",
+     "d_defa_3_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "فتح خرمشهر",
+    "status": "covered",
+    "mentions": 99,
+    "lessons": [
+     "d_defa_3_1",
+     "d_defa_3_2",
+     "d_defa_3_x1",
+     "d_defa_3_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_3_1",
+     "d_defa_3_2"
+    ]
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "عملیات‌های بزرگ (والفجر ۸، کربلای ۵، خیبر، بدر)",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "d_defa_3_2",
+     "d_defa_3_3",
+     "d_defa_3_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "قطعنامه ۵۹۸",
+    "status": "covered",
+    "mentions": 31,
+    "lessons": [
+     "d_defa_3_2",
+     "d_defa_3_1",
+     "d_defa_3_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_3_2"
+    ]
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "مرصاد",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "d_defa_3_2",
+     "d_defa_3_x1",
+     "d_defa_3_3"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "جنگ شهرها/شیمیایی (حلبچه، سردشت)",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "d_defa_3_x1",
+     "d_defa_3_2"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "آزادگان/اسرا",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "d_defa_3_2",
+     "d_defa_3_x1",
+     "d_defa_3_1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "ادبیات و هنر دفاع مقدس",
+    "status": "missing",
+    "mentions": 0,
+    "lessons": [],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "دستاوردها و پیامدهای جنگ",
+    "status": "covered",
+    "mentions": 18,
+    "lessons": [
+     "d_defa_3_1",
+     "d_defa_3_x1",
+     "d_defa_3_2",
+     "d_defa_3_5",
+     "d_defa_3_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_3_1",
+     "d_defa_3_2",
+     "d_defa_3_5"
+    ]
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "سیرت و صورت انقلاب",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "d_defa_3_4"
+    ],
+    "in_title_or_heading": [
+     "d_defa_3_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_defa_moghaddas/dh_sirat/soud40",
+    "topic": "صعود چهل‌ساله",
+    "status": "covered",
+    "mentions": 3,
+    "lessons": [
+     "d_defa_3_5"
+    ],
+    "in_title_or_heading": [
+     "d_defa_3_5"
+    ]
+   }
+  ],
+  "d_defa_4": [
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "پیامبر و تشکیل حکومت",
+    "status": "covered",
+    "mentions": 88,
+    "lessons": [
+     "d_defa_4_1",
+     "d_defa_4_2",
+     "d_defa_4_3",
+     "d_defa_4_4",
+     "d_defa_4_5"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_1"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امیرالمؤمنین",
+    "status": "covered",
+    "mentions": 67,
+    "lessons": [
+     "d_defa_4_2",
+     "d_defa_4_4",
+     "d_defa_4_1",
+     "d_defa_4_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_2",
+     "d_defa_4_x1"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "حضرت زهرا",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "d_defa_4_2",
+     "d_defa_4_1",
+     "d_defa_4_x1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_2"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "صلح امام حسن",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "d_defa_4_2",
+     "d_defa_4_x1",
+     "d_defa_4_1",
+     "d_defa_4_4",
+     "d_defa_4_5"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_2"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "قیام امام حسین",
+    "status": "covered",
+    "mentions": 52,
+    "lessons": [
+     "d_defa_4_3",
+     "d_defa_4_x1",
+     "d_defa_4_1",
+     "d_defa_4_2",
+     "d_defa_4_4"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_3"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام سجاد",
+    "status": "covered",
+    "mentions": 75,
+    "lessons": [
+     "d_defa_4_3",
+     "d_defa_4_x1",
+     "d_defa_4_1",
+     "d_defa_4_5",
+     "d_defa_4_4"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_3"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام باقر",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "d_defa_4_4",
+     "d_defa_4_x1",
+     "d_defa_4_5",
+     "d_defa_4_1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام صادق",
+    "status": "covered",
+    "mentions": 85,
+    "lessons": [
+     "d_defa_4_4",
+     "d_defa_4_x1",
+     "d_defa_4_5",
+     "d_defa_4_1",
+     "d_defa_4_3"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_4"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام کاظم",
+    "status": "covered",
+    "mentions": 49,
+    "lessons": [
+     "d_defa_4_5",
+     "d_defa_4_x1",
+     "d_defa_4_4",
+     "d_defa_4_1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_5"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام رضا و ولایتعهدی",
+    "status": "covered",
+    "mentions": 21,
+    "lessons": [
+     "d_defa_4_5",
+     "d_defa_4_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام جواد",
+    "status": "covered",
+    "mentions": 26,
+    "lessons": [
+     "d_defa_4_5",
+     "d_defa_4_x1",
+     "d_defa_4_1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_5"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام هادی",
+    "status": "covered",
+    "mentions": 45,
+    "lessons": [
+     "d_defa_4_5",
+     "d_defa_4_x1",
+     "d_defa_4_1",
+     "d_defa_4_2"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_5"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "امام عسکری",
+    "status": "covered",
+    "mentions": 30,
+    "lessons": [
+     "d_defa_4_5",
+     "d_defa_4_x1",
+     "d_defa_4_1"
+    ],
+    "in_title_or_heading": [
+     "d_defa_4_5"
+    ]
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "تقیه",
+    "status": "covered",
+    "mentions": 37,
+    "lessons": [
+     "d_defa_4_4",
+     "d_defa_4_5",
+     "d_defa_4_x1"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "OFF dh_ensan250 (حلقه اول)",
+    "topic": "غیبت و غایت حرکت",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "d_defa_4_x1"
+    ],
+    "in_title_or_heading": []
+   }
+  ],
+  "p_quran": [
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه اول",
+    "status": "covered",
+    "mentions": 309,
+    "lessons": [
+     "p_quran_12",
+     "p_quran_8",
+     "p_quran_5",
+     "p_quran_2",
+     "p_quran_4"
+    ],
+    "in_title_or_heading": [
+     "p_quran_12",
+     "p_quran_3",
+     "p_quran_5",
+     "p_quran_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه دوم",
+    "status": "covered",
+    "mentions": 199,
+    "lessons": [
+     "p_quran_12",
+     "p_quran_5",
+     "p_quran_8",
+     "p_quran_9",
+     "p_quran_11"
+    ],
+    "in_title_or_heading": [
+     "p_quran_11",
+     "p_quran_13",
+     "p_quran_3",
+     "p_quran_5",
+     "p_quran_7"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه سوم",
+    "status": "covered",
+    "mentions": 292,
+    "lessons": [
+     "p_quran_13",
+     "p_quran_12",
+     "p_quran_9",
+     "p_quran_11",
+     "p_quran_5"
+    ],
+    "in_title_or_heading": [
+     "p_quran_11",
+     "p_quran_13",
+     "p_quran_3",
+     "p_quran_5",
+     "p_quran_9"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه چهارم",
+    "status": "covered",
+    "mentions": 170,
+    "lessons": [
+     "p_quran_12",
+     "p_quran_8",
+     "p_quran_10",
+     "p_quran_3",
+     "p_quran_5"
+    ],
+    "in_title_or_heading": [
+     "p_quran_12",
+     "p_quran_3",
+     "p_quran_5",
+     "p_quran_9"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه پنجم",
+    "status": "covered",
+    "mentions": 83,
+    "lessons": [
+     "p_quran_12",
+     "p_quran_11",
+     "p_quran_3",
+     "p_quran_8",
+     "p_quran_9"
+    ],
+    "in_title_or_heading": [
+     "p_quran_12",
+     "p_quran_3",
+     "p_quran_9"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه ششم",
+    "status": "covered",
+    "mentions": 222,
+    "lessons": [
+     "p_quran_13",
+     "p_quran_12",
+     "p_quran_11",
+     "p_quran_6",
+     "p_quran_8"
+    ],
+    "in_title_or_heading": [
+     "p_quran_11",
+     "p_quran_12",
+     "p_quran_13",
+     "p_quran_5",
+     "p_quran_6"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "روخوانی/روان‌خوانی",
+    "status": "covered",
+    "mentions": 72,
+    "lessons": [
+     "p_quran_2",
+     "p_quran_5",
+     "p_quran_12",
+     "p_quran_1",
+     "p_quran_10"
+    ],
+    "in_title_or_heading": [
+     "p_quran_10",
+     "p_quran_12",
+     "p_quran_2"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "هدیه‌های آسمان",
+    "status": "covered",
+    "mentions": 117,
+    "lessons": [
+     "p_quran_11",
+     "p_quran_13",
+     "p_quran_9",
+     "p_quran_6",
+     "p_quran_7"
+    ],
+    "in_title_or_heading": [
+     "p_quran_11",
+     "p_quran_13",
+     "p_quran_6",
+     "p_quran_7",
+     "p_quran_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "نهج‌القرآن",
+    "status": "covered",
+    "mentions": 35,
+    "lessons": [
+     "p_quran_2",
+     "p_quran_12",
+     "p_quran_3",
+     "p_quran_10",
+     "p_quran_4"
+    ],
+    "in_title_or_heading": [
+     "p_quran_12",
+     "p_quran_2",
+     "p_quran_3",
+     "p_quran_5"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ارزشیابی",
+    "status": "covered",
+    "mentions": 112,
+    "lessons": [
+     "p_quran_9",
+     "p_quran_5",
+     "p_quran_6",
+     "p_quran_11",
+     "p_quran_13"
+    ],
+    "in_title_or_heading": [
+     "p_quran_11",
+     "p_quran_12",
+     "p_quran_5",
+     "p_quran_6",
+     "p_quran_7"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "حفظ",
+    "status": "covered",
+    "mentions": 101,
+    "lessons": [
+     "p_quran_4",
+     "p_quran_12",
+     "p_quran_5",
+     "p_quran_1",
+     "p_quran_2"
+    ],
+    "in_title_or_heading": [
+     "p_quran_4"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "علائم وقف",
+    "status": "covered",
+    "mentions": 133,
+    "lessons": [
+     "p_quran_3",
+     "p_quran_8",
+     "p_quran_12",
+     "p_quran_5",
+     "p_quran_2"
+    ],
+    "in_title_or_heading": [
+     "p_quran_3",
+     "p_quran_8"
+    ]
+   }
+  ],
+  "p_math": [
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه اول",
+    "status": "covered",
+    "mentions": 202,
+    "lessons": [
+     "p_math_12",
+     "p_math_5",
+     "p_math_10",
+     "p_math_3",
+     "p_math_11"
+    ],
+    "in_title_or_heading": [
+     "p_math_10",
+     "p_math_11",
+     "p_math_12",
+     "p_math_2",
+     "p_math_3"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه دوم",
+    "status": "covered",
+    "mentions": 68,
+    "lessons": [
+     "p_math_6",
+     "p_math_3",
+     "p_math_5",
+     "p_math_10",
+     "p_math_12"
+    ],
+    "in_title_or_heading": [
+     "p_math_5",
+     "p_math_6"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه سوم",
+    "status": "covered",
+    "mentions": 93,
+    "lessons": [
+     "p_math_11",
+     "p_math_6",
+     "p_math_3",
+     "p_math_10",
+     "p_math_5"
+    ],
+    "in_title_or_heading": [
+     "p_math_3",
+     "p_math_4",
+     "p_math_5",
+     "p_math_6"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه چهارم",
+    "status": "covered",
+    "mentions": 58,
+    "lessons": [
+     "p_math_6",
+     "p_math_3",
+     "p_math_11",
+     "p_math_10",
+     "p_math_12"
+    ],
+    "in_title_or_heading": [
+     "p_math_6"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه پنجم",
+    "status": "covered",
+    "mentions": 60,
+    "lessons": [
+     "p_math_6",
+     "p_math_11",
+     "p_math_10",
+     "p_math_3",
+     "p_math_9"
+    ],
+    "in_title_or_heading": [
+     "p_math_6"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه ششم",
+    "status": "covered",
+    "mentions": 98,
+    "lessons": [
+     "p_math_6",
+     "p_math_10",
+     "p_math_11",
+     "p_math_12",
+     "p_math_3"
+    ],
+    "in_title_or_heading": [
+     "p_math_10",
+     "p_math_11",
+     "p_math_12",
+     "p_math_6"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "حل مسئله: راهبردها",
+    "status": "covered",
+    "mentions": 109,
+    "lessons": [
+     "p_math_3",
+     "p_math_6",
+     "p_math_2",
+     "p_math_10",
+     "p_math_7"
+    ],
+    "in_title_or_heading": [
+     "p_math_3"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "کسر",
+    "status": "covered",
+    "mentions": 203,
+    "lessons": [
+     "p_math_10",
+     "p_math_12",
+     "p_math_6",
+     "p_math_11",
+     "p_math_9"
+    ],
+    "in_title_or_heading": [
+     "p_math_10",
+     "p_math_12",
+     "p_math_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "هندسه/اشکال",
+    "status": "covered",
+    "mentions": 222,
+    "lessons": [
+     "p_math_11",
+     "p_math_4",
+     "p_math_12",
+     "p_math_3",
+     "p_math_8"
+    ],
+    "in_title_or_heading": [
+     "p_math_4"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "اندازه‌گیری",
+    "status": "covered",
+    "mentions": 96,
+    "lessons": [
+     "p_math_12",
+     "p_math_6",
+     "p_math_5",
+     "p_math_9",
+     "p_math_10"
+    ],
+    "in_title_or_heading": [
+     "p_math_12",
+     "p_math_5"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "آمار و احتمال در ابتدایی",
+    "status": "covered",
+    "mentions": 114,
+    "lessons": [
+     "p_math_6",
+     "p_math_12",
+     "p_math_5",
+     "p_math_1",
+     "p_math_10"
+    ],
+    "in_title_or_heading": [
+     "p_math_12",
+     "p_math_5"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ارزشیابی",
+    "status": "covered",
+    "mentions": 41,
+    "lessons": [
+     "p_math_7",
+     "p_math_11",
+     "p_math_1",
+     "p_math_10",
+     "p_math_3"
+    ],
+    "in_title_or_heading": [
+     "p_math_1",
+     "p_math_7"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "بدفهمی‌ها",
+    "status": "covered",
+    "mentions": 93,
+    "lessons": [
+     "p_math_10",
+     "p_math_12",
+     "p_math_11",
+     "p_math_6",
+     "p_math_9"
+    ],
+    "in_title_or_heading": [
+     "p_math_10",
+     "p_math_11",
+     "p_math_12",
+     "p_math_9"
+    ]
+   }
+  ],
+  "p_science": [
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه اول",
+    "status": "covered",
+    "mentions": 103,
+    "lessons": [
+     "p_science_7",
+     "p_science_10",
+     "p_science_1",
+     "p_science_3",
+     "p_science_11"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه دوم",
+    "status": "covered",
+    "mentions": 131,
+    "lessons": [
+     "p_science_7",
+     "p_science_11",
+     "p_science_10",
+     "p_science_8",
+     "p_science_3"
+    ],
+    "in_title_or_heading": [
+     "p_science_11",
+     "p_science_3",
+     "p_science_4",
+     "p_science_6",
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه سوم",
+    "status": "covered",
+    "mentions": 61,
+    "lessons": [
+     "p_science_7",
+     "p_science_10",
+     "p_science_3",
+     "p_science_4",
+     "p_science_5"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه چهارم",
+    "status": "covered",
+    "mentions": 103,
+    "lessons": [
+     "p_science_7",
+     "p_science_10",
+     "p_science_3",
+     "p_science_8",
+     "p_science_9"
+    ],
+    "in_title_or_heading": [
+     "p_science_10",
+     "p_science_3",
+     "p_science_6",
+     "p_science_7",
+     "p_science_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه پنجم",
+    "status": "covered",
+    "mentions": 42,
+    "lessons": [
+     "p_science_7",
+     "p_science_1"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه ششم",
+    "status": "covered",
+    "mentions": 86,
+    "lessons": [
+     "p_science_7",
+     "p_science_9",
+     "p_science_1",
+     "p_science_11",
+     "p_science_5"
+    ],
+    "in_title_or_heading": [
+     "p_science_7",
+     "p_science_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "مهارت‌های فرایندی",
+    "status": "covered",
+    "mentions": 25,
+    "lessons": [
+     "p_science_3",
+     "p_science_1",
+     "p_science_2",
+     "p_science_10",
+     "p_science_7"
+    ],
+    "in_title_or_heading": [
+     "p_science_3"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ایده‌های کلیدی",
+    "status": "covered",
+    "mentions": 10,
+    "lessons": [
+     "p_science_3"
+    ],
+    "in_title_or_heading": [
+     "p_science_3"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ارزشیابی",
+    "status": "covered",
+    "mentions": 181,
+    "lessons": [
+     "p_science_6",
+     "p_science_10",
+     "p_science_9",
+     "p_science_4",
+     "p_science_11"
+    ],
+    "in_title_or_heading": [
+     "p_science_10",
+     "p_science_11",
+     "p_science_4",
+     "p_science_6",
+     "p_science_8"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "آزمایش/متغیر",
+    "status": "covered",
+    "mentions": 41,
+    "lessons": [
+     "p_science_8",
+     "p_science_3",
+     "p_science_10",
+     "p_science_6",
+     "p_science_5"
+    ],
+    "in_title_or_heading": [
+     "p_science_3",
+     "p_science_8"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "علوم سوم (TG 13101)",
+    "status": "covered",
+    "mentions": 5,
+    "lessons": [
+     "p_science_7",
+     "p_science_8"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "علوم اول (TG 14140)",
+    "status": "covered",
+    "mentions": 6,
+    "lessons": [
+     "p_science_7",
+     "p_science_10",
+     "p_science_3"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "علوم پنجم (TG 6664)",
+    "status": "covered",
+    "mentions": 2,
+    "lessons": [
+     "p_science_7"
+    ],
+    "in_title_or_heading": [
+     "p_science_7"
+    ]
+   }
+  ],
+  "p_farsi": [
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه اول",
+    "status": "covered",
+    "mentions": 178,
+    "lessons": [
+     "p_farsi_1",
+     "p_farsi_4",
+     "p_farsi_12",
+     "p_farsi_2",
+     "p_farsi_3"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_1",
+     "p_farsi_2",
+     "p_farsi_3",
+     "p_farsi_4",
+     "p_farsi_5"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه دوم",
+    "status": "covered",
+    "mentions": 43,
+    "lessons": [
+     "p_farsi_12",
+     "p_farsi_8",
+     "p_farsi_11",
+     "p_farsi_6",
+     "p_farsi_1"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_5",
+     "p_farsi_6",
+     "p_farsi_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه سوم",
+    "status": "covered",
+    "mentions": 51,
+    "lessons": [
+     "p_farsi_11",
+     "p_farsi_8",
+     "p_farsi_12",
+     "p_farsi_9",
+     "p_farsi_1"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_11"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه چهارم",
+    "status": "covered",
+    "mentions": 161,
+    "lessons": [
+     "p_farsi_6",
+     "p_farsi_8",
+     "p_farsi_11",
+     "p_farsi_9",
+     "p_farsi_10"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_10",
+     "p_farsi_11",
+     "p_farsi_6",
+     "p_farsi_8",
+     "p_farsi_9"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه پنجم",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "p_farsi_8",
+     "p_farsi_12",
+     "p_farsi_9"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه ششم",
+    "status": "covered",
+    "mentions": 145,
+    "lessons": [
+     "p_farsi_8",
+     "p_farsi_6",
+     "p_farsi_10",
+     "p_farsi_12",
+     "p_farsi_7"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_10",
+     "p_farsi_12",
+     "p_farsi_5",
+     "p_farsi_6",
+     "p_farsi_7"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "نگاره‌ها",
+    "status": "covered",
+    "mentions": 118,
+    "lessons": [
+     "p_farsi_2",
+     "p_farsi_1",
+     "p_farsi_3",
+     "p_farsi_4",
+     "p_farsi_5"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_2"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "نشانه‌ها",
+    "status": "covered",
+    "mentions": 255,
+    "lessons": [
+     "p_farsi_3",
+     "p_farsi_1",
+     "p_farsi_2",
+     "p_farsi_4",
+     "p_farsi_10"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_10",
+     "p_farsi_3",
+     "p_farsi_5",
+     "p_farsi_6"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "مهارت‌های چهارگانه",
+    "status": "covered",
+    "mentions": 74,
+    "lessons": [
+     "p_farsi_4",
+     "p_farsi_2",
+     "p_farsi_7",
+     "p_farsi_11",
+     "p_farsi_1"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_11",
+     "p_farsi_4"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "املا",
+    "status": "covered",
+    "mentions": 179,
+    "lessons": [
+     "p_farsi_9",
+     "p_farsi_7",
+     "p_farsi_4",
+     "p_farsi_11",
+     "p_farsi_1"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_11",
+     "p_farsi_4",
+     "p_farsi_7",
+     "p_farsi_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ارزشیابی",
+    "status": "covered",
+    "mentions": 101,
+    "lessons": [
+     "p_farsi_7",
+     "p_farsi_12",
+     "p_farsi_5",
+     "p_farsi_1",
+     "p_farsi_8"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_12",
+     "p_farsi_7",
+     "p_farsi_8",
+     "p_farsi_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "کتاب نگارش",
+    "status": "covered",
+    "mentions": 64,
+    "lessons": [
+     "p_farsi_6",
+     "p_farsi_8",
+     "p_farsi_11",
+     "p_farsi_12",
+     "p_farsi_10"
+    ],
+    "in_title_or_heading": [
+     "p_farsi_10",
+     "p_farsi_11",
+     "p_farsi_8"
+    ]
+   }
+  ],
+  "p_social": [
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه اول",
+    "status": "covered",
+    "mentions": 15,
+    "lessons": [
+     "p_social_3",
+     "p_social_1",
+     "p_social_9",
+     "p_social_4",
+     "p_social_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه دوم",
+    "status": "covered",
+    "mentions": 7,
+    "lessons": [
+     "p_social_1",
+     "p_social_3",
+     "p_social_9"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه سوم",
+    "status": "covered",
+    "mentions": 14,
+    "lessons": [
+     "p_social_8"
+    ],
+    "in_title_or_heading": [
+     "p_social_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه چهارم",
+    "status": "covered",
+    "mentions": 20,
+    "lessons": [
+     "p_social_8"
+    ],
+    "in_title_or_heading": [
+     "p_social_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه پنجم",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "p_social_6",
+     "p_social_8",
+     "p_social_1",
+     "p_social_3",
+     "p_social_4"
+    ],
+    "in_title_or_heading": [
+     "p_social_6",
+     "p_social_8"
+    ]
+   },
+   {
+    "ref": "TG grade coverage",
+    "topic": "پایه ششم",
+    "status": "covered",
+    "mentions": 48,
+    "lessons": [
+     "p_social_9",
+     "p_social_8",
+     "p_social_1",
+     "p_social_7",
+     "p_social_6"
+    ],
+    "in_title_or_heading": [
+     "p_social_7",
+     "p_social_9"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "حوزه‌های موضوعی",
+    "status": "covered",
+    "mentions": 122,
+    "lessons": [
+     "p_social_2",
+     "p_social_1",
+     "p_social_9",
+     "p_social_3",
+     "p_social_7"
+    ],
+    "in_title_or_heading": [
+     "p_social_2"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "مفاهیم کلیدی",
+    "status": "covered",
+    "mentions": 8,
+    "lessons": [
+     "p_social_1",
+     "p_social_2",
+     "p_social_6",
+     "p_social_7"
+    ],
+    "in_title_or_heading": []
+   },
+   {
+    "ref": "TG",
+    "topic": "کاوشگری",
+    "status": "covered",
+    "mentions": 51,
+    "lessons": [
+     "p_social_3",
+     "p_social_2",
+     "p_social_9",
+     "p_social_4",
+     "p_social_7"
+    ],
+    "in_title_or_heading": [
+     "p_social_3"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "ارزشیابی و پوشه کار",
+    "status": "covered",
+    "mentions": 33,
+    "lessons": [
+     "p_social_5",
+     "p_social_4",
+     "p_social_9",
+     "p_social_7",
+     "p_social_8"
+    ],
+    "in_title_or_heading": [
+     "p_social_5"
+    ]
+   },
+   {
+    "ref": "TG",
+    "topic": "محتوای پنجم",
+    "status": "covered",
+    "mentions": 27,
+    "lessons": [
+     "p_social_6",
+     "p_social_8",
+     "p_social_1",
+     "p_social_3",
+     "p_social_4"
+    ],
+    "in_title_or_heading": [
+     "p_social_6",
+     "p_social_8"
+    ]
+   }
+  ]
+ },
+ "range_claims": {}
+}

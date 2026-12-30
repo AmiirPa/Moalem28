@@ -2,29 +2,31 @@
  "codes": [
   {
    "title": "فرمول مجهول",
-   "code": "«مجهول یعنی «بودنِ کارشده»: be در زمان جمله + شکل سوم فعل؛ زمان را از be بخوان»",
-   "explain": "«بودن» = فعل to be که زمان جمله را نشان می‌دهد (is، was، has been، will be، must be)؛ «کارشده» = شکل سوم (p.p.) که ثابت می‌ماند: is cleaned، is being cleaned، has been cleaned، must be cleaned. نکته تستی: زمان جمله مجهول را فقط از be تشخیص بده.",
+   "code": "«مجهول = «بودنِ کارشده»: be زمان را می‌گوید، p.p. کار را»",
+   "explain": "to be در همان زمان جمله معلوم + شکل سوم فعل: is cleaned، is being cleaned، has been cleaned، was cleaned، will be cleaned، must be cleaned. نکته تستی: زمان جمله مجهول را فقط از be بخوان؛ کننده کار (agent) در صورت لزوم با by می‌آید.",
    "kind": "جمله‌سازی",
    "keys": [
     [
      "بودن",
-     "to be در همان زمان جمله معلوم"
+     "to be در زمان جمله معلوم"
     ],
     [
      "کارشده",
      "شکل سوم فعل (p.p.)"
     ],
     [
-     "زمان را از be بخوان",
-     "is cleaned حال، was cleaned گذشته، has been cleaned حال کامل"
+     "be زمان را می‌گوید",
+     "تشخیص زمان از be"
     ]
    ],
-   "emoji": "🅱️"
+   "emoji": "🅱️",
+   "sec": 2,
+   "sec_t": "ساختار مجهول (Passive)"
   },
   {
    "title": "ناگذرها مجهول نمی‌شوند",
-   "code": "«اتفاق افتاد، رسید، مُرد، خوابید؛ هیچ‌کس را هیچ‌کاری نکرد، پس مجهول ندارد!»",
-   "explain": "happen، arrive، die، sleep مفعول ندارند، پس مجهول نمی‌شوند. نکته تستی: «The accident was happened» غلط است.",
+   "code": "«اتفاق افتاد، رسید، مُرد، خوابید؛ سرِ کسی بلایی نیاورد، پس مجهول ندارد!»",
+   "explain": "happen، arrive، die، sleep مفعول ندارند، پس مجهول نمی‌شوند: «The accident was happened» غلط و «The accident happened» درست است.",
    "kind": "جمله‌سازی",
    "keys": [
     [
@@ -42,159 +44,203 @@
     [
      "خوابید",
      "sleep"
+    ],
+    [
+     "سرِ کسی بلایی نیاورد",
+     "ناگذر = بی‌مفعول، پس بی‌مجهول"
     ]
    ],
-   "emoji": "🚫"
+   "emoji": "🚫",
+   "sec": 5,
+   "sec_t": "جدول مجهول در زمان‌ها"
   },
   {
-   "title": "چهار نوع شرطی",
-   "code": "«آب در صد درجه می‌جوشد (صفر: قانون همیشگی)؛ اگر فردا باران بیاید، خانه می‌مانم (اول: ممکن)؛ اگر پولدار بودم، سفر می‌رفتم (دوم: خیال)؛ اگر خوانده بودم، قبول شده بودم (سوم: حسرت گذشته)»",
-   "explain": "قانون همیشگی ← شرطی صفر: If you heat water, it boils (حال/حال)\nاگر فردا باران بیاید ← شرطی اول، اتفاق ممکن آینده: If it rains, I will stay (حال/will)\nاگر پولدار بودم ← شرطی دوم، خیال غیرواقعی حال: If I were rich, I would travel (گذشته/would)\nاگر خوانده بودم ← شرطی سوم، حسرت گذشته: If I had studied, I would have passed\nهرچه از واقعیت دورتر شویم، زمان فعل یک پله عقب‌تر می‌رود.\nنکته تستی: will در بخش if نمی‌آید؛ و در شرطی دوم If I were you درست است، نه was.",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "قانون همیشگی",
-     "شرطی صفر: حال ساده / حال ساده"
-    ],
-    [
-     "اگر فردا باران بیاید",
-     "شرطی اول: حال ساده / will + فعل"
-    ],
-    [
-     "اگر پولدار بودم",
-     "شرطی دوم: گذشته ساده / would + فعل"
-    ],
-    [
-     "اگر خوانده بودم",
-     "شرطی سوم: had p.p. / would have p.p."
-    ]
-   ],
-   "emoji": "❓"
-  },
-  {
-   "title": "یک پله عقب در نقل‌قول",
-   "code": "«حرفِ دیروز را که نقل می‌کنی، هر فعل یک پله پایین می‌آید: will می‌شود would، can می‌شود could، may می‌شود might؛ must چون گذشته ندارد، دست به had to می‌گیرد»",
-   "explain": "will می‌شود would ← He said, \"I will come\" → He said he would come\ncan می‌شود could ← can → could\nmay می‌شود might ← may → might\nدست به had to ← must شکل گذشته ندارد، پس had to جایش می‌آید\nنکته تستی: پس‌روی زمان وقتی است که فعل گزارشی گذشته باشد (said, told).",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "will می‌شود would",
-     "will → would"
-    ],
-    [
-     "can می‌شود could",
-     "can → could"
-    ],
-    [
-     "may می‌شود might",
-     "may → might"
-    ],
-    [
-     "دست به had to",
-     "must → had to"
-    ]
-   ],
-   "emoji": "⏪"
-  },
-  {
-   "title": "قیدها در نقل‌قول دور می‌شوند",
-   "code": "«گزارشگر دوربین را عقب می‌کشد و همه‌چیز دور می‌شود: now→then، here→there، this→that، these→those، tomorrow→the next day، yesterday→the day before، ago→before»",
-   "explain": "در نقل‌قول همه‌چیز «دور» می‌شود؛ today → that day، next week → the following week، last week → the previous week. نکته تستی: پرسش غیرمستقیم ترتیب خبری دارد (asked where I lived) و علامت سؤال ندارد.",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "now→then",
-     "now → then"
-    ],
-    [
-     "here→there",
-     "here → there"
-    ],
-    [
-     "this→that",
-     "this → that"
-    ],
-    [
-     "tomorrow→the next day",
-     "tomorrow → the next day"
-    ],
-    [
-     "yesterday→the day before",
-     "yesterday → the day before"
-    ],
-    [
-     "these→those",
-     "these → those"
-    ],
-    [
-     "ago→before",
-     "two weeks ago → two weeks before"
-    ]
-   ],
-   "emoji": "🎥"
-  },
-  {
-   "title": "say، tell، unless",
-   "code": "«tell همیشه شنونده را مستقیم کنارش می‌نشاند: told me؛ say شنونده را با to می‌آورد: said to me. unless خودش «مگر اینکه» است، پس not دوباره نمی‌خواهد»",
-   "explain": "told me ← tell مستقیم شنونده می‌گیرد: He told me …\nsaid to me ← say بدون to شنونده نمی‌گیرد؛ said me غلط است\nمگر اینکه ← unless خودش منفی است = if … not\nنکته تستی: بعد از unless دوباره not نیاور؛ Unless you don't study غلط است.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "told me",
-     "tell + مفعول شخصی بدون to ✔"
-    ],
-    [
-     "said to me",
-     "say + to + شنونده؛ said me غلط"
-    ],
-    [
-     "مگر اینکه",
-     "unless = if … not"
-    ]
-   ],
-   "emoji": "🗣️"
-  },
-  {
-   "title": "شرطی بدون if (وارونه)",
-   "code": "«اگرِ رسمی کلاهش را برمی‌دارد و فعل کمکی جلو می‌دود: نوع یک Should، نوع دو Were، نوع سه Had»",
-   "explain": "کلاهش را برمی‌دارد ← if حذف می‌شود\nفعل کمکی جلو می‌دود ← جای فاعل و فعل کمکی عوض می‌شود (وارونگی)\nنوع یک ← Should you need help, …\nنوع دو ← Were I rich, … / Were he to come, …\nنوع سه ← Had I known, …\nنکته تستی: در شکل منفی، not بعد از فاعل می‌آید: Had I not seen…",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "کلاهش را برمی‌دارد",
-     "حذف if"
-    ],
-    [
-     "نوع یک",
-     "Should + فاعل + مصدر"
-    ],
-    [
-     "نوع دو",
-     "Were + فاعل + to + مصدر"
-    ],
-    [
-     "نوع سه",
-     "Had + فاعل + p.p."
-    ]
-   ],
-   "emoji": "🎩"
-  },
-  {
-   "title": "دو شکل مجهول غیرشخصی",
-   "code": "«می‌گویند پولدار است: یا «It گفته می‌شود که…» یا خودش «گفته می‌شود پولدار باشد»»",
-   "explain": "It گفته می‌شود که ← It is said that he is rich\nگفته می‌شود پولدار باشد ← خودِ شخص فاعل می‌شود: He is said to be rich\nنکته تستی: برای کار گذشته از to have p.p. استفاده می‌شود: He is said to have left.",
+   "title": "مجهول غیرشخصی",
+   "code": "«می‌گویند پولدار است: It is said that… یا He is said to be…؛ اگر گذشته بود، to have p.p.»",
+   "explain": "با say، believe، think، report، expect… دو شکل: It is said that he is rich = He is said to be rich. برای کار گذشته مصدر کامل: He is said to have left؛ برای کار در جریان: to be + V-ing.",
    "kind": "جمله‌سازی",
    "keys": [
     [
-     "It گفته می‌شود که",
-     "It is said that + جمله"
+     "It is said that…",
+     "It + be + p.p. + that + جمله"
     ],
     [
-     "گفته می‌شود پولدار باشد",
-     "He is said to be …"
+     "He is said to be…",
+     "فاعل شخصی + be + p.p. + to + مصدر"
+    ],
+    [
+     "اگر گذشته بود، to have p.p.",
+     "کار گذشته: to have + p.p."
     ]
    ],
-   "emoji": "🗞️"
+   "emoji": "🗞️",
+   "sec": 7,
+   "sec_t": "مجهول غیرشخصی (It is said that …)"
+  },
+  {
+   "title": "چهار نوع شرطی",
+   "code": "«آب می‌جوشد؛ باران بیاید، می‌مانم؛ پولدار بودم، می‌رفتم؛ خوانده بودم، قبول شده بودم»",
+   "explain": "صفر (حقیقت کلی): حال / حال؛ اول (احتمال واقعی آینده): حال / will؛ دوم (خیال غیرواقعی حال): گذشته / would؛ سوم (افسوس گذشته): had p.p. / would have p.p. هرچه از واقعیت دورتر، فعل یک پله عقب‌تر. دام: will در بخش if نمی‌آید؛ If I were you (نه was).",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "آب می‌جوشد",
+     "شرطی صفر: حال ساده / حال ساده"
+    ],
+    [
+     "باران بیاید، می‌مانم",
+     "شرطی اول: حال ساده / will + فعل"
+    ],
+    [
+     "پولدار بودم، می‌رفتم",
+     "شرطی دوم: گذشته ساده / would + فعل"
+    ],
+    [
+     "خوانده بودم، قبول شده بودم",
+     "شرطی سوم: had p.p. / would have p.p."
+    ]
+   ],
+   "emoji": "❓",
+   "sec": 8,
+   "sec_t": "جملات شرطی"
+  },
+  {
+   "title": "unless",
+   "code": "«unless خودش «مگر» است؛ not دوباره نخواه»",
+   "explain": "unless = if … not: Unless you hurry, you will miss the bus = If you don't hurry… نکته تستی: Unless you don't study غلط است.",
+   "kind": "قافیه",
+   "keys": [
+    [
+     "unless خودش «مگر» است",
+     "unless = if … not"
+    ],
+    [
+     "not دوباره نخواه",
+     "بعد از unless، not نمی‌آید"
+    ]
+   ],
+   "emoji": "⛔",
+   "sec": 8,
+   "sec_t": "جملات شرطی"
+  },
+  {
+   "title": "شرطی بدون if (وارونه)",
+   "code": "«if کلاهش را برمی‌دارد و Should، Were، Had جلو می‌دوند»",
+   "explain": "if حذف و فعل کمکی پیش از فاعل: نوع ۱: Should you need help؛ نوع ۲: Were I rich / Were the Sun to disappear؛ نوع ۳: Had we known. نکته تستی: در منفی not بعد از فاعل: Had I not been busy (نه Hadn't I).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "if کلاهش را برمی‌دارد",
+     "حذف if (رسمی)"
+    ],
+    [
+     "Should",
+     "وارونه نوع اول"
+    ],
+    [
+     "Were",
+     "وارونه نوع دوم"
+    ],
+    [
+     "Had",
+     "وارونه نوع سوم"
+    ]
+   ],
+   "emoji": "🎩",
+   "sec": 10,
+   "sec_t": "شرطی بدون if (وارونگی، رسمی)"
+  },
+  {
+   "title": "wish و hope",
+   "code": "«wish همیشه یک پله عقب است؛ آرزوی شدنی را به hope بسپار»",
+   "explain": "آرزوی حال: wish + گذشته ساده (I wish I knew)؛ افسوس گذشته: wish + گذشته کامل (I wish I had studied)؛ آزردگی از دیگران: wish + would. آرزوی ممکن: hope + حال ساده (I hope you win، نه I wish you win). if only قوی‌تر از wish است.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "wish همیشه یک پله عقب",
+     "حال ← گذشته ساده؛ گذشته ← گذشته کامل"
+    ],
+    [
+     "آرزوی شدنی را به hope بسپار",
+     "hope + حال ساده برای آرزوی ممکن"
+    ]
+   ],
+   "emoji": "🌠",
+   "sec": 12,
+   "sec_t": "جزئیات wish و if only"
+  },
+  {
+   "title": "یک پله عقب در نقل‌قول",
+   "code": "«حرف دیروز را که نقل کنی، فعل‌ها یک پله پایین می‌آیند؛ must که پله ندارد، had to می‌گیرد»",
+   "explain": "وقتی فعل گزارشی گذشته است (said، told): am/is ← was، will ← would، can ← could، may ← might، must ← had to. دام: اگر فعل گزارشی حال (says) یا گفته هنوز درست باشد، زمان عقب نمی‌رود.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "حرف دیروز را که نقل کنی",
+     "فعل گزارشی گذشته (said، told)"
+    ],
+    [
+     "یک پله پایین می‌آیند",
+     "پس‌روی زمان: will→would، can→could، may→might"
+    ],
+    [
+     "must که پله ندارد، had to می‌گیرد",
+     "must → had to"
+    ]
+   ],
+   "emoji": "⏪",
+   "sec": 13,
+   "sec_t": "نقل‌قول غیرمستقیم (Reported Speech)"
+  },
+  {
+   "title": "قیدها در نقل‌قول دور می‌شوند",
+   "code": "«گزارشگر دوربین را عقب می‌کشد: now می‌شود then، here می‌شود there، this می‌شود that»",
+   "explain": "در نقل‌قول همه‌چیز دور می‌شود: now ← then، here ← there، this ← that، these ← those، today ← that day، tomorrow ← the next day، yesterday ← the day before، ago ← before، next week ← the following week.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "دوربین را عقب می‌کشد",
+     "قیدهای زمان و مکان دور می‌شوند"
+    ],
+    [
+     "now می‌شود then",
+     "now → then"
+    ],
+    [
+     "here می‌شود there",
+     "here → there"
+    ],
+    [
+     "this می‌شود that",
+     "this → that (these → those)"
+    ]
+   ],
+   "emoji": "🎥",
+   "sec": 16,
+   "sec_t": "تغییر قیدها و ضمایر اشاره"
+  },
+  {
+   "title": "say، tell و پرسش غیرمستقیم",
+   "code": "«tell شنونده را بغل می‌کند (told me)، say با واسطه (said to me)؛ سؤالِ نقل‌شده علامتش را جا می‌گذارد»",
+   "explain": "tell + مفعول شخصی بدون to: He told me؛ say + to + شنونده: said to me (said me غلط). پرسش غیرمستقیم ترتیب خبری دارد و do/did و علامت سؤال حذف می‌شود: She asked me where I lived (نه where did I live?). امری: told us (not) to open.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "tell شنونده را بغل می‌کند (told me)",
+     "tell + مفعول شخصی بدون to"
+    ],
+    [
+     "say با واسطه (said to me)",
+     "say + to + شنونده"
+    ],
+    [
+     "سؤالِ نقل‌شده علامتش را جا می‌گذارد",
+     "پرسش غیرمستقیم: ترتیب خبری، بی‌علامت سؤال"
+    ]
+   ],
+   "emoji": "🗣️",
+   "sec": 20,
+   "sec_t": "دام‌های رایج آزمون"
   }
  ],
  "mindmap": {

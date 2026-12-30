@@ -2,76 +2,105 @@
  "codes": [
   {
    "title": "کدام ضمیر موصولی؟",
-   "code": "«معلمی who درس می‌دهد، کتابی which روی میز است، شاگردی whose کیفش گم شد، مدرسه‌ای where درس می‌خوانیم، روزی when امتحان داریم»",
-   "explain": "معلمی who ← who برای انسان\nکتابی which ← which برای اشیا و حیوانات\nwhose کیفش ← whose مالکیت را نشان می‌دهد و بعدش اسم می‌آید\nمدرسه‌ای where ← where برای مکان\nروزی when ← when برای زمان\nنکته تستی: whose همیشه با اسم می‌آید (whose bag)؛ بعد از کاما that ممنوع است.",
+   "code": "«who آدم، which چیز، whose مال، where جا، when وقت»",
+   "explain": "who ← انسان؛ which ← اشیا و حیوانات؛ whose ← مالکیت و بعدش اسم (whose bag)؛ where ← مکان (= in which)؛ when ← زمان. what = «آنچه» و اسم قبل از خود ندارد: the thing what غلط است.",
    "kind": "جمله‌سازی",
    "keys": [
     [
-     "معلمی who",
+     "who آدم",
      "who ← انسان"
     ],
     [
-     "کتابی which",
-     "which ← غیرانسان (اشیا و حیوانات)"
+     "which چیز",
+     "which ← غیرانسان"
     ],
     [
-     "whose کیفش",
+     "whose مال",
      "whose + اسم ← مالکیت"
     ],
     [
-     "مدرسه‌ای where",
+     "where جا",
      "where ← مکان"
     ],
     [
-     "روزی when",
+     "when وقت",
      "when ← زمان"
     ]
    ],
-   "emoji": "👤"
+   "emoji": "👤",
+   "sec": 2,
+   "sec_t": "ضمایر موصولی (Relative Pronouns)"
   },
   {
-   "title": "دو دیوارِ that",
-   "code": "«کاما و حرف اضافه دو دیوارند؛ that پشتشان نمی‌ایستد»",
-   "explain": "بعد از کاما (جمله توضیحی) who/which: My father, who …؛ بعد از حرف اضافه which/whom: in which he lives. نکته: what = «آنچه» و اسم قبل ندارد.",
-   "kind": "تصویرسازی",
+   "title": "needn't have یا didn't need to",
+   "code": "«needn't have waited: منتظر ماندی و هدر رفت؛ didn't need to: لازم نبود، همین»",
+   "explain": "needn't have + p.p. = کار انجام شد ولی لازم نبود (You needn't have waited for me)؛ didn't need to = در گذشته لازم نبود، چه انجام شد چه نشد. need نیمه‌وجهی بدون don't منفی می‌شود: needn't (You don't need spend غلط).",
+   "kind": "تقابل",
    "keys": [
     [
-     "کاما",
-     ", who/which"
+     "needn't have waited: منتظر ماندی و هدر رفت",
+     "needn't have + p.p. = انجام شد، بی‌فایده"
     ],
     [
-     "حرف اضافه",
-     "in which / to whom"
-    ],
-    [
-     "that",
-     "ممنوع در این دو جا"
+     "didn't need to: لازم نبود",
+     "didn't need to = لازم نبود"
     ]
    ],
-   "emoji": "🧱"
+   "emoji": "⌛",
+   "sec": 8,
+   "sec_t": "needn't، had better، be able to"
   },
   {
-   "title": "mustn't در برابر don't have to",
-   "code": "«تابلوی «سیگار کشیدن ممنوع» یعنی mustn't؛ اما وقتی مدیر می‌گوید «امروز لازم نیست فرم پر کنی» یعنی don't have to: اجباری نیست، اگر خواستی پر کن»",
-   "explain": "ممنوع ← mustn't: انجامش مجاز نیست (You mustn't smoke here)\nلازم نیست ← don't have to: اجبار برداشته شده، انجامش آزاد است\nنکته تستی: mustn't و don't have to هم‌معنا نیستند؛ needn't هم‌معنای don't have to است.",
-   "kind": "مقایسه/تقابل",
+   "title": "mustn't یا don't have to",
+   "code": "«mustn't تابلوی «ورود ممنوع» است؛ don't have to یعنی «اجباری نیست، خواستی بیا»»",
+   "explain": "mustn't = ممنوعیت: You mustn't smoke here؛ don't have to = لازم نبودن (ممنوع هم نیست): You don't have to come early. نکته تستی: این دو هم‌معنا نیستند؛ needn't هم‌معنای don't have to است.",
+   "kind": "تقابل",
    "keys": [
     [
-     "ممنوع",
-     "mustn't = ممنوع است، نباید"
+     "تابلوی «ورود ممنوع»",
+     "mustn't = ممنوع"
     ],
     [
-     "لازم نیست",
-     "don't have to = اجباری نیست"
+     "«اجباری نیست، خواستی بیا»",
+     "don't have to = لازم نیست"
     ]
    ],
-   "emoji": "🚫"
+   "emoji": "🚫",
+   "sec": 10,
+   "sec_t": "mustn't یا don't have to؟"
+  },
+  {
+   "title": "وجهی + have + p.p.",
+   "code": "«should have: حیف، نشد؛ must have: حتماً شد؛ can't have: محال است شده باشد؛ might have: شاید شد»",
+   "explain": "should have + p.p. = باید می‌کرد و نکرد (افسوس/انتقاد)؛ must have + p.p. = نتیجه‌گیری قطعی (He must have forgotten)؛ can't have + p.p. = امکان ندارد کرده باشد؛ might/may have + p.p. = شاید کرده باشد.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "should have: حیف، نشد",
+     "should have + p.p. = افسوس"
+    ],
+    [
+     "must have: حتماً شد",
+     "must have + p.p. = نتیجه‌گیری قطعی"
+    ],
+    [
+     "can't have: محال است",
+     "can't have + p.p. = غیرممکن"
+    ],
+    [
+     "might have: شاید شد",
+     "might/may have + p.p. = احتمال"
+    ]
+   ],
+   "emoji": "🕰️",
+   "sec": 11,
+   "sec_t": "وجهی + have + p.p. (درباره گذشته)"
   },
   {
    "title": "فعل‌هایی که ing می‌خواهند",
-   "code": "«از تمرین لذت می‌برم و ادامه می‌دهم تا تمامش کنم؛ از تنبلی دوری می‌کنم و به سختی‌اش اهمیت نمی‌دهم؛ پیشنهادش را در نظر می‌گیرم، انکارش نمی‌کنم و هرگز دست نمی‌کشم»",
-   "explain": "هر فعلِ این داستان یک فعلِ + ing است: لذت بردن enjoy، تمرین practice، ادامه دادن keep، تمام کردن finish، دوری کردن avoid، اهمیت دادن mind، پیشنهاد کردن suggest، در نظر گرفتن consider، انکار کردن deny، دست کشیدن give up. همه درباره کاری‌اند که «در جریان» است، پس ing. نکته تستی: بعد از هر حرف اضافه هم V-ing، حتی to در look forward to.",
-   "kind": "جمله‌سازی",
+   "code": "«از تمرین لذت می‌برم، ادامه می‌دهم، تمامش می‌کنم؛ از تنبلی دوری می‌کنم و دست نمی‌کشم»",
+   "explain": "enjoy، practice، keep، finish، avoid، give up + V-ing (و نیز mind، suggest، consider، deny). نکته تستی: بعد از هر حرف اضافه هم V-ing می‌آید، حتی to در look forward to meeting.",
+   "kind": "داستان کوتاه",
    "keys": [
     [
      "لذت می‌برم",
@@ -86,7 +115,7 @@
      "keep"
     ],
     [
-     "تمامش کنم",
+     "تمامش می‌کنم",
      "finish"
     ],
     [
@@ -94,32 +123,18 @@
      "avoid"
     ],
     [
-     "اهمیت نمی‌دهم",
-     "mind"
-    ],
-    [
-     "پیشنهاد",
-     "suggest"
-    ],
-    [
-     "در نظر می‌گیرم",
-     "consider"
-    ],
-    [
-     "انکار",
-     "deny"
-    ],
-    [
      "دست نمی‌کشم",
      "give up"
     ]
    ],
-   "emoji": "🍦"
+   "emoji": "🍦",
+   "sec": 12,
+   "sec_t": "مصدر با to یا اسم مصدر (V-ing)"
   },
   {
    "title": "فعل‌هایی که to می‌خواهند",
-   "code": "«خواستم، امید داشتم، برنامه ریختم، تصمیم گرفتم، قول دادم، پذیرفتم، رد کردم، انتظار داشتم: همه رو به آینده‌اند، پس to»",
-   "explain": "want، hope، plan، decide، promise، agree، refuse، expect (و learn، manage، would like) + to + V؛ این فعل‌ها به کاری در آینده اشاره دارند.",
+   "code": "«خواستم، امید داشتم، تصمیم گرفتم، قول دادم: همه رو به فردا، پس to»",
+   "explain": "want، hope، decide، promise (و plan، agree، refuse، learn، manage، expect، would like) + to + V؛ این فعل‌ها به کاری در آینده اشاره دارند. استثنا: make و let بدون to (made us rewrite).",
    "kind": "جمله‌سازی",
    "keys": [
     [
@@ -131,10 +146,6 @@
      "hope"
     ],
     [
-     "برنامه ریختم",
-     "plan"
-    ],
-    [
      "تصمیم گرفتم",
      "decide"
     ],
@@ -143,74 +154,78 @@
      "promise"
     ],
     [
-     "پذیرفتم",
-     "agree"
-    ],
-    [
-     "رد کردم",
-     "refuse"
-    ],
-    [
-     "انتظار داشتم",
-     "expect"
+     "رو به فردا، پس to",
+     "to + V برای کار آینده"
     ]
    ],
-   "emoji": "🎯"
+   "emoji": "🎯",
+   "sec": 12,
+   "sec_t": "مصدر با to یا اسم مصدر (V-ing)"
   },
   {
-   "title": "stop و remember با دو معنا",
-   "code": "«ing پشتِ سر است، to جلوی رو؛ try / regret هم همین‌طور: با ing امتحان‌کردن و پشیمانی از کار گذشته، با to تلاش‌کردن و اعلام خبر»",
-   "explain": "ing پشتِ سر ← stop smoking (سیگار را ترک کرد)، remember meeting (دیدار قبلی را یادش هست)\nto جلوی رو ← stop to smoke (ایستاد تا سیگار بکشد)، remember to call (یادش باشد بعداً زنگ بزند)\ntry / regret ← try doing امتحان‌کردن، try to do تلاش‌کردن؛ regret doing پشیمانی از گذشته، regret to tell اعلام خبر بد\nنکته تستی: I regret to tell you یعنی متأسفم که اعلام کنم (خبر بد)، نه پشیمانی.",
-   "kind": "مقایسه/تقابل",
+   "title": "stop، remember و فعل‌های دومعنایی",
+   "code": "«ing پشتِ سر است، to جلوی رو»",
+   "explain": "stop smoking = ترک کرد / stop to smoke = ایستاد تا بکشد؛ remember locking = یادم هست قفل کردم / remember to lock = یادت باشد قفل کنی. همچنین try doing = امتحان کردن / try to do = تلاش؛ regret doing = پشیمانی از گذشته / regret to tell = اعلام خبر بد.",
+   "kind": "تقابل",
    "keys": [
     [
      "ing پشتِ سر",
-     "V-ing = کار انجام‌شده (قبلی)"
+     "V-ing = کار قبلی/انجام‌شده"
     ],
     [
      "to جلوی رو",
      "to + V = کار بعدی"
-    ],
-    [
-     "try / regret",
-     "ing = امتحان، پشیمانی از گذشته؛ to = تلاش، اعلام خبر"
     ]
    ],
-   "emoji": "🔀"
+   "emoji": "🔀",
+   "sec": 13,
+   "sec_t": "فعل‌های دو معنایی (stop، remember، forget)"
   },
   {
-   "title": "used to در برابر be used to",
-   "code": "«عادتِ رفته: used to + فعل ساده؛ عادتِ مانده (خو گرفته‌ام): am used to + ing»",
-   "explain": "used to + V = کاری که قبلاً می‌کردم و دیگر نمی‌کنم (She used to be a runner). be used to + اسم/V-ing = الان برایم عادی است (I'm used to speaking in public)؛ get used to = در حال عادت کردن. در دومی to حرف اضافه است، پس ing.",
-   "kind": "مقایسه/تقابل",
+   "title": "too و enough",
+   "code": "«too جلوی صفت می‌دود، enough پشت صفت می‌ایستد ولی جلوی اسم»",
+   "explain": "too + صفت + to: He is too young to drive؛ صفت + enough + to: old enough to drive؛ enough + اسم: enough money.",
+   "kind": "تصویرسازی",
    "keys": [
     [
-     "عادتِ رفته",
-     "used to + V (گذشته‌ای که تمام شده)"
+     "too جلوی صفت",
+     "too + صفت + to"
     ],
     [
-     "عادتِ مانده",
-     "be used to + V-ing / اسم"
+     "enough پشت صفت",
+     "صفت + enough"
+    ],
+    [
+     "جلوی اسم",
+     "enough + اسم"
     ]
    ],
-   "emoji": "🔁"
+   "emoji": "📐",
+   "sec": 16,
+   "sec_t": "too و enough"
   },
   {
-   "title": "needn't have در برابر didn't need to",
-   "code": "«needn't have waited: منتظر ماندی و بیهوده بود؛ didn't need to: لازم نبود، همین»",
-   "explain": "needn't have + p.p. = کار انجام شد ولی لازم نبود (You needn't have waited for me). didn't need to = در گذشته لازم نبود (I didn't need to buy any books). needn't بدون don't منفی می‌شود.",
-   "kind": "مقایسه/تقابل",
+   "title": "دو دیوارِ that",
+   "code": "«کاما و حرف اضافه دو دیوارند؛ that پشتشان نمی‌ایستد»",
+   "explain": "بعد از کاما (جمله توضیحی) who/which: My father, who is a teacher…؛ بعد از حرف اضافه which/whom: the house in which he lives (نه in that). ضمیر موصولی فقط وقتی مفعول است حذف‌شدنی است.",
+   "kind": "تصویرسازی",
    "keys": [
     [
-     "needn't have",
-     "کار انجام شد، بی‌فایده"
+     "کاما",
+     "جمله توضیحی ← who/which"
     ],
     [
-     "didn't need to",
-     "لازم نبود"
+     "حرف اضافه",
+     "in which / to whom"
+    ],
+    [
+     "that پشتشان نمی‌ایستد",
+     "that در این دو جا ممنوع"
     ]
    ],
-   "emoji": "⌛"
+   "emoji": "🧱",
+   "sec": 17,
+   "sec_t": "دام‌های رایج آزمون"
   }
  ],
  "mindmap": {
@@ -285,10 +300,10 @@
       "t": "must و have to",
       "c": [
        {
-        "t": "mustn't ممنوع"
+        "t": "don't have to"
        },
        {
-        "t": "don't have to"
+        "t": "mustn't ممنوع"
        }
       ]
      },
@@ -328,10 +343,10 @@
       "t": "V-ing",
       "c": [
        {
-        "t": "enjoy، finish، avoid"
+        "t": "بعد از حرف اضافه"
        },
        {
-        "t": "بعد از حرف اضافه"
+        "t": "enjoy، finish، avoid"
        }
       ]
      },
