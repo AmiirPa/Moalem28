@@ -395,11 +395,15 @@ private fun FsTable(rows: List<List<String>>, col: Color, style: TextStyle) {
             .background(cs.surfaceContainer)
             .then(if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
     ) {
+        // v2.5: header band tinted with the box colour, zebra rows with a faint wash of it.
+        val headBg = ir.moalem28.app.ui.components.lerpColor(cs.surfaceContainer, col, if (cs.isDark) 0.34f else 0.20f)
+        val headFg = ir.moalem28.app.ui.theme.fixContrast(if (cs.isDark) lerpColor(col, Color.White, 0.65f) else lerpColor(col, Color.Black, 0.45f), headBg, 4.5f)
+        val zebra = lerpColor(cs.surfaceContainer, col, if (cs.isDark) 0.09f else 0.05f)
         rows.forEachIndexed { ri, r ->
             val head = ri == 0 && rows.size > 1
             val bg = when {
-                head -> cs.primaryContainer
-                ri % 2 == 0 -> cs.surfaceContainerHigh
+                head -> headBg
+                ri % 2 == 0 -> zebra
                 else -> Color.Transparent
             }
             Row(
@@ -411,8 +415,8 @@ private fun FsTable(rows: List<List<String>>, col: Color, style: TextStyle) {
                         Text(
                             rich(cell, if (head) null else col),
                             style = if (head) MaterialTheme.typography.labelLarge else style,
-                            fontWeight = if (head) FontWeight.Black else if (ci == 0) FontWeight.Medium else null,
-                            color = if (head) cs.onPrimaryContainer else cs.onSurface,
+                            fontWeight = if (head) FontWeight.Black else if (ci == 0) FontWeight.Bold else null,
+                            color = if (head) headFg else cs.onSurface,
                         )
                     }
                     if (ci < r.size - 1) Box(Modifier.width(1.dp).fillMaxHeight().background(border))

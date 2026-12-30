@@ -131,10 +131,10 @@ private fun App() {
         ir.moalem28.app.ui.components.Motion.reduce = st.reduceMotion || sysReduce || compact
     }
     val prefs = ir.moalem28.app.ui.theme.ReadPrefs(bold = st.boldText, highlight = st.highlight, underline = st.underline, align = st.align, hlHue = st.hlHue)
-    // Small-screen mode (v2.4.3): the dedicated small keypad phone layer (ui/smallphone) with its own theme and key screens.
+    // Small-screen mode (v2.4.3): the dedicated Hanofer 5300 layer (ui/hanofer) with its own theme and key screens.
     if (compact) {
-        ir.moalem28.app.ui.smallphone.SmallPhoneTheme(dark = dark, fontFamily = family, textScale = st.smallTextScale, prefs = prefs) {
-            ir.moalem28.app.ui.smallphone.SmallPhoneRoot(vm)
+        ir.moalem28.app.ui.hanofer.HanoferTheme(dark = dark, fontFamily = family, textScale = st.smallTextScale, prefs = prefs) {
+            ir.moalem28.app.ui.hanofer.HanoferRoot(vm)
         }
         return
     }

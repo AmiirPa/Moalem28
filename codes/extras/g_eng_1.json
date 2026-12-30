@@ -1,0 +1,137 @@
+{
+ "id": "g_eng_1",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "حال استمراری: نشانه‌ها",
+   "text": "now، right now، at the moment، Look!، Listen!؛ Look! It is raining",
+   "sec": 3
+  },
+  {
+   "kind": "point",
+   "title": "گذشته کامل استمراری",
+   "text": "had been + V-ing؛ استمرار کاری تا لحظه‌ای در گذشته",
+   "sec": 4
+  },
+  {
+   "kind": "point",
+   "title": "آینده استمراری",
+   "text": "will be + V-ing؛ at this time tomorrow",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "فعل کمکی منفی/پرسشی هر زمان",
+   "text": "حال ساده do/does؛ گذشته ساده did؛ استمراری‌ها be؛ کامل‌ها have/has/had؛ آینده will",
+   "sec": 6
+  },
+  {
+   "kind": "point",
+   "title": "I was reading when the phone",
+   "text": "rang؛ کار طولانی ← گذشته استمراری، کار کوتاه قطع‌کننده ← گذشته ساده",
+   "sec": 7
+  },
+  {
+   "kind": "point",
+   "title": "حال ساده برای آینده",
+   "text": "برنامه و جدول زمانی: The train arrives at 6.30",
+   "sec": 9
+  },
+  {
+   "kind": "point",
+   "title": "حال کامل استمراری و افعال حالتی",
+   "text": "نمی‌آید: I've always liked John (نه been liking)",
+   "sec": 10
+  },
+  {
+   "kind": "trap",
+   "title": "used to + V",
+   "text": "عادت یا حالت گذشته که دیگر نیست | We used to live in New York.",
+   "sec": 11
+  },
+  {
+   "kind": "point",
+   "title": "while و when در گذشته",
+   "text": "while معمولاً با کار طولانی (استمراری)؛ when با کار کوتاه",
+   "sec": 11
+  },
+  {
+   "kind": "point",
+   "title": "have been to در برابر have gone to",
+   "text": "been: رفته و برگشته؛ gone: رفته و هنوز آنجاست",
+   "sec": 13
+  }
+ ],
+ "cloze": [
+  {
+   "text": "پرتکرارترین سؤال گرامر، انتخاب زمان درست فعل است. کلید حل، پیدا کردن ____ در جمله است (yesterday، since، already، by the time و…).",
+   "answer": "نشانه زمانی",
+   "hint": "۲ کلمه",
+   "sec": 1
+  },
+  {
+   "text": "حال ساده برای برنامه و جدول زمانی آینده هم می‌آید: The train ____ at 6.30 in the morning. / The holidays start next week.",
+   "answer": "arrives",
+   "sec": 3
+  },
+  {
+   "text": "حال استمراری برای ____ (کاری که هماهنگ شده): I'm playing football tomorrow. / They are coming to see us tomorrow.",
+   "answer": "قرار و برنامه قطعی آینده",
+   "hint": "۵ کلمه",
+   "sec": 3
+  },
+  {
+   "text": "حال کامل استمراری با ____ نمی‌آید؛ به‌جایش حال کامل ساده: I've always liked John (نه have been liking).",
+   "answer": "افعال حالتی",
+   "hint": "۲ کلمه",
+   "sec": 3
+  },
+  {
+   "text": "حال کامل برای تجربه تا امروز (ever / never): ____ you ever met George? / I've never met his wife.",
+   "answer": "Have",
+   "sec": 3
+  },
+  {
+   "text": "فرق ظریف: be going to = نقشه در ذهن (هنوز ممکن است عوض شود)؛ حال استمراری = برنامه‌ای که ____ شده (مثلاً بلیت گرفته شده).",
+   "answer": "قطعی و هماهنگ",
+   "hint": "۳ کلمه",
+   "sec": 5
+  },
+  {
+   "text": "بعد از does، did و doesn't فعل ____ می‌آید (بی s و بی ed): Did he go؟ (نه went).",
+   "answer": "ساده",
+   "sec": 6
+  },
+  {
+   "text": "سوم‌شخص مفرد در حال ساده s می‌گیرد: He teaches، she ____ teach.",
+   "answer": "doesn't",
+   "sec": 6
+  },
+  {
+   "text": "since می‌تواند پیش از یک ____ هم بیاید: I've worked here since I left school.",
+   "answer": "جمله گذشته ساده",
+   "hint": "۳ کلمه",
+   "sec": 8
+  },
+  {
+   "text": "for با گذشته ساده هم می‌آید، اگر آن مدت ____ باشد: I didn't see her for over 20 years and then I bumped into her last week.",
+   "answer": "تمام شده",
+   "hint": "۲ کلمه",
+   "sec": 8
+  },
+  {
+   "text": "غلط رایج: I ____ that film yesterday ← درست: I saw that film yesterday.",
+   "answer": "have seen",
+   "hint": "۲ کلمه",
+   "sec": 9
+  },
+  {
+   "text": "اگر کاری ____ در گذشته رخ داده، فقط گذشته ساده: I went to Egypt in 2014.",
+   "answer": "فقط یک بار",
+   "hint": "۳ کلمه",
+   "sec": 9
+  }
+ ],
+ "frequent": [],
+ "frequent_total": 0
+}

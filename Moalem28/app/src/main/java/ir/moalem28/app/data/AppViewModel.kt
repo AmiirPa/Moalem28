@@ -167,7 +167,7 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            // Small-screen mode (small keypad phones): show the app from content.json first, then add the
+            // Small-screen mode (Hanofer 5300-class phones): show the app from content.json first, then add the
             // 18 MB of lesson notes and past exams in the background. Normal mode loads everything at once, as before.
             val quick = runCatching {
                 val mode = withContext(Dispatchers.IO) { app.dataStore.data.catch { emit(emptyPreferences()) }.first()[K.smallMode] ?: 0 }

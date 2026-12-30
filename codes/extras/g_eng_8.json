@@ -1,0 +1,382 @@
+{
+ "id": "g_eng_8",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "موافقت با جمله مثبت",
+   "text": "so + فعل کمکی + فاعل (so does Reza) یا فاعل + فعل کمکی + too",
+   "sec": 3
+  },
+  {
+   "kind": "point",
+   "title": "Had + فاعل + p.p. در ابتدای جمله",
+   "text": "شرطی سوم بدون if (Had Terry understood …)",
+   "sec": 4
+  },
+  {
+   "kind": "point",
+   "title": "وصفی کاهش‌یافته با معنای مجهول",
+   "text": "p.p.: people bitten by a mosquito، computers left on",
+   "sec": 7
+  },
+  {
+   "kind": "point",
+   "title": "can't have + p.p.",
+   "text": "یقین منفی (محال) درباره گذشته",
+   "sec": 10
+  },
+  {
+   "kind": "point",
+   "title": "should have + p.p.",
+   "text": "باید می‌شد ولی نشد",
+   "sec": 10
+  },
+  {
+   "kind": "point",
+   "title": "جمله‌واره اسمی",
+   "text": "ترتیب خبری: where they should go، where he lives (نه where should they)",
+   "sec": 15
+  },
+  {
+   "kind": "point",
+   "title": "There + be",
+   "text": "مطابق اسم بعدی؛ There haven't been any problems so far",
+   "sec": 19
+  },
+  {
+   "kind": "point",
+   "title": "angry with / about",
+   "text": "with برای شخص، about برای موضوع",
+   "sec": 20
+  },
+  {
+   "kind": "trap",
+   "title": "«As listening …»",
+   "text": "غلط؛ بعد از as فاعل و فعل کامل لازم است (کلید ۱۳۹۹ همین را زده بود)",
+   "sec": 23
+  },
+  {
+   "kind": "point",
+   "title": "everything، nothing، everyone، news",
+   "text": "فعل مفرد (Everything is، The news is)",
+   "sec": 25
+  }
+ ],
+ "cloze": [
+  {
+   "text": "مرور سؤال‌های ____ نشان می‌دهد علاوه بر زمان‌ها، مجهول و شرطی، چند ساختار دیگر بارها آمده است. این درس همه آن‌ها را با جدول، مثال و دام جمع کرده است.",
+   "answer": "۱۳۹۴ تا ۱۴۰۴",
+   "hint": "۳ کلمه",
+   "sec": 1
+  },
+  {
+   "text": "never، hardly، seldom جمله را منفی می‌کنند؛ پس بعد از آن‌ها ____، نه so.",
+   "answer": "neither",
+   "sec": 3
+  },
+  {
+   "text": "Had + فاعل + p.p. در ابتدای جمله همان ____ است.",
+   "answer": "شرطی سوم بدون if",
+   "hint": "۴ کلمه",
+   "sec": 4
+  },
+  {
+   "text": "hardly / scarcely / barely ← when؛ no sooner ← ____.",
+   "answer": "than",
+   "sec": 5
+  },
+  {
+   "text": "so قبل از صفت تنها؛ ____ قبل از اسم (همراه صفت).",
+   "answer": "such",
+   "sec": 6
+  },
+  {
+   "text": "جمله‌واره وصفی کاهش‌یافته با معنای ____، p.p. می‌گیرد: people bitten، computers left on.",
+   "answer": "مجهول",
+   "sec": 7
+  },
+  {
+   "text": "____ intently …, the audience failed … درست است؛ «As listening» غلط است (کلید ۱۳۹۹ «As listening» را زده بود).",
+   "answer": "Listening",
+   "sec": 8
+  },
+  {
+   "text": "بعد از It is important / essential that فعل ____ می‌آید.",
+   "answer": "ساده بدون s",
+   "hint": "۳ کلمه",
+   "sec": 9
+  },
+  {
+   "text": "must have + p.p. نتیجه‌گیری قطعی درباره گذشته است؛ ____. یعنی باید می‌شد و نشد.",
+   "answer": "should have + p.p",
+   "hint": "۴ کلمه",
+   "sec": 10
+  },
+  {
+   "text": "قاعده کلی: برای خیال و آرزو زمان ____ می‌رود (حال ← گذشته، گذشته ← گذشته کامل).",
+   "answer": "یک قدم عقب",
+   "hint": "۳ کلمه",
+   "sec": 13
+  },
+  {
+   "text": "used to + ____ = گذشته؛ be/get used to + V-ing = عادت داشتن/کردن.",
+   "answer": "فعل ساده",
+   "hint": "۲ کلمه",
+   "sec": 14
+  },
+  {
+   "text": "در جمله‌واره اسمی ترتیب ____ است: where they should go، نه where should they.",
+   "answer": "خبری",
+   "sec": 15
+  }
+ ],
+ "frequent": [
+  {
+   "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+   "exam": "آموزگار ابتدایی",
+   "year": "مرداد ۱۴۰۴",
+   "n": 71,
+   "q": "Reza never goes to the movies and ……………. .",
+   "options": [
+    "Nima doesn’t that either",
+    "Nima doesn’t do",
+    "Nima does neither",
+    "neither does Nima"
+   ],
+   "answer": 3,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 2,
+   "seen": [
+    {
+     "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 71
+    },
+    {
+     "exam_id": "ia_1758958051_amuzgar-estesnayi-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 71
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 60,
+   "q": "Our meeting was delayed. We.................. for two hours.",
+   "options": [
+    "must wait",
+    "need to",
+    "must have waited",
+    "have to wait"
+   ],
+   "answer": 2,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 60
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 68,
+   "q": "Everything is going well. There………………. any problems so far.",
+   "options": [
+    "weren't",
+    "haven't been",
+    "have been",
+    "are not"
+   ],
+   "answer": 1,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 68
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 59,
+   "q": "\"What do you think of my theory?\" \"You ……… right, but I'm not sure.\"",
+   "options": [
+    "could be",
+    "must be",
+    "are going",
+    "might be"
+   ],
+   "answer": 3,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 59
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 62,
+   "q": "Mehran and I have known.................. for quite a long time.",
+   "options": [
+    "us",
+    "each other",
+    "both of us",
+    "ourselves"
+   ],
+   "answer": 1,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 62
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 65,
+   "q": "The weather has been………… cold for the time of the year.",
+   "options": [
+    "unusually",
+    "strange",
+    "unusual",
+    "clearly"
+   ],
+   "answer": 0,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 65
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 66,
+   "q": "Nobody believed Ali at first but he …. to be right.",
+   "options": [
+    "came out",
+    "worked out",
+    "carried out",
+    "turned out"
+   ],
+   "answer": 3,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 66
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 64,
+   "q": "I was………… that I didn't get the certificate. I studied and practiced well during the last month.",
+   "options": [
+    "disappointing",
+    "disappoint",
+    "disappointed",
+    "disappoints"
+   ],
+   "answer": 2,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 64
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1399",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۹",
+   "n": 61,
+   "q": "……………… intently to the music, the audience failed to notice the fire.",
+   "options": [
+    "As listening",
+    "To be listening",
+    "Being listened to",
+    "Listening"
+   ],
+   "answer": 3,
+   "keyType": "probable",
+   "explain": "کلید منبع گزینه ۱ بود که نادرست است؛ به گزینه ۴ اصلاح شد. جمله با فعل وجه وصفی (Listening intently ...) شروع می‌شود؛ As listening نادرست است.",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1399",
+     "year": "۱۳۹۹",
+     "n": 61
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1399",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۹",
+   "n": 65,
+   "q": "It is important that parents ………………. everything they can to help educate their children.",
+   "options": [
+    "To be doing",
+    "do",
+    "to do",
+    "they should do"
+   ],
+   "answer": 1,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1399",
+     "year": "۱۳۹۹",
+     "n": 65
+    }
+   ]
+  }
+ ],
+ "frequent_total": 27
+}

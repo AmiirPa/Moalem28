@@ -1,0 +1,185 @@
+{
+ "id": "g_eng_4",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "The more you read, you write",
+   "text": "the better (The + تفضیلی …, the + تفضیلی)",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "ترتیب صفت‌ها",
+   "text": "نظر، اندازه، کیفیت، شکل، سن، رنگ، منشأ، جنس، نوع، کاربرد",
+   "sec": 7
+  },
+  {
+   "kind": "point",
+   "title": "The food tastes .",
+   "text": "good",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "-ed در برابر -ing",
+   "text": "bored = احساس شخص؛ boring = ویژگی عامل احساس",
+   "sec": 9
+  },
+  {
+   "kind": "point",
+   "title": "so یا such؟",
+   "text": "so + صفت/قید؛ such + (a) + صفت + اسم",
+   "sec": 10
+  },
+  {
+   "kind": "point",
+   "title": "عالی + حرف اضافه",
+   "text": "the best student in the class (in/of)",
+   "sec": 14
+  },
+  {
+   "kind": "point",
+   "title": "tag جمله امری",
+   "text": "will you (منفی هم: Don't shout, will you?)",
+   "sec": 17
+  },
+  {
+   "kind": "trap",
+   "title": "«بعد از افعال ربطی»",
+   "text": "صفت نه قید: be، seem، look، feel، taste، sound، become؛ tastes good",
+   "sec": 19
+  },
+  {
+   "kind": "trap",
+   "title": "«although در برابر despite»",
+   "text": "although + جمله کامل؛ despite / in spite of + اسم یا V-ing؛ despite it was غلط",
+   "sec": 19
+  },
+  {
+   "kind": "point",
+   "title": "a few / a little در برابر few / little",
+   "text": "با a = کمی (مثبت)؛ بی a = تقریباً هیچ (منفی)",
+   "sec": 21
+  }
+ ],
+ "cloze": [
+  {
+   "text": "این درس «جزئیات کوچکِ پرتست» را جمع می‌کند: مقایسه صفت‌ها، ____، اسم شمارش‌پذیر، حروف تعریف، حروف اضافه و ربط و سؤال کوتاه تأییدی.",
+   "answer": "صفت و قید",
+   "hint": "۳ کلمه",
+   "sec": 1
+  },
+  {
+   "text": "برخی صفت‌های دوهجایی ____ را می‌پذیرند: common، cruel، gentle، handsome، likely، narrow، pleasant، polite، simple، stupid (و friendly، clever): politer / more polite.",
+   "answer": "هر دو شکل",
+   "hint": "۳ کلمه",
+   "sec": 3
+  },
+  {
+   "text": "____ برای مقدار: less، the least؛ برای اندازه از smaller و the smallest استفاده می‌شود.",
+   "answer": "little",
+   "sec": 3
+  },
+  {
+   "text": "قاعده کلی: صفت نظری پیش از صفت ____ می‌آید: an amazing red coat (نه red amazing coat).",
+   "answer": "عینی",
+   "sec": 7
+  },
+  {
+   "text": "مثال: a ____ carpet؛ a long narrow plastic brush.",
+   "answer": "beautiful old Indian",
+   "hint": "۳ کلمه",
+   "sec": 7
+  },
+  {
+   "text": "صفت اسم را توصیف می‌کند و ____ فعل را: a careful driver / He drives carefully.",
+   "answer": "قید",
+   "sec": 8
+  },
+  {
+   "text": "بعد از ____ (be، seem، look، feel، taste، sound، become) صفت می‌آید، نه قید.",
+   "answer": "افعال ربطی",
+   "hint": "۲ کلمه",
+   "sec": 8
+  },
+  {
+   "text": "جای a پس از such است: ____ pretty dress (نه a such). «so lovely pictures» غلط و «such lovely pictures» درست است.",
+   "answer": "such a",
+   "hint": "۲ کلمه",
+   "sec": 10
+  },
+  {
+   "text": "information، advice، homework و news ____: some advice (نه advices).",
+   "answer": "جمع بسته نمی‌شوند",
+   "hint": "۳ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "news با فعل ____: The news is good.",
+   "answer": "مفرد",
+   "sec": 11
+  },
+  {
+   "text": "____ در آغاز جمله می‌تواند «چون» باشد: Since the blueprint presents the details …, it must be interpreted accurately.",
+   "answer": "since",
+   "sec": 16
+  },
+  {
+   "text": "جمله مثبت ← tag منفی و برعکس، با ____ و ضمیر فاعلی.",
+   "answer": "همان فعل کمکی",
+   "hint": "۳ کلمه",
+   "sec": 17
+  }
+ ],
+ "frequent": [
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 67,
+   "q": "It was a boring weekend………………… anything.",
+   "options": [
+    "I didn't",
+    "I don't do",
+    "I didn't do",
+    "I did"
+   ],
+   "answer": 2,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 67
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1399",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۹",
+   "n": 62,
+   "q": "………………. The blueprint presents the details of the engineer’s plans, it must be interpreted accurately by the contractor.",
+   "options": [
+    "Otherwise",
+    "Since",
+    "Unless",
+    "Although"
+   ],
+   "answer": 3,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1399",
+     "year": "۱۳۹۹",
+     "n": 62
+    }
+   ]
+  }
+ ],
+ "frequent_total": 2
+}

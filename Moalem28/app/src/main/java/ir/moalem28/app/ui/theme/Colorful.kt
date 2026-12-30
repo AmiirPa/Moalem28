@@ -143,7 +143,10 @@ object SubjectPalette {
     fun slot(id: String): Int = index[id] ?: (id.hashCode() and 0x7fffffff)
 }
 
-/** A subject's colour: a slot of the theme harmony (all subjects share the accent's family). */
+/**
+ * A subject's colour (v2.5): its own identity hue ([SubjectIdentity]), readable (≥4.5:1) as text on cards in the
+ * current theme. It used to be a slot of the theme harmony, so every subject looked the same teal.
+ */
 @Composable
 @ReadOnlyComposable
-fun subjectColor(id: String): Color = harmony(SubjectPalette.slot(id))
+fun subjectColor(id: String): Color = MaterialTheme.colorScheme.let { SubjectIdentity.text(id, it.isDark, it.surfaceContainer) }

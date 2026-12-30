@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
 
 /**
- * Keypad phones (small keypad phone): D-pad focus movement in small-screen mode, through the real MainActivity key path
+ * Keypad phones (Hanofer 5300): D-pad focus movement in small-screen mode, through the real MainActivity key path
  * (Activity.dispatchKeyEvent → Compose focus search). Robolectric has no real touch-mode exit, so the first focus is
  * taken the way ScreenHarness.dpad does it; after that every move is a real KEYCODE_DPAD_DOWN / KEYCODE_DPAD_UP.
  * Checks: «down» moves the focus to another element that is lower on the screen (or scrolls the list to reveal it),
@@ -28,7 +28,7 @@ import org.robolectric.annotation.LooperMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
-@Config(sdk = [35], qualifiers = SMALLPHONE_LIGHT)
+@Config(sdk = [35], qualifiers = HANOFER_LIGHT)
 class DpadSmallTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 

@@ -75,6 +75,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -121,6 +123,11 @@ import ir.moalem28.app.ui.components.pressable
 import ir.moalem28.app.ui.go
 import ir.moalem28.app.ui.components.EmptyState
 import ir.moalem28.app.ui.components.subjectIcon
+import ir.moalem28.app.ui.components.CalloutBody
+import ir.moalem28.app.ui.components.CalloutHeader
+import ir.moalem28.app.ui.components.CalloutPos
+import ir.moalem28.app.ui.components.bandBackground
+import ir.moalem28.app.ui.components.calloutPlan
 import androidx.compose.material3.ButtonDefaults
 import ir.moalem28.app.ui.theme.LocalReadPrefs
 import ir.moalem28.app.ui.theme.currentHighlight
@@ -197,7 +204,7 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
                     val read = n.lessons.count { it.id in st.planDone }
                     val codes = n.lessons.sumOf { it.codes.size }
                     SubjectTile(
-                        title = s.title, color = col, icon = subjectIcon(s.id),
+                        title = s.title, color = col, icon = subjectIcon(s.id), subjectId = s.id,
                         line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
                         progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
                         share = Sharing.of(c, s.id),
@@ -240,32 +247,44 @@ private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
     return out.sortedByDescending { it.inTitle }.take(SEARCH_LIMIT)
 }
 
-/** Colourful subject tile used in grids: icon, title, a line of info and a progress bar. */
+/**
+ * Subject tile used in grids (v2.5): a gradient band in the subject's colours with its icon, title and percentage
+ * in white, then a line of info, the share badge and a progress bar. Small screens: solid band, tight padding.
+ */
 @Composable
-fun SubjectTile(title: String, color: Color, line: String, progress: Float?, icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Rounded.MenuBook, share: ir.moalem28.app.data.SubjectShare? = null, onClick: () -> Unit) {
+fun SubjectTile(title: String, color: Color, line: String, progress: Float?, icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Rounded.MenuBook, share: ir.moalem28.app.data.SubjectShare? = null, subjectId: String? = null, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(if (ir.moalem28.app.ui.components.Compact.on) 10.dp else 20.dp)
+    val small = ir.moalem28.app.ui.components.Compact.on
+    val tn = if (subjectId != null) ir.moalem28.app.ui.theme.subjectTones(subjectId) else ir.moalem28.app.ui.theme.tonesOf(color)
+    val shape = RoundedCornerShape(if (small) 10.dp else 20.dp)
     Column(
         Modifier.fillMaxSize().entryAnim().pressable(onClick).clip(shape)
             .background(cs.surfaceContainerLow)
-            .background(ir.moalem28.app.ui.components.compactBrush(Brush.linearGradient(listOf(color.copy(alpha = if (cs.isDark) 0.32f else 0.20f), color.copy(alpha = 0.04f))), color.copy(alpha = if (cs.isDark) 0.32f else 0.20f)))
-            .border(1.dp, color.copy(alpha = if (ir.moalem28.app.ui.components.Compact.on) 0.8f else 0.35f), shape)
-            .padding(if (ir.moalem28.app.ui.components.Compact.on) 8.dp else 14.dp),
+            .border(1.dp, tn.text.copy(alpha = if (small) 0.8f else 0.35f), shape),
     ) {
-        val small = ir.moalem28.app.ui.components.Compact.on
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(icon, color, if (small) 30.dp else 42.dp)
-            Spacer(Modifier.width(if (small) 8.dp else 12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title.fa(), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall)
-                Text(line.fa(), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-                if (share != null && share.label.isNotBlank()) ShareBadge(share, Modifier.padding(top = 4.dp))
+        Row(
+            Modifier.fillMaxWidth().bandBackground(tn).padding(horizontal = if (small) 7.dp else 12.dp, vertical = if (small) 5.dp else 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.size(if (small) 28.dp else 40.dp).clip(CircleShape).background(Color.White.copy(alpha = if (small) 0f else 0.20f))
+                    .border(if (small) 0.dp else 1.dp, Color.White.copy(alpha = 0.45f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { Icon(icon, null, tint = tn.onBand, modifier = Modifier.size(if (small) 22.dp else 24.dp)) }
+            Spacer(Modifier.width(if (small) 6.dp else 10.dp))
+            Text(title.fa(), Modifier.weight(1f), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleSmall, color = tn.onBand, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if (progress != null) {
+                Spacer(Modifier.width(6.dp))
+                Text("${(progress * 100).toInt().fa()}٪", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = tn.onBand)
             }
         }
-        if (progress != null) {
-            Spacer(Modifier.weight(1f))
-            Spacer(Modifier.height(if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 10.dp))
-            SmoothBar(progress, color = color, height = if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 7.dp)
+        Column(Modifier.padding(horizontal = if (small) 8.dp else 14.dp, vertical = if (small) 5.dp else 10.dp).weight(1f, fill = false)) {
+            Text(line.fa(), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+            if (share != null && share.label.isNotBlank()) ShareBadge(share, Modifier.padding(top = 4.dp))
+            if (progress != null) {
+                Spacer(Modifier.height(if (small) 5.dp else 8.dp))
+                SmoothBar(progress, color = tn.text, height = if (small) 5.dp else 7.dp)
+            }
         }
     }
 }
@@ -281,8 +300,11 @@ fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostContro
     }.value
     val codes = remember(n) { n?.lessons?.sumOf { it.codes.size } ?: 0 }
     val subtitle = remember(n?.summary) { n?.summary?.let { ir.moalem28.app.ui.components.summaryLine(it) }?.let { if (it.length > 110) it.take(110).substringBeforeLast(' ') + "…" else it } ?: "" }
+    val tones = ir.moalem28.app.ui.theme.subjectTones(id)
+    val readShare = remember(n, st.planDone) { subjectProgress(c, st, id) }
     ScreenList(title = "درسنامه $title", subtitle = subtitle.fa(), onBack = { nav.popBackStack() }, tint = col,
-        trailing = { IconBadge(subjectIcon(id), col, 40.dp) }, header = {
+        icon = subjectIcon(id), tint2 = tones.band2,
+        trailing = { ir.moalem28.app.ui.components.SubjectEmblem(id, 52.dp, progress = readShare) }, header = {
         Spacer(Modifier.height(10.dp))
         WrapRow {
             if (poolSize > 0) Button(onClick = { nav.go("quizset/$id") }, colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) { Icon(Icons.Rounded.Quiz, null); Spacer(Modifier.width(6.dp)); Text("تست درس (${poolSize.fa()})") }
@@ -299,8 +321,12 @@ fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostContro
             val done = l.id in st.planDone
             FancyCard(onClick = { nav.go("lesson/$id/$i") }, accent = col) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(34.dp).clip(CircleShape).background(if (done) col else col.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {
-                        if (done) Icon(Icons.Rounded.CheckCircle, null, tint = readableOn(col), modifier = Modifier.size(20.dp))
+                    // v2.5: chapter number on a disc in the subject's gradient; a read chapter shows a check instead.
+                    Box(
+                        Modifier.size(34.dp).clip(CircleShape).then(if (done) Modifier.bandBackground(tones, decor = false) else Modifier.background(col.copy(alpha = 0.15f)).border(1.5.dp, col.copy(alpha = 0.55f), CircleShape)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (done) Icon(Icons.Rounded.CheckCircle, null, tint = tones.onBand, modifier = Modifier.size(20.dp))
                         else Text((i + 1).fa(), color = col, fontWeight = FontWeight.Black)
                     }
                     Spacer(Modifier.width(10.dp))
@@ -332,12 +358,13 @@ fun SubjectCodesScreen(c: Content, id: String, nav: NavHostController) {
         item(key = "modebar") { CodesModeBar(pager, { pager = it }, reveal, { reveal = it }, col) }
         if (pager) {
             item(key = "deck") {
-                val all = remember(id) { withCodes.flatMap { (i, l) -> l.codes.map { m -> "فصل ${(i + 1)}: ${l.title}" to m } } }
+                val all = remember(id) { withCodes.flatMap { (i, l) -> groupCodes(l.codes).flatMap { g -> g.codes.map { cd -> ("فصل ${(i + 1)}: ${l.title}" + (if (g.title.isNotEmpty()) " • ${g.num}. ${g.title}" else "")) to cd.numbered() } } } }
                 CodesPager(all, col, "s_$id")
             }
             return@ScreenList
         }
         withCodes.forEach { (i, l) ->
+            val groups = groupCodes(l.codes)
             item(key = "t_${l.id}_$i") {
                 Row(
                     Modifier.fillMaxWidth().clickable { nav.go("lessonm/$id/$i/1") }.padding(end = 8.dp),
@@ -347,20 +374,74 @@ fun SubjectCodesScreen(c: Content, id: String, nav: NavHostController) {
                     Text("باز کردن فصل", style = MaterialTheme.typography.labelMedium, color = col, modifier = Modifier.padding(top = 12.dp))
                 }
             }
-            items(l.codes.withIndex().toList(), key = { "c_${l.id}_$i" + "_" + it.index }) { (k, m) ->
-                RichCodeCard(m, lerpColor(col, Vivid[(i + k) % Vivid.size], 0.22f), stateKey = "c_${l.id}_${i}_$k", startRevealed = reveal)
+            groups.forEach { g ->
+                if (g.title.isNotEmpty()) item(key = "g_${l.id}_${i}_${g.num}") { CodeGroupHeader(g, col) }
+                items(g.codes, key = { "c_${l.id}_$i" + "_" + it.index }) { cd ->
+                    RichCodeCard(cd.numbered(), lerpColor(col, Vivid[(i + cd.index) % Vivid.size], 0.22f), stateKey = "c_${l.id}_${i}_${cd.index}", startRevealed = reveal)
+                }
             }
         }
     }
 }
 
-private enum class LessonMode(val label: String) { NOTES("درسنامه"), CODES("کدینگ"), MAP("مایند مپ") }
+/** A code of a lesson with its place: [index] in the lesson's list (stable state keys), [num] «۱-۲» or «۳». */
+data class NumberedCode(val index: Int, val num: String, val m: Mnemonic) {
+    /** The code with its number in front of the title (the cards show the title in their header). */
+    fun numbered(): Mnemonic = m.copy(title = if (m.title.isBlank()) num else ir.moalem28.app.ui.components.numPrefix(num) + m.title)
+}
+
+/** The codes of one body section (sec, in lesson order): [num] is the group's number, [title] empty = no grouping. */
+data class CodeGroup(val num: String, val title: String, val codes: List<NumberedCode>)
+
+/**
+ * Groups a lesson's codes by the «##» section they belong to (Mnemonic.sec), in the lesson's order, numbered
+ * «۱. عنوان بخش» with codes «۱-۱», «۱-۲» … Codes without a section go last («سایر کدها»). When no code has a
+ * section, one flat list numbered «۱»، «۲» … is returned (title empty: no header).
+ */
+fun groupCodes(codes: List<Mnemonic>): List<CodeGroup> {
+    if (codes.none { it.sec > 0 }) return listOf(CodeGroup("", "", codes.mapIndexed { i, m -> NumberedCode(i, (i + 1).fa(), m) }))
+    val bySec = codes.withIndex().groupBy { if (it.value.sec > 0) it.value.sec else Int.MAX_VALUE }
+    return bySec.keys.sorted().mapIndexed { gi, k ->
+        val list = bySec.getValue(k)
+        val g = (gi + 1).fa()
+        val title = if (k == Int.MAX_VALUE) "سایر کدها" else list.firstNotNullOfOrNull { it.value.secT.trim().ifBlank { null } } ?: "بخش ${k.fa()}"
+        CodeGroup(g, ir.moalem28.app.ui.components.stripInline(title).trim(), list.mapIndexed { j, iv -> NumberedCode(iv.index, "$g-${(j + 1).fa()}", iv.value) })
+    }
+}
+
+/** Numbered header of a group of codes: «۱. عنوان بخش». */
+@Composable
+private fun CodeGroupHeader(g: CodeGroup, color: Color) {
+    val small = ir.moalem28.app.ui.components.Compact.on
+    Row(
+        Modifier.fillMaxWidth().padding(start = if (small) 6.dp else 16.dp, end = if (small) 6.dp else 16.dp, top = if (small) 6.dp else 12.dp, bottom = if (small) 1.dp else 3.dp)
+            .semantics(mergeDescendants = true) { heading() },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(g.num, Modifier.clip(RoundedCornerShape(if (small) 6.dp else 8.dp)).background(color).padding(horizontal = if (small) 6.dp else 9.dp, vertical = 1.dp),
+            color = readableOn(color), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black)
+        Spacer(Modifier.width(if (small) 5.dp else 8.dp))
+        Text(g.title.fa(), Modifier.weight(1f), style = if (small) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = color)
+    }
+}
+
+private enum class LessonMode(val label: String) {
+    NOTES("درسنامه"), CODES("کدینگ"), MAP("مایند مپ"),
+    // Study sections (codes/extras): shown as a chips row under the tabs, not as tabs (route mode 3..5).
+    KEYS("نکات مهم و تستی"), CLOZE("جای خالی"), FREQ("سؤالات پرتکرار");
+    val study: Int get() = ordinal - 3
+}
 
 private fun Lesson.modes(): List<LessonMode> = buildList {
     add(LessonMode.NOTES)
     if (codes.isNotEmpty()) add(LessonMode.CODES)
     if (hasMindmap) add(LessonMode.MAP)
+    if (keyPoints.isNotEmpty()) add(LessonMode.KEYS)
+    if (cloze.isNotEmpty()) add(LessonMode.CLOZE)
+    if (frequent.isNotEmpty()) add(LessonMode.FREQ)
 }
+
+private val LessonMode.isTab: Boolean get() = ordinal < 3
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -371,7 +452,7 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
     val scope = rememberCoroutineScope()
     val cur = n.lessons[pager.currentPage]
     val col = subjectColor(id)
-    var modeIdx by rememberSaveable { mutableIntStateOf(initialMode.coerceIn(0, 2)) }
+    var modeIdx by rememberSaveable { mutableIntStateOf(initialMode.coerceIn(0, LessonMode.entries.size - 1)) }
     val wanted = LessonMode.entries[modeIdx]
     val curModes = cur.modes()
     val mode = if (wanted in curModes) wanted else LessonMode.NOTES
@@ -391,21 +472,43 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
             tint = col,
             trailing = { IconButton(onClick = { nav.go("settings") }) { Icon(Icons.Rounded.TextFields, "تنظیم متن", tint = col) } },
             compactTitleLines = 1,
+            icon = subjectIcon(id), tint2 = ir.moalem28.app.ui.theme.subjectTones(id).band2,
         ) {
             val compact = ir.moalem28.app.ui.components.Compact.on
-            // Small screens: the subtitle already says «فصل x از n»; the progress bar is dropped to save height.
+            // Small screens: the subtitle already says «فصل x از n»; the progress row is dropped to save height.
             if (!compact) {
-                Spacer(Modifier.height(6.dp))
-                SmoothBar((pager.currentPage + 1f) / n.lessons.size, color = col)
+                // v2.5: the subject emblem in a ring of the subject's read share, the position bar and the counts.
+                val readCount = remember(n, st.planDone) { n.lessons.withIndex().count { (i, l) -> l.id.ifBlank { "${id}_$i" } in st.planDone } }
+                val curRead = cur.id.ifBlank { "${id}_${pager.currentPage}" } in st.planDone
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ir.moalem28.app.ui.components.SubjectEmblem(id, 46.dp, progress = readCount.toFloat() / n.lessons.size)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        SmoothBar((pager.currentPage + 1f) / n.lessons.size, color = col)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "خوانده‌شده: ${readCount.fa()} از ${n.lessons.size.fa()} فصل" + if (curRead) " • این فصل ✓" else "",
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                        )
+                    }
+                }
             }
-            if (curModes.size > 1) {
+            val tabModes = curModes.filter { it.isTab }
+            if (tabModes.size > 1 || cur.hasExtras) {
                 Spacer(Modifier.height(if (compact) 3.dp else 10.dp))
                 // Segmented tabs with a sliding indicator (درسنامه / کدینگ / مایند مپ).
                 SlidingTabs(
-                    labels = curModes.map { it.label },
-                    icons = curModes.map { m -> when (m) { LessonMode.NOTES -> Icons.Rounded.MenuBook; LessonMode.CODES -> Icons.Rounded.AutoAwesome; LessonMode.MAP -> Icons.Rounded.AccountTree } },
-                    selected = curModes.indexOf(mode).coerceAtLeast(0), color = col,
-                ) { i -> modeIdx = curModes[i].ordinal }
+                    labels = tabModes.map { it.label },
+                    icons = tabModes.map { m -> when (m) { LessonMode.CODES -> Icons.Rounded.AutoAwesome; LessonMode.MAP -> Icons.Rounded.AccountTree; else -> Icons.Rounded.MenuBook } },
+                    // While a study section is open, the درسنامه tab stays marked (the section belongs to it).
+                    selected = tabModes.indexOf(if (mode.isTab) mode else LessonMode.NOTES).coerceAtLeast(0), color = col,
+                ) { i -> modeIdx = tabModes[i].ordinal }
+            }
+            // v2.6: «نکات مهم و تستی / جای خالی / سؤالات پرتکرار» of this lesson (only when it has them).
+            if (cur.hasExtras) {
+                Spacer(Modifier.height(if (compact) 3.dp else 8.dp))
+                StudyChips(cur, id, if (mode.isTab) -1 else mode.study) { s -> modeIdx = if (s < 0) LessonMode.NOTES.ordinal else LessonMode.entries[s + 3].ordinal }
             }
         }
         HorizontalPager(
@@ -434,10 +537,15 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
                         centered {
                             item { Text("کدهای حفظی این فصل؛ اول از خودت بپرس «یادت هست؟»، بعد کارت را برگردان.", Modifier.padding(horizontal = 20.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             item { CodesModeBar(codesPager, { codesPager = it }, codesReveal, { codesReveal = it }, col) }
-                            if (codesPager) item { CodesPager(l.codes.map { "" to it }, col, "l_${l.id}_$page") }
-                            else items(l.codes.size) { k -> RichCodeCard(l.codes[k], lerpColor(col, Vivid[k % Vivid.size], 0.22f), stateKey = "l_${l.id}_${page}_$k", startRevealed = codesReveal) }
+                            val groups = groupCodes(l.codes)
+                            if (codesPager) item { CodesPager(groups.flatMap { g -> g.codes.map { cd -> (if (g.title.isNotEmpty()) "${g.num}. ${g.title}" else "") to cd.numbered() } }, col, "l_${l.id}_$page") }
+                            else groups.forEach { g ->
+                                if (g.title.isNotEmpty()) item(key = "g_${g.num}") { CodeGroupHeader(g, col) }
+                                items(g.codes, key = { "k_${it.index}" }) { cd -> RichCodeCard(cd.numbered(), lerpColor(col, Vivid[cd.index % Vivid.size], 0.22f), stateKey = "l_${l.id}_${page}_${cd.index}", startRevealed = codesReveal) }
+                            }
                         }
                     }
+                    LessonMode.KEYS, LessonMode.CLOZE, LessonMode.FREQ -> StudySection(l, id, m.study)
                     LessonMode.NOTES -> LessonNotes(c, st, vm, id, page, l, n.lessons.size, col, nav) { target -> scope.launch { pager.animateScrollToPage(target) } }
                 }
             }
@@ -465,6 +573,7 @@ private fun LessonNotes(
     }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val compact = ir.moalem28.app.ui.components.Compact.on
+    val plan = remember(blocks) { calloutPlan(blocks) { (it as? MdBlock.H)?.text } }
     // Keypad phones: each text block takes D-pad focus (ring); a block taller than the screen is scrolled through
     // first, and «down» past the last block scrolls the list (MainActivity → KeyScroll).
     val vp = remember { arrayOf<androidx.compose.ui.geometry.Rect?>(null) }
@@ -477,7 +586,18 @@ private fun LessonNotes(
         centered {
             items(blocks.size, contentType = { blocks[it].type }) { i ->
                 androidx.compose.runtime.CompositionLocalProvider(LocalLessonAccent provides col) {
-                    if (compact) Box(Modifier.dpadBlock(listState) { vp[0] }) { RenderBlock(blocks[i]) } else RenderBlock(blocks[i])
+                    // v2.5: «از صفر», «اگر فقط ۱۰ دقیقه», «دام‌های رایج», «جمع‌بندی» are boxed callouts (icon + tint).
+                    val cp = plan[i]
+                    val block: @Composable () -> Unit = {
+                        val b = blocks[i]
+                        if (cp == null) RenderBlock(b)
+                        else if (b is MdBlock.H) CalloutHeader(inline(b.text, markStyle()), cp.first, cp.second == CalloutPos.SOLO, LocalReadPrefs.current.textAlign)
+                        // Inside a callout, bold text, bullets and table headers take the callout's colour.
+                        else CalloutBody(cp.first, cp.second) {
+                            androidx.compose.runtime.CompositionLocalProvider(LocalLessonAccent provides ir.moalem28.app.ui.components.calloutTones(cp.first).text) { RenderBlock(b) }
+                        }
+                    }
+                    if (compact) Box(Modifier.dpadBlock(listState) { vp[0] }) { block() } else block()
                 }
             }
             item {
@@ -593,7 +713,9 @@ private fun MdTableRow(b: MdBlock.TRow, mk: ir.moalem28.app.ui.components.Inline
         topStart = if (b.r == 0) rad else 0.dp, topEnd = if (b.r == 0) rad else 0.dp,
         bottomStart = if (b.last) rad else 0.dp, bottomEnd = if (b.last) rad else 0.dp,
     )
-    val bg = if (b.r == 0) cs.primaryContainer else if (b.r % 2 == 0) cs.surfaceContainerHigh else cs.surfaceContainer
+    // v2.5: header tinted with the subject colour, zebra rows with a faint wash of it.
+    val tt = tableTones(LocalLessonAccent.current ?: cs.primary)
+    val bg = if (b.r == 0) tt.head else if (b.r % 2 == 0) tt.zebra else cs.surfaceContainer
     val line = cs.outlineVariant
     val texts = remember(b, mk) { b.cells.map { if (b.r == 0) AnnotatedString(ir.moalem28.app.ui.components.stripInline(it).replace("<br>", "\n").fa()) else inline(it, mk) } }
     val style = MaterialTheme.typography.bodyMedium.copy(textAlign = if (b.r == 0) TextAlign.Center else cellAlign)
@@ -619,8 +741,8 @@ private fun MdTableRow(b: MdBlock.TRow, mk: ir.moalem28.app.ui.components.Inline
     ) {
         texts.forEachIndexed { c, t ->
             Text(
-                t, color = if (b.r == 0) cs.onPrimaryContainer else cs.onSurface,
-                fontWeight = if (b.r == 0) FontWeight.Black else null,
+                t, color = if (b.r == 0) tt.headFg else cs.onSurface,
+                fontWeight = if (b.r == 0) FontWeight.Black else if (c == 0) FontWeight.Bold else null,
                 style = style,
                 modifier = Modifier.weight(b.weights[c]).padding(horizontal = 8.dp, vertical = 7.dp),
             )
@@ -681,6 +803,20 @@ fun inline(text: String, mark: ir.moalem28.app.ui.components.InlineMarks = ir.mo
 @Composable
 fun markStyle(): ir.moalem28.app.ui.components.InlineMarks =
     ir.moalem28.app.ui.components.inlineMarks(LocalLessonAccent.current ?: MaterialTheme.colorScheme.primary, tintBold = true)
+
+/** Table colours from the lesson accent: header band + its text (≥4.5:1) and the zebra wash. */
+data class TableTones(val head: Color, val headFg: Color, val zebra: Color)
+
+@Composable
+fun tableTones(accent: Color): TableTones {
+    val cs = MaterialTheme.colorScheme
+    return remember(accent, cs.surfaceContainer, cs.onSurface) {
+        val dark = cs.isDark
+        val head = lerpColor(cs.surfaceContainer, accent, if (dark) 0.34f else 0.20f)
+        val fg = ir.moalem28.app.ui.theme.fixContrast(if (dark) lerpColor(accent, Color.White, 0.65f) else lerpColor(accent, Color.Black, 0.45f), head, 4.5f)
+        TableTones(head, fg, lerpColor(cs.surfaceContainer, accent, if (dark) 0.09f else 0.05f))
+    }
+}
 
 /** Accent of the subject being read (lesson headings, bullets, table header). */
 val LocalLessonAccent = androidx.compose.runtime.compositionLocalOf<Color?> { null }
@@ -790,11 +926,12 @@ fun MdTableView(rows: List<List<String>>, mk: ir.moalem28.app.ui.components.Inli
     val pr = LocalReadPrefs.current
     val ncol = rows.maxOf { it.size }.coerceAtLeast(1)
     val norm = remember(rows) { rows.map { r -> List(ncol) { r.getOrElse(it) { "" } } } }
-    // Same table look everywhere: primary-container header, surfaceContainer body, outlineVariant grid.
-    val head = cs.primaryContainer
-    val headFg = cs.onPrimaryContainer
+    // Same table look everywhere (v2.5): subject-tinted header, faintly tinted zebra rows, outlineVariant grid.
+    val tt = tableTones(LocalLessonAccent.current ?: cs.primary)
+    val head = tt.head
+    val headFg = tt.headFg
     val line = cs.outlineVariant
-    val zebra = cs.surfaceContainerHigh
+    val zebra = tt.zebra
     val cellAlign = when (pr.align) { "center" -> TextAlign.Center; "left" -> TextAlign.Left; "right" -> TextAlign.Right; else -> TextAlign.Start }
     val shape = RoundedCornerShape(14.dp)
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()) {

@@ -399,8 +399,63 @@ data class Lesson(
     val mindmap: MindNode? = null,
     /** Optional lesson-tagged authored questions. */
     val questions: List<LessonQ> = emptyList(),
+    /** Optional «نکات مهم و تستی» (codes/extras, see SCHEMA.md). Older notes.json without it still parses. */
+    @kotlinx.serialization.SerialName("key_points") val keyPoints: List<KeyPoint> = emptyList(),
+    /** Optional «جای خالی» items. */
+    val cloze: List<Cloze> = emptyList(),
+    /** Optional «سؤالات پرتکرار»: past questions linked to this lesson, most repeated first. */
+    val frequent: List<FrequentQ> = emptyList(),
+    /** How many past questions (all booklets) were linked to this lesson. */
+    @kotlinx.serialization.SerialName("frequent_total") val frequentTotal: Int = 0,
 ) {
     val hasMindmap: Boolean get() = mindmap != null && (mindmap.t.isNotBlank() || mindmap.c.isNotEmpty())
+    val hasExtras: Boolean get() = keyPoints.isNotEmpty() || cloze.isNotEmpty() || frequent.isNotEmpty()
+}
+
+/** One «نکته مهم/تستی»: kind = "point" | "trap"; sec = lesson section number (0 = unknown). */
+@Serializable
+data class KeyPoint(val kind: String = "point", val title: String = "", val text: String = "", val sec: Int = 0) {
+    val isTrap: Boolean get() = kind == "trap"
+}
+
+/** Fill-in-the-blank: text holds exactly one «____». hint = عدد / سال / «۲ کلمه» (optional). */
+@Serializable
+data class Cloze(val text: String = "", val answer: String = "", val hint: String = "", val sec: Int = 0) {
+    /** Text before / after the blank. */
+    val parts: Pair<String, String> get() {
+        val i = text.indexOf("____")
+        return if (i < 0) text to "" else text.substring(0, i) to text.substring(i + 4)
+    }
+}
+
+@Serializable
+data class SeenAt(@kotlinx.serialization.SerialName("exam_id") val examId: String = "", val year: String = "", val n: Int = 0)
+
+/** A past question that keeps coming back (times = distinct exam sittings). */
+@Serializable
+data class FrequentQ(
+    @kotlinx.serialization.SerialName("exam_id") val examId: String = "",
+    val exam: String = "",
+    val year: String = "",
+    val n: Int = 0,
+    val q: String = "",
+    val options: List<String> = emptyList(),
+    val answer: Int = -1,
+    val keyType: String = "",
+    val explain: String = "",
+    val img: String = "",
+    val pimg: String = "",
+    val times: Int = 1,
+    val booklets: Int = 1,
+    val seen: List<SeenAt> = emptyList(),
+) {
+    val hasKey: Boolean get() = answer in options.indices
+    /** «کلید رسمی» / «کلید احتمالی» / «بدون کلید». */
+    val keyLabel: String get() = when {
+        !hasKey || keyType == "none" -> "بدون کلید"
+        keyType == "official" -> "کلید رسمی"
+        else -> "کلید احتمالی"
+    }
 }
 
 /** A memory code: what is memorised, the code phrase/acronym, and how it maps. */
@@ -417,6 +472,10 @@ data class Mnemonic(
     val emoji: String = "",
     /** Optional colour, "#RRGGBB" (string or number). */
     val color: kotlinx.serialization.json.JsonElement? = null,
+    /** Optional 1-based index of the lesson body's «##» section this code belongs to (0 = unknown). */
+    @kotlinx.serialization.SerialName("sec") val sec: Int = 0,
+    /** Optional heading of that section. */
+    @kotlinx.serialization.SerialName("sec_t") val secT: String = "",
 )
 
 /** Mind map node: t = text, c = children (any width, up to ~4 levels). */

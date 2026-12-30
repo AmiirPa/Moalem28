@@ -2,125 +2,74 @@
  "codes": [
   {
    "title": "so/too و neither/either",
-   "code": "«سو جلو، تو تهِ صف: آره؛ نایدر جلو، ایدر تهِ صف: نه»",
-   "explain": "مثبت: so does Reza / Reza does too؛ منفی: neither does Nima / Nima doesn't either. نکته تستی: بعد از never و hardly، neither با فعل کمکی مثبت (neither does، نه neither doesn't).",
-   "kind": "مقایسه/تقابل",
+   "code": "«so جلو، too تهِ صف: «من هم آره»؛ neither جلو، either تهِ صف: «من هم نه»»",
+   "explain": "مثبت: and so does Reza / Reza does too؛ منفی: and neither does Nima / Nima doesn't either. نکته تستی: never، hardly، seldom جمله را منفی می‌کنند ← neither با فعل کمکی مثبت (neither does، نه neither doesn't). فعل کمکی از جمله اول گرفته می‌شود.",
+   "kind": "تقابل",
    "keys": [
     [
-     "سو جلو",
-     "so + aux + فاعل"
+     "so جلو",
+     "so + فعل کمکی + فاعل"
     ],
     [
-     "تو تهِ صف",
-     "فاعل + aux + too"
+     "too تهِ صف",
+     "فاعل + فعل کمکی + too"
     ],
     [
-     "نایدر جلو",
-     "neither + aux مثبت + فاعل"
+     "neither جلو",
+     "neither + فعل کمکی مثبت + فاعل"
     ],
     [
-     "ایدر تهِ صف",
-     "فاعل + aux منفی + either"
+     "either تهِ صف",
+     "فاعل + فعل کمکی منفی + either"
     ]
    ],
-   "emoji": "🙋"
+   "emoji": "🙋",
+   "sec": 3,
+   "sec_t": "موافقت کوتاه: so، neither، too، either"
   },
   {
-   "title": "شرطی وارونه",
-   "code": "«if که حذف شود، فعل کمکی جلوی فاعل می‌نشیند؛ هرچه از واقعیت دورتر، فعل عقب‌تر: نوع یک Should (ممکن)، نوع دو Were (خیال)، نوع سه Had (گذشته رفته)»",
-   "explain": "نوع یک Should ← Should you need help = If you need help (ممکن)\nنوع دو Were ← Were I you = If I were you (خیال حال)\nنوع سه Had ← Had Terry understood = If Terry had understood (گذشته رفته)\nفعل کمکی جلوی فاعل ← if حذف و جای فاعل و فعل کمکی عوض می‌شود\nنکته تستی: Had I known درست است؛ If had I known غلط است (if و وارونگی با هم نمی‌آیند).",
-   "kind": "مقایسه/تقابل",
+   "title": "Hardly … when و No sooner … than",
+   "code": "«sooner تفضیلی است، پس than می‌خواهد؛ hardly هنوز ننشسته بود که when زنگ زد»",
+   "explain": "No sooner had the game started than…؛ Hardly / Scarcely / Barely had we sat down when… هر دو معمولاً با گذشته کامل و وارونگی. دام: No sooner … when غلط است؛ Hardly we had left غلط (Hardly had we left).",
+   "kind": "تقابل",
    "keys": [
     [
-     "نوع یک Should",
-     "Should ← شرطی اول"
+     "sooner تفضیلی است، پس than",
+     "No sooner … than"
     ],
     [
-     "نوع دو Were",
-     "Were ← شرطی دوم"
-    ],
-    [
-     "نوع سه Had",
-     "Had ← شرطی سوم"
+     "hardly هنوز ننشسته بود که when",
+     "Hardly / Scarcely / Barely … when"
     ]
    ],
-   "emoji": "🔃"
+   "emoji": "⏱️",
+   "sec": 5,
+   "sec_t": "وارونگی بعد از قیدهای منفی و محدودکننده (تکمیلی)"
   },
   {
-   "title": "وجه التزامی",
-   "code": "«مهم، ضروری، لازم، حیاتی؛ پیشنهاد، توصیه، اصرار، مطالبه ← فعلِ لُخت: بی s، بی to»",
-   "explain": "It is important/essential/necessary/vital that …؛ suggest/recommend/insist/demand that … + فعل ساده: that he study (نه studies).",
-   "kind": "جمله‌سازی",
+   "title": "so … that و such … that",
+   "code": "«so تنها با صفت می‌آید؛ such با «یک» و اسم: such a hard test»",
+   "explain": "so + صفت/قید + that (so hard that)؛ such + a/an + صفت + اسم + that (such a hard test that). وارونه: So difficult has science become that… too + صفت + to (منفی)؛ صفت + enough + to (مثبت).",
+   "kind": "تقابل",
    "keys": [
     [
-     "مهم",
-     "important"
+     "so تنها با صفت",
+     "so + صفت/قید + that"
     ],
     [
-     "ضروری",
-     "essential"
-    ],
-    [
-     "لازم",
-     "necessary"
-    ],
-    [
-     "حیاتی",
-     "vital"
-    ],
-    [
-     "پیشنهاد",
-     "suggest"
-    ],
-    [
-     "توصیه",
-     "recommend"
-    ],
-    [
-     "اصرار",
-     "insist"
-    ],
-    [
-     "مطالبه",
-     "demand"
-    ],
-    [
-     "فعلِ لُخت",
-     "base form"
+     "such با «یک» و اسم",
+     "such a + صفت + اسم + that"
     ]
    ],
-   "emoji": "📜"
-  },
-  {
-   "title": "استنتاج با وجهی‌ها",
-   "code": "«ماست = مطمئنم، کَنت = محاله، مِی/مایت/کود = شاید، شود هَو = حیف شد!»",
-   "explain": "must have + p.p. یقین مثبت (must have passed)، can't have یقین منفی، may/might/could have احتمال، should have = باید می‌شد و نشد. حال: might be sleeping.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "ماست",
-     "must"
-    ],
-    [
-     "کَنت",
-     "can't"
-    ],
-    [
-     "مِی/مایت/کود",
-     "may / might / could"
-    ],
-    [
-     "شود هَو",
-     "should have + p.p."
-    ]
-   ],
-   "emoji": "🔮"
+   "emoji": "⚖️",
+   "sec": 6,
+   "sec_t": "so … that، such … that، too … to، enough"
   },
   {
    "title": "جمله‌واره وصفی کاهش‌یافته",
    "code": "«نیش‌خورده‌ها bitten، ایستاده‌ها standing: who/which + be را بردار»",
-   "explain": "معنای مجهول ← p.p. (people bitten by a mosquito، computers left on)؛ معنای معلوم ← V-ing (the man standing at the door). دام: people who bitten غلط است.",
-   "kind": "مقایسه/تقابل",
+   "explain": "وقتی ضمیر موصولی فاعل است، who/which + be حذف می‌شود: معنای مجهول ← p.p. (people bitten by a mosquito، computers left on)؛ معنای معلوم ← V-ing (the man standing at the door). دام: people who bitten غلط است؛ As listening هم غلط است.",
+   "kind": "تقابل",
    "keys": [
     [
      "نیش‌خورده‌ها bitten",
@@ -129,102 +78,169 @@
     [
      "ایستاده‌ها standing",
      "معلوم ← V-ing"
-    ]
-   ],
-   "emoji": "🦟"
-  },
-  {
-   "title": "so … that و such … that",
-   "code": "«سو تنها با صفت می‌آید؛ ساچ با «یک» و اسم: such a hard test»",
-   "explain": "so + صفت/قید + that (so hard that)؛ such + a/an + صفت + اسم + that (such a hard test that). وارونه: So difficult has science become that …",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "سو تنها",
-     "so + صفت"
     ],
     [
-     "ساچ با «یک»",
-     "such a + صفت + اسم"
+     "who/which + be را بردار",
+     "حذف ضمیر موصولی فاعلی + be"
     ]
    ],
-   "emoji": "⚖️"
+   "emoji": "🦟",
+   "sec": 7,
+   "sec_t": "جمله‌واره وصفی کاهش‌یافته (Reduced Relative Clause)"
   },
   {
-   "title": "Hardly … when و No sooner … than",
-   "code": "«سونر (sooner) خودش صفت تفضیلی است، پس مثل هر تفضیلی than می‌خواهد؛ هاردلی هنوز ننشسته when زنگ خورد»",
-   "explain": "صفت تفضیلی ← sooner یعنی «زودتر»، پس than می‌گیرد: No sooner had the game started than …\nهنوز ننشسته when ← Hardly / Scarcely / Barely had we sat down when …\nنکته تستی: هر دو معمولاً با گذشته کامل و وارونگی می‌آیند؛ No sooner … when غلط است.",
-   "kind": "مقایسه/تقابل",
+   "title": "وجه التزامی",
+   "code": "«مهم است، ضروری است، پیشنهاد کرد، اصرار کرد که… فعل لُخت بیاید: بی s، بی to»",
+   "explain": "It is important/essential/necessary/vital that… و suggest/recommend/insist/demand that… + فعل ساده: The teacher suggested that he study more (نه studies).",
+   "kind": "جمله‌سازی",
    "keys": [
     [
-     "صفت تفضیلی",
-     "No sooner … than"
+     "مهم است",
+     "important that"
     ],
     [
-     "هنوز ننشسته when",
-     "Hardly / Scarcely / Barely … when"
+     "ضروری است",
+     "essential / necessary / vital that"
+    ],
+    [
+     "پیشنهاد کرد",
+     "suggest / recommend that"
+    ],
+    [
+     "اصرار کرد",
+     "insist / demand that"
+    ],
+    [
+     "فعل لُخت",
+     "فعل ساده بی s و بی to"
     ]
    ],
-   "emoji": "⏱️"
+   "emoji": "📜",
+   "sec": 9,
+   "sec_t": "وجه التزامی (Subjunctive)"
   },
   {
-   "title": "used to یا be used to",
-   "code": "«used to تنها یک خاطره است و فعل ساده می‌گیرد؛ وقتی be یا get کنارش بیاید یعنی خو گرفته‌ای و ing می‌گیرد»",
-   "explain": "She used to be a runner (عادت گذشته که دیگر نیست). I'm used to speaking in public (عادت دارم)، I'll get used to it (عادت می‌کنم). منفی used to: didn't use to.",
-   "kind": "مقایسه/تقابل",
+   "title": "استنتاج با وجهی‌ها",
+   "code": "«must = مطمئنم، can't = محاله، might = شاید، should have = حیف، نشد!»",
+   "explain": "must have + p.p. یقین مثبت درباره گذشته (He must have passed)؛ can't have یقین منفی؛ may/might/could have احتمال؛ should have = باید می‌شد و نشد. حال: The baby might be sleeping.",
+   "kind": "تقابل",
    "keys": [
     [
-     "خاطره",
-     "used to + فعل ساده"
+     "must = مطمئنم",
+     "must (have) = یقین مثبت"
     ],
     [
-     "خو گرفته‌ای",
-     "be/get used to + V-ing"
+     "can't = محاله",
+     "can't (have) = یقین منفی"
+    ],
+    [
+     "might = شاید",
+     "may/might/could = احتمال"
+    ],
+    [
+     "should have = حیف، نشد",
+     "انتظار برآورده‌نشده"
     ]
    ],
-   "emoji": "🔁"
+   "emoji": "🔮",
+   "sec": 10,
+   "sec_t": "استنتاج با افعال وجهی"
   },
   {
-   "title": "wish یک قدم عقب",
-   "code": "«آرزو همیشه یک پله عقب می‌رود: امروز را با گذشته ساده می‌خواهی، دیروز را با گذشته کامل؛ از دست دیگران دلخوری؟ would»",
-   "explain": "I wish I lived closer (حال ← گذشته ساده)؛ They wish they hadn't eaten so much (گذشته ← گذشته کامل)؛ I wish you wouldn't borrow my clothes (دلخوری ← would). if only قوی‌تر از wish.",
+   "title": "شرطی وارونه",
+   "code": "«if کلاهش را برمی‌دارد و Should، Were، Had جلوی فاعل می‌دوند»",
+   "explain": "Should you need help = If you need help (نوع اول)؛ Were I you = If I were you (نوع دوم)؛ Had Terry understood = If Terry had understood (نوع سوم). دام: If had I known غلط است (if و وارونگی با هم نمی‌آیند)؛ If Terry has understood با would not have نمی‌خورد.",
    "kind": "تصویرسازی",
    "keys": [
     [
-     "امروز",
-     "wish + گذشته ساده"
+     "if کلاهش را برمی‌دارد",
+     "حذف if"
     ],
     [
-     "دیروز",
-     "wish + گذشته کامل"
+     "Should",
+     "شرطی اول وارونه"
     ],
     [
-     "دلخوری",
-     "wish + would"
+     "Were",
+     "شرطی دوم وارونه"
+    ],
+    [
+     "Had",
+     "شرطی سوم وارونه"
+    ],
+    [
+     "جلوی فاعل می‌دوند",
+     "فعل کمکی پیش از فاعل"
     ]
    ],
-   "emoji": "🌠"
+   "emoji": "🔃",
+   "sec": 12,
+   "sec_t": "شرطی مختلط (Mixed Conditional)"
   },
   {
-   "title": "عقب‌بری نقل قول",
-   "code": "«قصه‌گو همه را یک پله عقب می‌برد: امروز دیروز می‌شود، دیروز پریروز؛ فقط پریروز (گذشته کامل) جای عقب‌تری ندارد و همان‌جا می‌ماند»",
-   "explain": "امروز دیروز می‌شود ← حال ساده به گذشته ساده (work ← worked)\nدیروز پریروز ← حال کامل و گذشته ساده به گذشته کامل (has hurt ← had hurt، lived ← had lived)\nهمان‌جا می‌ماند ← گذشته کامل تغییر نمی‌کند\nهمراهش: will ← would؛ tomorrow ← the next day؛ ago ← before\nنکته تستی: گذشته کامل در نقل‌قول هیچ پله عقب‌تری ندارد.",
+   "title": "wish یک پله عقب",
+   "code": "«آرزو همیشه یک پله عقب می‌رود؛ از دست دیگران دلخوری؟ would»",
+   "explain": "حال ← گذشته ساده: I wish I lived closer؛ گذشته ← گذشته کامل: They wish they hadn't eaten so much؛ دلخوری از کار دیگران ← would: I wish you wouldn't borrow my clothes. if only قوی‌تر از wish است.",
    "kind": "تصویرسازی",
    "keys": [
     [
-     "امروز دیروز می‌شود",
-     "حال ساده ← گذشته ساده"
+     "یک پله عقب",
+     "حال ← گذشته ساده؛ گذشته ← گذشته کامل"
     ],
     [
-     "دیروز پریروز",
-     "گذشته ساده و حال کامل ← گذشته کامل"
+     "دلخوری؟ would",
+     "wish + would برای کار دیگران"
+    ]
+   ],
+   "emoji": "🌠",
+   "sec": 13,
+   "sec_t": "wish و if only (کامل)"
+  },
+  {
+   "title": "عقب‌بری نقل‌قول",
+   "code": "«قصه‌گو همه را یک پله عقب می‌برد، جز گذشته کامل که پله‌ای پشتش نیست»",
+   "explain": "حال ساده ← گذشته ساده (work ← worked)؛ حال کامل و گذشته ساده ← گذشته کامل (has hurt ← had hurt)؛ will ← would؛ tomorrow ← the next day؛ ago ← before؛ گذشته کامل تغییر نمی‌کند. اگر گفته هنوز درست باشد، عقب‌بری لازم نیست.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "یک پله عقب",
+     "پس‌روی زمان در نقل غیرمستقیم"
     ],
     [
-     "همان‌جا می‌ماند",
+     "جز گذشته کامل",
      "گذشته کامل تغییر نمی‌کند"
     ]
    ],
-   "emoji": "🔙"
+   "emoji": "🔙",
+   "sec": 16,
+   "sec_t": "نقل قول غیرمستقیم (Reported Speech) و عقب‌بری زمان"
+  },
+  {
+   "title": "جفت‌های فعل دوکلمه‌ای",
+   "code": "«put on بپوش، take off دربیار؛ put off عقب بینداز، call off کنسل کن»",
+   "explain": "put on = پوشیدن ↔ take off = درآوردن (و برخاستن هواپیما)؛ put off = به تعویق انداختن ↔ call off = لغو کردن. دیگر پرکاربردها: find out (فهمیدن)، carry out (اجرا کردن)، run out of (تمام کردن)، look forward to + V-ing.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "put on بپوش",
+     "put on = پوشیدن"
+    ],
+    [
+     "take off دربیار",
+     "take off = درآوردن"
+    ],
+    [
+     "put off عقب بینداز",
+     "put off = به تعویق انداختن"
+    ],
+    [
+     "call off کنسل کن",
+     "call off = لغو کردن"
+    ]
+   ],
+   "emoji": "🧥",
+   "sec": 21,
+   "sec_t": "افعال دوکلمه‌ای (Phrasal Verbs) پرکاربرد"
   }
  ],
  "mindmap": {

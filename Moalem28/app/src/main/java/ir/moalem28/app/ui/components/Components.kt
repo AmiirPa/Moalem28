@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -58,6 +59,20 @@ import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.HistoryEdu
+import androidx.compose.material.icons.rounded.Policy
+import androidx.compose.material.icons.rounded.CastForEducation
+import androidx.compose.material.icons.rounded.Hub
+import androidx.compose.material.icons.rounded.Functions
+import androidx.compose.material.icons.rounded.Draw
+import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.PsychologyAlt
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Mosque
+import androidx.compose.material.icons.rounded.MilitaryTech
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.EmojiFlags
+import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -271,13 +286,18 @@ fun HeroHeader(
     trailing: (@Composable () -> Unit)? = null,
     /** Title lines in small-screen mode (a header with tabs below it keeps the title to one line). */
     compactTitleLines: Int = 2,
+    /** Subject screens (v2.5): the subject's icon, drawn as a big faint watermark, and its gradient partner colour. */
+    icon: ImageVector? = null,
+    tint2: Color? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val cs = MaterialTheme.colorScheme
-    if (Compact.on) { CompactHeader(title, subtitle, modifier, onBack, tint, trailing, content, compactTitleLines); return }
+    if (Compact.on) { CompactHeader(title, subtitle, modifier, onBack, tint, trailing, content, compactTitleLines, icon); return }
     val dark = cs.background.luminance() < 0.5f
-    val grad = listOf(tint.copy(alpha = if (dark) 0.34f else 0.26f), cs.secondary.copy(alpha = if (dark) 0.18f else 0.12f), cs.tertiary.copy(alpha = 0.06f), cs.background)
-    val bottomGrad = Brush.horizontalGradient(listOf(tint, cs.secondary, cs.tertiary))
+    val second = tint2 ?: cs.secondary
+    val grad = if (icon != null) listOf(tint.copy(alpha = if (dark) 0.40f else 0.30f), second.copy(alpha = if (dark) 0.22f else 0.15f), cs.background)
+        else listOf(tint.copy(alpha = if (dark) 0.34f else 0.26f), cs.secondary.copy(alpha = if (dark) 0.18f else 0.12f), cs.tertiary.copy(alpha = 0.06f), cs.background)
+    val bottomGrad = if (icon != null) Brush.horizontalGradient(listOf(tint, second, tint)) else Brush.horizontalGradient(listOf(tint, cs.secondary, cs.tertiary))
     Column(
         modifier.fillMaxWidth()
             .drawWithCache {
@@ -289,7 +309,7 @@ fun HeroHeader(
             },
     ) {
         Box {
-            AnimatedBackdrop(Modifier.matchParentSize())
+            if (icon != null) SubjectWatermark(icon, tint, Modifier.matchParentSize()) else AnimatedBackdrop(Modifier.matchParentSize())
             Column(
                 Modifier.contentWidth().statusBarsPadding()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -310,7 +330,36 @@ fun HeroHeader(
             }
         }
         Box(Modifier.fillMaxWidth().height(4.dp).background(bottomGrad))
-        RainbowLine(Modifier.fillMaxWidth().height(2.dp))
+        if (icon == null) RainbowLine(Modifier.fillMaxWidth().height(2.dp))
+    }
+}
+
+/**
+ * Header decoration of a subject screen: the subject icon, very large, rotated and faint, on the side away from the
+ * title, inside two thin concentric rings. Static (drawn once per size).
+ */
+@Composable
+private fun SubjectWatermark(icon: ImageVector, tint: Color, modifier: Modifier) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    Box(modifier) {
+        val ring = tint.copy(alpha = if (dark) 0.22f else 0.16f)
+        Spacer(
+            Modifier.matchParentSize().drawWithCache {
+                val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                val c = Offset(if (rtl) size.width * 0.12f else size.width * 0.88f, size.height * 0.78f)
+                val r = 70.dp.toPx()
+                val st = 1.5.dp.toPx()
+                onDrawBehind {
+                    drawCircle(ring, radius = r, center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(st))
+                    drawCircle(ring, radius = r * 1.45f, center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(st))
+                    drawCircle(ring.copy(alpha = ring.alpha * 0.6f), radius = 5.dp.toPx(), center = Offset(c.x + (if (rtl) 1 else -1) * r * 1.45f * 0.7f, c.y + r * 1.45f * 0.7f))
+                }
+            },
+        )
+        Icon(
+            icon, null, tint = tint.copy(alpha = if (dark) 0.16f else 0.12f),
+            modifier = Modifier.align(Alignment.BottomEnd).offset(x = (-10).dp, y = 18.dp).size(112.dp).graphicsLayer { rotationZ = -14f },
+        )
     }
 }
 
@@ -323,6 +372,7 @@ fun HeroHeader(
 private fun CompactHeader(
     title: String, subtitle: String, modifier: Modifier, onBack: (() -> Unit)?, tint: Color,
     trailing: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit, titleLines: Int = 2,
+    icon: ImageVector? = null,
 ) {
     val cs = MaterialTheme.colorScheme
     Column(modifier.fillMaxWidth().background(cs.surfaceContainer)) {
@@ -341,6 +391,8 @@ private fun CompactHeader(
                     ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "بازگشت", tint = cs.onBackground, modifier = Modifier.size(22.dp)) }
                     Spacer(Modifier.width(2.dp))
                 }
+                // Subject screens: the subject icon in its colour (no gradient, no watermark on small screens).
+                if (icon != null) { Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(4.dp)) }
                 Column(Modifier.weight(1f).padding(start = if (onBack == null) 4.dp else 0.dp)) {
                     Text(title.fa(), color = cs.onBackground, style = MaterialTheme.typography.titleMedium, maxLines = titleLines, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     if (subtitle.isNotBlank()) Text(subtitle.fa(), color = cs.onSurfaceVariant, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -349,7 +401,7 @@ private fun CompactHeader(
             }
             content()
         }
-        Box(Modifier.fillMaxWidth().height(2.dp).background(tint))
+        Box(Modifier.fillMaxWidth().height(if (icon != null) 3.dp else 2.dp).background(tint))
     }
 }
 
@@ -366,6 +418,9 @@ fun ScreenList(
     onBack: (() -> Unit)? = null,
     tint: Color = MaterialTheme.colorScheme.primary,
     trailing: (@Composable () -> Unit)? = null,
+    /** Subject screens: the subject icon (header watermark) and the gradient partner of [tint]. */
+    icon: ImageVector? = null,
+    tint2: Color? = null,
     header: @Composable ColumnScope.() -> Unit = {},
     body: LazyListScope.() -> Unit,
 ) {
@@ -380,7 +435,7 @@ fun ScreenList(
             state = listState,
             contentPadding = PaddingValues(bottom = if (Compact.on) 8.dp else 28.dp),
         ) {
-            item(key = "__hero") { HeroHeader(title, subtitle, onBack = onBack, tint = tint, trailing = trailing, content = header) }
+            item(key = "__hero") { HeroHeader(title, subtitle, onBack = onBack, tint = tint, trailing = trailing, icon = icon, tint2 = tint2, content = header) }
             val centred = CenteredListScope(this, start, listW)
             centred.item(key = "__gap") { Spacer(Modifier.height(if (Compact.on) 3.dp else 8.dp)) }
             centred.body()
@@ -714,32 +769,45 @@ fun AdaptiveGrid(
     }
 }
 
-/** A distinctive icon for each subject (by id, with a keyword fallback). */
+/** A distinctive icon for each subject (v2.5: no two subjects of a domain share one), with a prefix fallback. */
 fun subjectIcon(id: String): ImageVector = when (id) {
-    "g_maaref", "p_quran", "t_religion" -> Icons.Rounded.MenuBook
+    "g_maaref" -> Icons.Rounded.AutoStories
     "g_info" -> Icons.Rounded.Public
-    "g_law", "s_asnad" -> Icons.Rounded.Gavel
+    "g_law" -> Icons.Rounded.Gavel
     "g_iq" -> Icons.Rounded.Lightbulb
-    "g_ict", "s_tech" -> Icons.Rounded.Computer
+    "g_ict" -> Icons.Rounded.Computer
     "g_eng" -> Icons.Rounded.Translate
-    "g_fa", "p_farsi" -> Icons.Rounded.EditNote
-    "g_math", "p_math" -> Icons.Rounded.Calculate
-    "s_teach" -> Icons.Rounded.CoPresent
-    "s_edpsy", "c_theory" -> Icons.Rounded.Psychology
-    "s_measure", "c_psychometric" -> Icons.Rounded.Analytics
+    "g_fa" -> Icons.Rounded.HistoryEdu
+    "g_math" -> Icons.Rounded.Calculate
+    "s_asnad" -> Icons.Rounded.Policy
+    "s_teach" -> Icons.Rounded.CastForEducation
+    "s_edpsy" -> Icons.Rounded.Psychology
+    "s_measure" -> Icons.Rounded.Analytics
     "s_dev" -> Icons.Rounded.ChildCare
+    "s_tech" -> Icons.Rounded.Hub
+    "p_quran" -> Icons.Rounded.MenuBook
+    "p_math" -> Icons.Rounded.Functions
     "p_science" -> Icons.Rounded.Science
+    "p_farsi" -> Icons.Rounded.Draw
     "p_social" -> Icons.Rounded.Groups
     "c_psychopath" -> Icons.Rounded.HealthAndSafety
-    "c_principles" -> Icons.Rounded.SupportAgent
+    "c_principles" -> Icons.Rounded.Forum
+    "c_theory" -> Icons.Rounded.PsychologyAlt
+    "c_psychometric" -> Icons.Rounded.Insights
     "t_goals" -> Icons.Rounded.Flag
     "t_role" -> Icons.Rounded.School
     "t_care" -> Icons.Rounded.Shield
+    "t_religion" -> Icons.Rounded.Mosque
+    "d_defa_1" -> Icons.Rounded.MilitaryTech
+    "d_defa_2" -> Icons.Rounded.Security
+    "d_defa_3" -> Icons.Rounded.EmojiFlags
+    "d_defa_4" -> Icons.Rounded.Stars
     else -> when {
         id.startsWith("g_") -> Icons.Rounded.Public
         id.startsWith("s_") -> Icons.Rounded.School
         id.startsWith("c_") -> Icons.Rounded.Psychology
         id.startsWith("t_") -> Icons.Rounded.VolunteerActivism
+        id.startsWith("d_") -> Icons.Rounded.MilitaryTech
         else -> Icons.Rounded.AutoStories
     }
 }

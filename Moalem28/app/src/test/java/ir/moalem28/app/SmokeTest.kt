@@ -50,8 +50,8 @@ abstract class SmokeBase(private val small: Boolean) {
 @Config(sdk = [35], qualifiers = PHONE_LIGHT)
 class SmokeTest : SmokeBase(small = false)
 
-/** Same walk in small-screen mode on the small keypad phone screen (240×320 px, ldpi). */
+/** Same walk in small-screen mode on the Hanofer 5300 screen (240×320 px, ldpi). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = SMALLPHONE_LIGHT)
+@Config(sdk = [35], qualifiers = HANOFER_LIGHT)
 class SmokeSmallTest : SmokeBase(small = true)

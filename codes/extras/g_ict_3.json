@@ -1,0 +1,189 @@
+{
+ "id": "g_ict_3",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "زبانه References",
+   "text": "فهرست مطالب، Footnote و Endnote، Caption، Citation",
+   "sec": 2
+  },
+  {
+   "kind": "point",
+   "title": "Ctrl + Enter",
+   "text": "شکست صفحه (Page Break)",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "Ctrl + Shift + Enter",
+   "text": "شکست ستون",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "Spelling & Grammar",
+   "text": "Review، کلید F7",
+   "sec": 9
+  },
+  {
+   "kind": "point",
+   "title": "Ctrl + Shift + V",
+   "text": "چسباندن فقط متن",
+   "sec": 14
+  },
+  {
+   "kind": "point",
+   "title": "F7 / F12",
+   "text": "غلط‌یابی / Save As",
+   "sec": 15
+  },
+  {
+   "kind": "point",
+   "title": "نمای پیش‌فرض Word",
+   "text": "Print Layout",
+   "sec": 16
+  },
+  {
+   "kind": "trap",
+   "title": "«Bookmark»",
+   "text": "Insert (گروه Links)؛ ارجاع درونی؛ کلید استثنایی ۱۴۰۴ «Tools» زده که غلط است",
+   "sec": 19
+  },
+  {
+   "kind": "trap",
+   "title": "«Ctrl + E در Word»",
+   "text": "وسط‌چین؛ دام: جست‌وجو Ctrl + F و جایگزینی Ctrl + H است",
+   "sec": 19
+  },
+  {
+   "kind": "point",
+   "title": "Ctrl + L / E / R / J",
+   "text": "چپ‌چین / وسط‌چین / راست‌چین / دوطرفه",
+   "sec": 21
+  }
+ ],
+ "cloze": [
+  {
+   "text": "Word واژه‌پرداز مجموعه Office است. پرتکرارترین سؤال‌ها: زبانه هر فرمان، ____، شکست‌ها، پاورقی، فهرست مطالب و ادغام پستی.",
+   "answer": "میانبرها",
+   "sec": 1
+  },
+  {
+   "text": "با زدن Alt (یا ____) روی هر زبانه یک حرف ظاهر می‌شود؛ Alt و سپس آن حرف، همان زبانه را باز می‌کند (طبق راهنمای میانبرهای Word در سایت مایکروسافت).",
+   "answer": "F10",
+   "sec": 3
+  },
+  {
+   "text": "از Word 2007 قالب پیش‌فرض بر پایه XML است. حرف آخر پسوند معنا دارد: x یعنی فایل XML ____ و m یعنی فایل دارای ماکرو (VBA).",
+   "answer": "بدون ماکرو",
+   "hint": "۲ کلمه",
+   "sec": 4
+  },
+  {
+   "text": "Format Painter (قلم‌موی قالب‌بندی): ____ یک متن را روی متن دیگر کپی می‌کند، نه خود متن.",
+   "answer": "فقط قالب",
+   "hint": "۲ کلمه",
+   "sec": 5
+  },
+  {
+   "text": "عنوان‌ها را با سبک‌های ____ بنویس.",
+   "answer": "Heading",
+   "sec": 6
+  },
+  {
+   "text": "بعد از تغییر سند، با ____ آن را به‌روز کن.",
+   "answer": "Update Table",
+   "hint": "۲ کلمه",
+   "sec": 6
+  },
+  {
+   "text": "مثال Section Break: یک صفحه ____ در میان صفحه‌های عمودی.",
+   "answer": "افقی",
+   "sec": 8
+  },
+  {
+   "text": "Spelling & Grammar (زبانه Review، کلید ____): غلط‌یابی املایی و دستوری.",
+   "answer": "F7",
+   "sec": 9
+  },
+  {
+   "text": "برای ساختن نامه، دعوت‌نامه یا کارنامه برای گیرندگان زیاد با یک متن ثابت (زبانه ____):",
+   "answer": "Mailings",
+   "sec": 10
+  },
+  {
+   "text": "ادغام سلول‌ها با Merge Cells و تقسیم با ____.",
+   "answer": "Split Cells",
+   "hint": "۲ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "در ____ جدول، کلید Tab یک سطر جدید می‌سازد.",
+   "answer": "آخرین سلول",
+   "hint": "۲ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "____ انتخاب را پله‌پله بزرگ می‌کند: کلمه ← جمله ← پاراگراف ← بخش (Section) ← کل سند؛ Esc از حالت گسترش بیرون می‌آورد.",
+   "answer": "F8 پشت‌سرهم",
+   "hint": "۲ کلمه",
+   "sec": 15
+  }
+ ],
+ "frequent": [
+  {
+   "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+   "exam": "آموزگار ابتدایی",
+   "year": "مرداد ۱۴۰۴",
+   "n": 58,
+   "q": "در word , Shift+Enter معادل ..........است.",
+   "options": [
+    "Column Break",
+    "Break Page",
+    "Line Break",
+    "Section Break"
+   ],
+   "answer": 2,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 2,
+   "seen": [
+    {
+     "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 58
+    },
+    {
+     "exam_id": "ia_1758958051_amuzgar-estesnayi-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 58
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1398",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۸",
+   "n": 8,
+   "q": "ابزار Spelling & Grammar در نرم افزار Word 2013، در کدام سربرگ قرار دارد؟",
+   "options": [
+    "Review",
+    "view",
+    "References",
+    "Insert"
+   ],
+   "answer": 0,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1398",
+     "year": "۱۳۹۸",
+     "n": 8
+    }
+   ]
+  }
+ ],
+ "frequent_total": 3
+}

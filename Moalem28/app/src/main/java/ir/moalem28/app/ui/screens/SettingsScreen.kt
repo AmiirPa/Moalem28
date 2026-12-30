@@ -354,7 +354,7 @@ private fun HueSlider(hue: Float, onChange: (Float) -> Unit, modifier: Modifier 
 
 
 /**
- * «حالت صفحه کوچک (گوشی کوچک و گوشی‌های دکمه‌ای)»: auto / on / off, plus its own text size (85–130%).
+ * «حالت صفحه کوچک (هانوفر ۵۳۰۰ و گوشی‌های دکمه‌ای)»: auto / on / off, plus its own text size (85–130%).
  * Auto turns on only for very small screens: smallest width < 360dp and a short side of ≤ 480 px (never on regular phones).
  */
 @Composable
@@ -364,7 +364,7 @@ private fun SmallScreenCard(st: UserState, vm: AppViewModel) {
     val auto = remember(cfg.smallestScreenWidthDp, cfg.densityDpi) { ir.moalem28.app.ui.components.Compact.autoDetect(ctx) }
     val on = ir.moalem28.app.ui.components.Compact.on
     FancyCard {
-        Text("حالت صفحه کوچک (گوشی کوچک و گوشی‌های دکمه‌ای)", fontWeight = FontWeight.Bold)
+        Text("حالت صفحه کوچک (هانوفر ۵۳۰۰ و گوشی‌های دکمه‌ای)", fontWeight = FontWeight.Bold)
         WrapRow(Modifier.padding(vertical = 4.dp), spacing = 6.dp) {
             listOf(0 to "خودکار", 1 to "روشن", 2 to "خاموش").forEach { (m, l) ->
                 AppChip(selected = st.smallMode == m, onClick = { vm.setSmallMode(m) }, label = { Text(l) })

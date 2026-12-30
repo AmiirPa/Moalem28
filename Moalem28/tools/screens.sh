@@ -5,11 +5,12 @@
 #
 # Usage: tools/screens.sh            # screenshots (light + dark) + smoke test
 #        tools/screens.sh shots      # screenshots only
-#        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash), normal + small mode
-#        tools/screens.sh dpad       # D-pad focus movement test only (small mode, small keypad phone)
-#        tools/screens.sh smallphone    # small keypad phone at real 240x320 px, ldpi + mdpi, light + dark, auto mode (dedicated small-phone UI)
+#        tools/screens.sh smoke      # smoke test only (all tabs + every NavHost route, fails on any crash), normal + small mode, + CodesMindTest
+#        tools/screens.sh study      # lesson study sections (نکات / جای خالی / پرتکرار): phone light+dark, Hanofer light+dark
+#        tools/screens.sh dpad       # D-pad focus movement test only (small mode, Hanofer 5300)
+#        tools/screens.sh hanofer    # Hanofer 5300 at real 240x320 px, ldpi + mdpi, light + dark, auto mode (dedicated Hanofer UI)
+#        tools/screens.sh small      # small-screen mode only: Hanofer 5300 (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
 #        tools/screens.sh qabul      # «اپ‌های قبول شو» screens (light + dark)
-#        tools/screens.sh small      # small-screen mode only: small keypad phone (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
 # Test deps are testImplementation only: the release APK (tools/build_apk.sh) is unaffected.
 # Uses the RELEASE unit-test variant so it reuses the classes compiled by assembleRelease (no separate debug compile).
 set -e
@@ -24,12 +25,14 @@ out=/workspace/work/moalem2/reports/screens/$ts
 mkdir -p "$out"
 case "${1:-all}" in
   shots) filt=(--tests 'ir.moalem28.app.ScreensLightTest' --tests 'ir.moalem28.app.ScreensDarkTest') ;;
-  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
+  smoke) filt=(--tests 'ir.moalem28.app.SmokeTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest' --tests 'ir.moalem28.app.CodesMindTest') ;;
+  study) filt=(--tests 'ir.moalem28.app.StudyExtras*') ;;
+  study1) filt=(--tests 'ir.moalem28.app.StudyExtrasHanoferLightTest') ;;
   dpad)  filt=(--tests 'ir.moalem28.app.DpadSmallTest') ;;
+  small1) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest') ;;
+  hanofer) filt=(--tests 'ir.moalem28.app.HanoferLdpiLightTest' --tests 'ir.moalem28.app.HanoferLdpiDarkTest' --tests 'ir.moalem28.app.HanoferMdpiLightTest' --tests 'ir.moalem28.app.HanoferMdpiDarkTest') ;;
+  small) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest' --tests 'ir.moalem28.app.ScreensHanoferDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
   qabul) filt=(--tests 'ir.moalem28.app.QabulshoLightTest' --tests 'ir.moalem28.app.QabulshoDarkTest') ;;
-  small1) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest') ;;
-  smallphone) filt=(--tests 'ir.moalem28.app.SmallPhoneLdpiLightTest' --tests 'ir.moalem28.app.SmallPhoneLdpiDarkTest' --tests 'ir.moalem28.app.SmallPhoneMdpiLightTest' --tests 'ir.moalem28.app.SmallPhoneMdpiDarkTest') ;;
-  small) filt=(--tests 'ir.moalem28.app.ScreensSmallPhoneTest' --tests 'ir.moalem28.app.ScreensSmallPhoneDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
   *)     filt=() ;;
 esac
 echo "sdk.dir=/tmp/tc/sdk" > local.properties

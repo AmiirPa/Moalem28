@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the user APK (RELEASE: R8 + resource shrinking + baseline profiles, signed with the release key from keystore.properties or env vars)
+# Build the user APK (RELEASE: R8 + resource shrinking + baseline profiles, signed with app/moalem28-signing.keystore)
 # on the aarch64 sandbox. Debug builds of Compose are several times slower on the phone: do not ship them.
 # Toolchain in /tmp/tc (recreate with tools/setup_toolchain.sh if missing).
 set -e

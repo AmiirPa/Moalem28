@@ -1,5 +1,10 @@
 package ir.moalem28.app
 
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performScrollToIndex
+
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -27,6 +32,13 @@ val SCREENS = listOf(
     "07_advice" to "advice",
     "08_quiz" to "quiz",
     "09_more" to "more",
+    "10_notes_home" to "notes",
+    "11_domains" to "domains",
+    // v2.5 visuals: the lesson callouts further down («از صفر» … «اگر فقط ۱۰ دقیقه»). "@scrollN" = N swipes up.
+    "12_lesson_callouts" to "lesson/g_maaref/0",
+    "12b_lesson_traps" to "@find:دام‌های رایج",
+    "12c_lesson_quick" to "@find:اگر فقط",
+    "12d_lesson_summary" to "@find:جمع‌بندی در یک نگاه",
 )
 
 abstract class ScreensBase(private val theme: String) {
@@ -34,8 +46,36 @@ abstract class ScreensBase(private val theme: String) {
 
     @Test fun screens() {
         ScreenHarness.boot(rule)
+        // v2.5 progress visuals: a little study history (minutes today, three lessons read) so rings and week bars show.
+        ScreenHarness.vm(rule).apply {
+            if ((state.value.dayMinutes[java.time.LocalDate.now().toString()] ?: 0) == 0) addMinutes("g_maaref", 40)
+            listOf("g_maaref_2", "g_maaref_3", "g_info_1").forEach { markLesson(it, true) }
+        }
+        // DataStore writes on a real IO thread: wait (real time) until the state shows them.
+        val until = System.currentTimeMillis() + 15_000
+        while (System.currentTimeMillis() < until && ScreenHarness.vm(rule).state.value.planDone.size < 3) { ScreenHarness.settle(rule, 200); Thread.sleep(200) }
+        ScreenHarness.settle(rule, 800)
         for ((name, route) in SCREENS) {
-            ScreenHarness.go(rule, route)
+            if (route.startsWith("@find:")) {
+                // Scroll the open lesson (g_maaref, chapter 1) so the block of that heading is at the top. performScrollToIndex
+                // on the vertical lazy list only: scrolling «to a node» composed page after page and ran the JVM out of memory.
+                val text = route.removePrefix("@find:")
+                val body = ScreenHarness.vm(rule).content.value?.notesFor("g_maaref")?.lessons?.firstOrNull()?.body.orEmpty()
+                val blocks = ir.moalem28.app.ui.screens.LessonBlocks.get(body)
+                val idx = blocks.indexOfFirst { it is ir.moalem28.app.ui.screens.MdBlock.H && it.text.contains(text) }
+                val list = rule.onAllNodes(
+                    androidx.compose.ui.test.hasScrollToIndexAction() and
+                        androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange),
+                )
+                if (idx >= 0 && list.fetchSemanticsNodes().isNotEmpty()) runCatching { list.onFirst().performScrollToIndex(idx) }.onFailure { println("WARN $route: $it") }
+                ScreenHarness.settle(rule, 1500)
+            } else if (route.startsWith("@scroll")) {
+                repeat(route.removePrefix("@scroll").toInt()) {
+                    rule.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(centerX, bottom * 0.85f), androidx.compose.ui.geometry.Offset(centerX, bottom * 0.30f), 350) }
+                    ScreenHarness.settle(rule, 600)
+                }
+                ScreenHarness.settle(rule, 1200)
+            } else ScreenHarness.go(rule, route)
             ScreenHarness.shot(rule, "${name}_$theme")
         }
     }
@@ -53,9 +93,9 @@ class ScreensLightTest : ScreensBase("light")
 @Config(sdk = [35], qualifiers = PHONE_DARK)
 class ScreensDarkTest : ScreensBase("dark")
 
-/** small keypad phone (primary small target): 2.8", 240×320 px at ldpi (120dpi) = 320×427dp. */
-const val SMALLPHONE_LIGHT = "fa-rIR-ldrtl-w320dp-h427dp-port-notnight-ldpi"
-const val SMALLPHONE_DARK = "fa-rIR-ldrtl-w320dp-h427dp-port-night-ldpi"
+/** Hanofer 5300 4G (primary small target): 2.8", 240×320 px at ldpi (120dpi) = 320×427dp. */
+const val HANOFER_LIGHT = "fa-rIR-ldrtl-w320dp-h427dp-port-notnight-ldpi"
+const val HANOFER_DARK = "fa-rIR-ldrtl-w320dp-h427dp-port-night-ldpi"
 /** Secondary small target: 320×480 px at mdpi = 320×480dp. */
 const val SMALL_MDPI = "fa-rIR-ldrtl-w320dp-h480dp-port-notnight-mdpi"
 
@@ -74,7 +114,7 @@ val SMALL_SCREENS = listOf(
     "s11_more" to "more",
 )
 
-/** Every other route, checked once on the primary target (small keypad phone, light). */
+/** Every other route, checked once on the primary target (Hanofer 5300, light). */
 val SMALL_EXTRA = listOf(
     "x01_notes_home" to "notes",
     "x02_domains" to "domains",
@@ -127,14 +167,14 @@ abstract class SmallScreensBase(private val tag: String, private val extra: Bool
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
-@Config(sdk = [35], qualifiers = SMALLPHONE_LIGHT)
-class ScreensSmallPhoneTest : SmallScreensBase("smallphone_light", extra = true)
+@Config(sdk = [35], qualifiers = HANOFER_LIGHT)
+class ScreensHanoferTest : SmallScreensBase("hanofer_light", extra = true)
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
-@Config(sdk = [35], qualifiers = SMALLPHONE_DARK)
-class ScreensSmallPhoneDarkTest : SmallScreensBase("smallphone_dark")
+@Config(sdk = [35], qualifiers = HANOFER_DARK)
+class ScreensHanoferDarkTest : SmallScreensBase("hanofer_dark")
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

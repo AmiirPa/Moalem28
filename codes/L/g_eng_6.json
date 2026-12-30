@@ -1,114 +1,86 @@
 {
  "codes": [
   {
-   "title": "پنج گام کلوز",
-   "code": "«پنج انگشت: شست کلِ متن، اشاره نوعِ جای خالی، وسطی جمله قبل و بعد، حلقه حذف، کوچک دوباره‌خوانی»",
-   "explain": "۱ خواندن سریع کل متن، ۲ تشخیص گرامری یا واژگانی، ۳ خواندن جمله قبل و بعد، ۴ حذف تدریجی، ۵ خواندن دوباره با گزینه. نکته تستی: شکل گزینه‌ها نوع سؤال را لو می‌دهد.",
+   "title": "پیشینه کلوز",
+   "code": "«تیلورِ ۱۹۵۳ دایرهٔ شکسته را کامل دید و اسمش را گذاشت کلوز»",
+   "explain": "cloze از closure گشتالت می‌آید (ذهن الگوی نیمه‌تمام مثل دایره شکسته را کامل می‌بیند)؛ معرفی: ویلسون تیلور، ۱۹۵۳، برای سنجش خوانایی متن. کلوز آزمون استخدامی از نوع چندگزینه‌ای (عقلانی) است؛ کلوز نسبت ثابت سخت‌ترین و چندگزینه‌ای آسان‌ترین.",
    "kind": "عدد-تصویر",
    "keys": [
     [
-     "شست",
-     "۱. کل متن سریع"
+     "تیلورِ ۱۹۵۳",
+     "ویلسون تیلور، ۱۹۵۳"
     ],
     [
-     "اشاره",
-     "۲. نوع جای خالی"
+     "دایرهٔ شکسته را کامل دید",
+     "closure گشتالت: تکمیل الگوی ناقص"
     ],
     [
-     "وسطی",
+     "اسمش را گذاشت کلوز",
+     "cloze ← closure"
+    ]
+   ],
+   "emoji": "⭕",
+   "sec": 3,
+   "sec_t": "پیشینه و انواع کلوز"
+  },
+  {
+   "title": "پنج گام حل کلوز",
+   "code": "«سرسری بخوان، نوعش را بشناس، قبل و بعد را ببین، غلط‌ها را خط بزن، دوباره بخوان»",
+   "explain": "۱) خواندن سریع کل متن (موضوع و زمان کلی)، ۲) تشخیص نوع: شکل‌های یک فعل = گرامر، چهار واژه هم‌نقش = واژگان، ۳) خواندن جمله قبل و بعد، ۴) حذف تدریجی، ۵) خواندن دوباره با گزینه انتخابی.",
+   "kind": "جمله‌سازی",
+   "keys": [
+    [
+     "سرسری بخوان",
+     "۱. خواندن سریع کل متن"
+    ],
+    [
+     "نوعش را بشناس",
+     "۲. تشخیص گرامری یا واژگانی"
+    ],
+    [
+     "قبل و بعد را ببین",
      "۳. جمله قبل و بعد"
     ],
     [
-     "حلقه",
+     "غلط‌ها را خط بزن",
      "۴. حذف تدریجی"
     ],
     [
-     "کوچک",
-     "۵. دوباره‌خوانی"
+     "دوباره بخوان",
+     "۵. دوباره‌خوانی با گزینه"
     ]
    ],
-   "emoji": "🖐️"
-  },
-  {
-   "title": "The number یا A number",
-   "code": "«دِ» نامبر یک عدد است، is؛ «اِ» نامبر چند آدم است، are",
-   "explain": "The number of students is increasing (فاعل خودِ number)؛ A number of students are absent (یعنی چند دانش‌آموز). Each، every، everyone با فعل مفرد.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "«دِ» نامبر",
-     "The number of + مفرد"
-    ],
-    [
-     "«اِ» نامبر",
-     "A number of + جمع"
-    ]
-   ],
-   "emoji": "🔢"
-  },
-  {
-   "title": "affect یا effect",
-   "code": "«اول باران روی محصول اثر می‌گذارد، بعد کشاورز نتیجه‌اش را می‌بیند: اول کار (affect)، بعد حاصل کار (effect)»",
-   "explain": "اثر می‌گذارد ← affect فعل است و کار را نشان می‌دهد\nنتیجه‌اش ← effect اسم است، یعنی حاصل و نتیجه\nنکته تستی: بعد از the / an / حرف اضافه، effect می‌آید (the effect of)؛ جای فعل جمله، affect.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "اثر می‌گذارد",
-     "affect = فعل"
-    ],
-    [
-     "نتیجه‌اش",
-     "effect = اسم"
-    ]
-   ],
-   "emoji": "🎯"
-  },
-  {
-   "title": "raise/rise و lose/loose",
-   "code": "«خورشید خودش rise می‌کند، دستت را raise کن؛ loose دو o دارد چون گشاد و شل است»",
-   "explain": "raise مفعول می‌خواهد (بالا بردن)، rise ناگذر است (بالا رفتن)؛ lose گم کردن، loose شل.",
-   "kind": "تصویرسازی",
-   "keys": [
-    [
-     "rise",
-     "rise ناگذر"
-    ],
-    [
-     "raise",
-     "raise + مفعول"
-    ],
-    [
-     "loose",
-     "شل"
-    ]
-   ],
-   "emoji": "🌅"
+   "emoji": "🖐️",
+   "sec": 4,
+   "sec_t": "روش پنج‌مرحله‌ای"
   },
   {
    "title": "کاما بعد از جای خالی",
-   "code": "«جای خالی + کاما = However یا Therefore؛ Although و Because جمله می‌خواهند نه کاما»",
-   "explain": "کاما بعد از جای خالی در ابتدای جمله اغلب نشانه قید ربطی است: Long classes are tiring. However, short breaks can help. Although/Because با جمله کامل می‌آیند.",
-   "kind": "مقایسه/تقابل",
+   "code": "«جای خالی اول جمله و بعدش کاما؟ However یا Therefore؛ Although و Because جمله می‌خواهند»",
+   "explain": "کاما بعد از جای خالی در ابتدای جمله اغلب نشانه قید ربطی است: Long classes are tiring. However, short breaks can help. although و because بعد از خود جمله کامل لازم دارند و با کاما نمی‌آیند.",
+   "kind": "تقابل",
    "keys": [
     [
      "However",
-     "قید ربطی تضاد"
+     "قید ربطی تضاد + کاما"
     ],
     [
      "Therefore",
-     "قید ربطی نتیجه"
+     "قید ربطی نتیجه + کاما"
     ],
     [
-     "Although",
-     "+ جمله کامل"
+     "Although و Because جمله می‌خواهند",
+     "+ جمله کامل، نه کاما"
     ]
    ],
-   "emoji": "⏸️"
+   "emoji": "⏸️",
+   "sec": 6,
+   "sec_t": "حروف ربط و قیدهای ربطی (جای درست)"
   },
   {
    "title": "despite یا although",
-   "code": "«دِسپایت از of بدش می‌آید و فقط اسم می‌خورد؛ آلدو تا جمله کامل نشنود آرام نمی‌گیرد»",
-   "explain": "despite / in spite of + اسم، ضمیر یا V-ing (Despite the rain)؛ despite of غلط است. although / even though + فاعل و فعل (Although we saw each other…). برای آوردن جمله بعد از despite باید the fact that بیاید.",
+   "code": "«despite از of بدش می‌آید و فقط اسم می‌خورد؛ although تا جمله کامل نشنود آرام نمی‌گیرد»",
+   "explain": "despite / in spite of + اسم، ضمیر یا V-ing (Despite the rain)؛ despite of غلط است. although / even though + فاعل و فعل. برای آوردن جمله بعد از despite باید the fact that بیاید.",
    "kind": "تصویرسازی",
    "keys": [
     [
@@ -116,7 +88,7 @@
      "despite of غلط"
     ],
     [
-     "اسم می‌خورد",
+     "فقط اسم می‌خورد",
      "despite + اسم یا V-ing"
     ],
     [
@@ -124,24 +96,93 @@
      "although + فاعل + فعل"
     ]
    ],
-   "emoji": "⚔️"
+   "emoji": "⚔️",
+   "sec": 7,
+   "sec_t": "although، despite و in spite of (تضاد)"
   },
   {
-   "title": "stop/remember با ing یا to",
-   "code": "«ing یعنی پشت سر (کاری که بوده)، to یعنی جلوی رو (کاری که می‌آید)»",
-   "explain": "stop buying = خریدن را کنار گذاشتم (کار قبلی)؛ stop to ask = ایستاد تا بپرسد (کار بعدی). remember watching = یادم هست دیده‌ام؛ remember to buy = یادت باشد بخری.",
-   "kind": "مقایسه/تقابل",
+   "title": "stop، remember، try با ing یا to",
+   "code": "«ing پشتِ سر است، to جلوی رو»",
+   "explain": "stop buying = کنار گذاشتن کار قبلی / stopped to ask = ایستاد تا بپرسد؛ remember watching = یادم هست دیده‌ام / remember to buy = یادت باشد بخری؛ try turning = امتحان کردن / try to learn = تلاش؛ regret not helping = پشیمانی / regret to tell = اعلام خبر ناخوشایند.",
+   "kind": "تقابل",
    "keys": [
     [
-     "پشت سر",
-     "V-ing: کار انجام‌شده یا کنارگذاشته"
+     "ing پشتِ سر",
+     "V-ing: کار قبلی یا انجام‌شده"
     ],
     [
-     "جلوی رو",
-     "to + فعل: کاری که باید انجام شود"
+     "to جلوی رو",
+     "to + فعل: کاری که در پیش است"
     ]
    ],
-   "emoji": "↔️"
+   "emoji": "↔️",
+   "sec": 8,
+   "sec_t": "فعل + V-ing یا to + فعل (تغییر معنا)"
+  },
+  {
+   "title": "affect یا effect",
+   "code": "«اول affect می‌کند (کار)، بعد effect می‌ماند (اثر)؛ بعد از the همیشه effect»",
+   "explain": "affect فعل است: Lack of sleep can affect your concentration؛ effect اسم است و بعد از the/an/حرف اضافه می‌آید: the effect of. جای فعل جمله affect.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "affect می‌کند (کار)",
+     "affect = فعل"
+    ],
+    [
+     "effect می‌ماند (اثر)",
+     "effect = اسم"
+    ],
+    [
+     "بعد از the همیشه effect",
+     "the effect of"
+    ]
+   ],
+   "emoji": "🎯",
+   "sec": 10,
+   "sec_t": "دام‌ها"
+  },
+  {
+   "title": "raise/rise و lose/loose",
+   "code": "«خورشید خودش rise می‌کند، دستت را raise کن؛ loose دو o دارد چون گشاد و شل است»",
+   "explain": "raise گذراست و مفعول می‌خواهد (raise your hand)؛ rise ناگذر است (prices rise). lose = گم کردن (فعل)؛ loose = شل (صفت).",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "خورشید خودش rise",
+     "rise ناگذر: بالا رفتن"
+    ],
+    [
+     "دستت را raise کن",
+     "raise + مفعول: بالا بردن"
+    ],
+    [
+     "loose دو o دارد چون گشاد و شل",
+     "loose = شل؛ lose = گم کردن"
+    ]
+   ],
+   "emoji": "🌅",
+   "sec": 10,
+   "sec_t": "دام‌ها"
+  },
+  {
+   "title": "The number یا A number",
+   "code": "«The number یک عدد است، پس is؛ A number چند نفرند، پس are»",
+   "explain": "The number of students is increasing (فاعل خودِ number، مفرد)؛ A number of students are absent (= چند دانش‌آموز، جمع). each، every، everyone هم فعل مفرد: Every student has a book.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "The number یک عدد است، پس is",
+     "The number of + فعل مفرد"
+    ],
+    [
+     "A number چند نفرند، پس are",
+     "A number of + فعل جمع"
+    ]
+   ],
+   "emoji": "🔢",
+   "sec": 10,
+   "sec_t": "دام‌ها"
   }
  ],
  "mindmap": {

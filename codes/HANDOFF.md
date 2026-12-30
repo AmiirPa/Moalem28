@@ -31,7 +31,7 @@ bash Moalem28/tools/build_apk.sh         # خروجی: app/build/outputs/apk/rel
 bash Moalem28/tools/zip_source.sh <ver>
 ```
 در محیط معمولی x86 با Android Studio کافی است پروژه‌ی `Moalem28` را باز کنید و `assembleRelease` بزنید (پارامتر aapt2Override لازم نیست).
-- امضا: کلید امضای انتشار در مخزن نیست؛ از keystore.properties (git-ignored) یا متغیرهای محیطی خوانده می‌شود (Moalem28/app/build.gradle.kts).
+- امضا: هر دو نوع build با کلید ثابت `Moalem28/app/moalem28-signing.keystore` (رمزها: android / androiddebugkey) امضا می‌شوند؛ این فایل را حذف یا عوض نکنید، وگرنه نسخه‌ی بعدی روی نسخه‌ی نصب‌شده به‌روز نمی‌شود.
 - کارایی: انیمیشن بی‌پایان در سربرگ‌ها ممنوع؛ پارس متن درس و شمارش سؤال‌ها روی Dispatchers.Default؛ JSONهای بزرگ با decodeFromStream.
 
 ## ۴. قواعد ثابت

@@ -117,7 +117,7 @@ for i in range(0, len(rows), 2):
     f = lambda r: f"{r['primary/bg']:5.2f} {r['onPrimary/primary']:5.2f} {r['onPrimaryContainer/primaryContainer (table header)']:5.2f} {r['harmony/bg min']:5.2f} {r['harmony/surfaceContainer min']:5.2f} {r['onContainerOf/containerOf min (pills, badges, headers)']:5.2f}" + (" *" if r['accent_moved_by_fixer'] else "")
     print(f"  {a['palette']:15s} {f(a)} | {f(b)}", file=sys.stderr)
 
-# ---------------------------------------------------------------- SmallPhone layer (ui/smallphone/HTheme.kt, v2.4.3)
+# ---------------------------------------------------------------- Hanofer layer (ui/hanofer/HTheme.kt, v2.4.3)
 # Solid colours only (no blending), so the pairs are checked exactly as drawn.
 H_HUES = [(0x1565C0, 0x7DBBFF), (0x2E7D32, 0x7DD87F), (0xC62828, 0xFF8A80), (0x6A1B9A, 0xD59CFF), (0x00695C, 0x4FD8C4),
           (0xBF360C, 0xFFAB80), (0xAD1457, 0xFF80B8), (0x283593, 0xA5AEFF), (0x8B4513, 0xFFC266), (0x00727F, 0x5CE1EE)]
@@ -128,7 +128,7 @@ H_MODES = {
                  mark=0xFFE433, onMark=0x111111, tip=0xFFB74D, okText=0x7DD87F, badText=0xFF8A80),
 }
 FOCUS_FRAME = 0x111111
-print("\nSMALLPHONE LAYER (solid colours, exact):", file=sys.stderr)
+print("\nHANOFER LAYER (solid colours, exact):", file=sys.stderr)
 h_fail = 0
 for mode, m in H_MODES.items():
     bg = hexc(m["bg"]); W = WHITE
@@ -144,5 +144,5 @@ for mode, m in H_MODES.items():
     for lab, f, b, mn in checks:
         v = contrast(hexc(f), hexc(b)); ok = v >= mn; h_fail += 0 if ok else 1
         print(f"  {mode:5s} {v:5.2f} {'OK ' if ok else 'LOW'} (≥{mn}) {lab}", file=sys.stderr)
-print(f"  SmallPhone pairs below minimum: {h_fail}", file=sys.stderr)
+print(f"  Hanofer pairs below minimum: {h_fail}", file=sys.stderr)
 if h_fail: sys.exit(1)

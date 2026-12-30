@@ -1,0 +1,287 @@
+{
+ "id": "g_ict_6",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "کدام جزو Layout نیست؟",
+   "text": "Animation",
+   "sec": 2
+  },
+  {
+   "kind": "point",
+   "title": "سه نوع Master",
+   "text": "Slide Master، Handout Master (جزوه چاپی)، Notes Master (یادداشت سخنران)",
+   "sec": 4
+  },
+  {
+   "kind": "point",
+   "title": "‎.potx",
+   "text": "الگو (Template) پاورپوینت",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "نمای پیش‌فرض",
+   "text": "Normal",
+   "sec": 6
+  },
+  {
+   "kind": "point",
+   "title": "Transition در برابر Animation",
+   "text": "Transition بین اسلایدها؛ Animation روی اشیای داخل اسلاید",
+   "sec": 7
+  },
+  {
+   "kind": "point",
+   "title": "Rehearse Timings",
+   "text": "زبانه Slide Show؛ ثبت زمان هر اسلاید برای نمایش خودکار",
+   "sec": 9
+  },
+  {
+   "kind": "point",
+   "title": "Slide Show",
+   "text": "نمایش تمام‌صفحه برای مخاطب",
+   "sec": 10
+  },
+  {
+   "kind": "point",
+   "title": "چاپ فقط متن اسلایدها",
+   "text": "Outline",
+   "sec": 10
+  },
+  {
+   "kind": "point",
+   "title": "یکسان‌سازی طراحی همه اسلایدها",
+   "text": "Slide Master (نه تک‌تک اسلایدها)",
+   "sec": 11
+  },
+  {
+   "kind": "point",
+   "title": "بهترین نما برای جابه‌جایی ترتیب اسلایدها",
+   "text": "Slide Sorter؛ کلید ۱۳۹۹ «Slide Show» زده که غلط است",
+   "sec": 12
+  }
+ ],
+ "cloze": [
+  {
+   "text": "Layout شامل جای‌نگهدارهای عنوان، متن و فهرست، نمودار، جدول و تصویر است؛ ____.",
+   "answer": "Animation جزو Layout نیست",
+   "hint": "۴ کلمه",
+   "sec": 2
+  },
+  {
+   "text": "Presenter View وقتی نمایشگر دوم (مثلاً ویدئوپروژکتور) وصل باشد خودکار باز می‌شود؛ با یک نمایشگر هم با ____ باز می‌شود. یک زمان‌سنج هم دارد.",
+   "answer": "Alt + F5",
+   "hint": "۳ کلمه",
+   "sec": 6
+  },
+  {
+   "text": "در نمای Normal، کلید Ctrl + Shift + Tab بین نمای ____ و فهرست تصاویر کوچک (Thumbnail) جابه‌جا می‌شود و F6 بین بخش‌های پنجره می‌چرخد.",
+   "answer": "Outline",
+   "sec": 6
+  },
+  {
+   "text": "نماهای Master (Slide Master، Handout Master، Notes Master) هم در زبانه ____ هستند.",
+   "answer": "View",
+   "sec": 6
+  },
+  {
+   "text": "دام تستی: Duration مدت اجرای جلوه است؛ ____ مدت ماندن اسلاید پیش از رفتن خودکار؛ Delay تأخیر پیش از شروع پویانمایی.",
+   "answer": "After",
+   "sec": 7
+  },
+  {
+   "text": "برای اینکه اسلایدها خودشان جلو بروند، باید زمان‌بندی داشته باشند: با After در زبانه Transitions (و Apply To All) یا با ____.",
+   "answer": "Rehearse Timings",
+   "hint": "۲ کلمه",
+   "sec": 10
+  },
+  {
+   "text": "گزینه‌های چاپ: Full Page Slides (هر اسلاید یک صفحه)، Notes Pages (اسلاید با یادداشت)، Outline (فقط ____ اسلایدها) و Handouts (چند اسلاید در صفحه).",
+   "answer": "متن",
+   "sec": 10
+  },
+  {
+   "text": "____ بین اسلایدهاست و Animation روی اشیای داخل اسلاید؛ Animation جزو Layout نیست.",
+   "answer": "Transition",
+   "sec": 11
+  },
+  {
+   "text": "F5 از اسلاید اول و ____ از اسلاید جاری؛ Ctrl + M اسلاید جدید و Ctrl + D اسلاید تکراری.",
+   "answer": "Shift + F5",
+   "hint": "۳ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "برای جابه‌جا کردن آسان اسلایدها نمای ____ درست است؛ کلید ۱۳۹۹ «Slide Show» را زده که فقط برای نمایش است.",
+   "answer": "Slide Sorter",
+   "hint": "۲ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "برای یکسان‌سازی طراحی همه اسلایدها از ____ استفاده می‌شود.",
+   "answer": "Slide Master",
+   "hint": "۲ کلمه",
+   "sec": 11
+  },
+  {
+   "text": "Hide Slide اسلاید را حذف نمی‌کند و ____ به مخاطب نشان داده نمی‌شود.",
+   "answer": "یادداشت سخنران",
+   "hint": "۲ کلمه",
+   "sec": 11
+  }
+ ],
+ "frequent": [
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 58,
+   "q": "برای گذاشتن زمان بر روی اسلایدهای پاورپوینت و اشیای درون آنها از گزینه ........... استفاده می‌شود.",
+   "options": [
+    "Rehearse Timings",
+    "Slide Timing",
+    "Custom Show",
+    "Setup Timing"
+   ],
+   "answer": 0,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 58
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_dabiri-mordad-1404",
+   "exam": "دبیری و هنرآموز (حیطه عمومی و تخصصی مشترک — مشترک با کیفیت‌بخشی و مشاور)",
+   "year": "مرداد ۱۴۰۴",
+   "n": 49,
+   "q": "در نرم افزار پاورپوینت، از کدام گزینه به منظور \"طراحی یک الگوی یکنواخت برای کل اسلایدها\" استفاده می‌شود؟",
+   "options": [
+    "Template",
+    "Slide Sorter",
+    "Slide Master",
+    "Themes"
+   ],
+   "answer": 2,
+   "keyType": "official",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_dabiri-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 49
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+   "exam": "آموزگار ابتدایی",
+   "year": "مرداد ۱۴۰۴",
+   "n": 55,
+   "q": "در Power Point در کدام نما امکان مشاهده تمام اسلایدهای یک ارائه وجود دارد؟",
+   "options": [
+    "Note Page",
+    "Normal",
+    "Slide Sorter",
+    "Outline View"
+   ],
+   "answer": 2,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 2,
+   "seen": [
+    {
+     "exam_id": "ia_1753948506_amuzgari-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 55
+    },
+    {
+     "exam_id": "ia_1758958051_amuzgar-estesnayi-mordad-1404",
+     "year": "مرداد ۱۴۰۴",
+     "n": 55
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1399",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۹",
+   "n": 12,
+   "q": "در نرم‌افزار Power Point 2013، در کدام نما می‌توان به سادگی اسلایدها را جابه‌جا نمود؟",
+   "options": [
+    "Slide Show",
+    "Arrangement",
+    "Slide Master",
+    "Slide Sorter"
+   ],
+   "answer": 3,
+   "keyType": "probable",
+   "explain": "کلید منبع گزینه ۱ بود که نادرست است؛ به گزینه ۴ اصلاح شد. جابه‌جایی آسان اسلایدها در نمای Slide Sorter انجام می‌شود.",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1399",
+     "year": "۱۳۹۹",
+     "n": 12
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1399",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۹",
+   "n": 11,
+   "q": "در نرم‌افزار PowerPoint 2013، از کدام مورد برای متحرک‌سازی اشیا استفاده می‌شود؟",
+   "options": [
+    "Transition",
+    "Animation",
+    "Theme",
+    "Layout"
+   ],
+   "answer": 1,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1399",
+     "year": "۱۳۹۹",
+     "n": 11
+    }
+   ]
+  },
+  {
+   "exam_id": "ia_ap-1396",
+   "exam": "آزمون استخدامی آموزش و پرورش",
+   "year": "۱۳۹۶",
+   "n": 11,
+   "q": "هنگام چاپ یک اسلاید در نرم افزار PowerPoint، انتخاب گزینه Outline View، باعث چاپ کدام یک از موارد زیر خواهد شد؟",
+   "options": [
+    "فقط متن",
+    "متن و تصاویر",
+    "فقط تصاویر",
+    "متن، تصاویر و Notes"
+   ],
+   "answer": 0,
+   "keyType": "probable",
+   "times": 1,
+   "booklets": 1,
+   "seen": [
+    {
+     "exam_id": "ia_ap-1396",
+     "year": "۱۳۹۶",
+     "n": 11
+    }
+   ]
+  }
+ ],
+ "frequent_total": 7
+}

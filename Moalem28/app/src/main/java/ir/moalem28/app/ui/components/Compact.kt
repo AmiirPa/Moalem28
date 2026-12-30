@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.gestures.scrollBy
 
 /**
- * «حالت صفحه کوچک» (small keypad phone: 2.8", 240×320 px, keypad + D-pad, and other small / low-density phones).
+ * «حالت صفحه کوچک» (Hanofer 5300 4G: 2.8", 240×320 px, keypad + D-pad, and other small / low-density phones).
  * [on] is set once per composition of the app root from the setting (auto / on / off) and the screen size.
  * Shared components read it: compact headers and cards, no decorative drawing, simple rows, visible focus rings.
  */
@@ -42,7 +42,7 @@ object Compact {
     var on: Boolean by mutableStateOf(false)
 
     /**
-     * Auto rule — only very small, low-resolution screens (small keypad phone: 240×320 px = 320dp wide at ldpi;
+     * Auto rule — only very small, low-resolution screens (Hanofer 5300 4G: 240×320 px = 320dp wide at ldpi;
      * 320×480 px phones): smallest width < 360dp AND a short side of at most 480 px. A regular phone
      * (e.g. Samsung A56, 1080 px wide) never qualifies, even with a large «display size» / screen zoom.
      */

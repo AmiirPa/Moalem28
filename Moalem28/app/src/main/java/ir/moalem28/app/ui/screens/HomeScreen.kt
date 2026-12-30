@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CollectionsBookmark
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Timer
@@ -66,6 +67,7 @@ import ir.moalem28.app.ui.components.ShareBadge
 import ir.moalem28.app.ui.components.StaggerIndex
 import ir.moalem28.app.ui.components.animatedInt
 import ir.moalem28.app.ui.components.staggerIn
+import ir.moalem28.app.ui.components.bandBackground
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -148,7 +150,35 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
             val small = ir.moalem28.app.ui.components.Compact.on
             AdaptiveGrid(tiles.size, minCell = if (small) 60.dp else 72.dp, modifier = Modifier.padding(horizontal = if (small) 6.dp else 12.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 6.dp, maxColumns = 8) { i ->
                 val (l, ic, r) = tiles[i]
-                QuickTile(l, ic, ir.moalem28.app.ui.theme.harmony(i), Modifier.fillMaxWidth()) { nav.go(r) }
+                // v2.5: every tile has its own hue (they were all shades of the accent).
+                QuickTile(l, ic, ir.moalem28.app.ui.theme.IdentityBands[TileHues[i % TileHues.size]], Modifier.fillMaxWidth()) { nav.go(r) }
+            }
+        }
+        // v2.5: this week (bars per day, streak, lessons, quizzes) — or a drawn «start here» when nothing yet.
+        item(key = "week") {
+            val ws = remember(st.dayMinutes, st.planDone, st.quiz, today) { weekStats(st, today, dayIdx) }
+            WeekCard(ws, nav)
+        }
+        // v2.5: a ring per subject of the user's own path (lessons read), tap → the subject.
+        item(key = "rings_t") { SectionTitle("پیشرفت درس‌های من") }
+        item(key = "rings") {
+            val subs = remember(c, st.jobId) { c.domainsFor(st.jobId).flatMap { it.subjects } }
+            val small = ir.moalem28.app.ui.components.Compact.on
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = if (small) 6.dp else 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 8.dp),
+            ) {
+                subs.forEachIndexed { i, s ->
+                    val n = c.notesFor(s.id)
+                    val p = remember(st.planDone, st.done, s.id) { subjectProgress(c, st, s.id) }
+                    StaggerIndex(i) {
+                        ir.moalem28.app.ui.components.SubjectRingCard(
+                            s.id, s.title, p,
+                            line = if (n != null) "${n.lessons.size.fa()} فصل" else "${s.topics.size.fa()} سرفصل",
+                            modifier = Modifier.staggerIn(),
+                        ) { nav.go("subject/${s.id}") }
+                    }
+                }
             }
         }
         // «اپ‌های قبول شو»: the three Qabulsho apps, each opened as its own app.
@@ -210,18 +240,21 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     common.forEachIndexed { i, s ->
-                        val sc = ir.moalem28.app.ui.theme.subjectColor(s.id)
+                        val tn = ir.moalem28.app.ui.theme.subjectTones(s.id)
                         StaggerIndex(i) {
+                            // v2.5: a gradient band in the subject's colours with its emblem, then the title.
                             Column(
                                 Modifier.width(118.dp).staggerIn().pressable(onClick = { nav.go("subject/${s.id}") }).clip(RoundedCornerShape(18.dp))
                                     .background(cs.surfaceContainer)
-                                    .border(1.dp, cs.outlineVariant, RoundedCornerShape(18.dp))
-                                    .padding(10.dp),
+                                    .border(1.dp, tn.text.copy(alpha = 0.30f), RoundedCornerShape(18.dp)),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
-                                IconBadge(ir.moalem28.app.ui.components.subjectIcon(s.id), sc, 38.dp)
+                                Box(Modifier.fillMaxWidth().height(if (ir.moalem28.app.ui.components.Compact.on) 40.dp else 54.dp).bandBackground(tn), contentAlignment = Alignment.Center) {
+                                    Icon(ir.moalem28.app.ui.components.subjectIcon(s.id), null, tint = tn.onBand, modifier = Modifier.size(if (ir.moalem28.app.ui.components.Compact.on) 24.dp else 30.dp))
+                                }
                                 Spacer(Modifier.height(6.dp))
-                                Text(s.title.fa(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2, minLines = 2)
+                                Text(s.title.fa(), Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2, minLines = 2)
+                                Spacer(Modifier.height(8.dp))
                             }
                         }
                     }
@@ -281,8 +314,47 @@ private fun QuickTile(label: String, icon: ImageVector, color: Color, modifier: 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val small = ir.moalem28.app.ui.components.Compact.on
-        IconBadge(icon, c, if (small) 28.dp else 40.dp)
+        ir.moalem28.app.ui.components.ColorEmblem(icon, c, if (small) 28.dp else 40.dp)
         Spacer(Modifier.height(if (small) 2.dp else 6.dp))
         Text(label.fa(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Identity-band slots of the home quick tiles (green, purple, brown, orange, blue, teal, indigo, magenta). */
+private val TileHues = intArrayOf(1, 3, 8, 5, 0, 4, 7, 6)
+
+/**
+ * «این هفته»: study minutes per day as bars (today in the gradient), streak / lessons / quiz chips. With no activity
+ * yet, a drawn sprout and one line that points at the timer and the lessons.
+ */
+@Composable
+private fun WeekCard(ws: WeekStats, nav: NavHostController) {
+    val cs = MaterialTheme.colorScheme
+    val small = ir.moalem28.app.ui.components.Compact.on
+    val tones = ir.moalem28.app.ui.theme.tonesOf(ir.moalem28.app.ui.theme.IdentityBands[5])
+    FancyCard(onClick = { nav.go("timer") }, accent = tones.text) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("این هفته", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f))
+            Text("${animatedInt(ws.weekMinutes).fa()} دقیقه", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tones.text)
+        }
+        Spacer(Modifier.height(if (small) 4.dp else 8.dp))
+        if (ws.empty) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ir.moalem28.app.ui.components.SeedlingArt(76.dp)
+                if (!small) Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("هنوز مطالعه‌ای ثبت نشده", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("تایمر را بزن یا اولین فصل را بخوان و «این فصل را خواندم» را تیک بزن؛ نمودار هفته و زنجیره روزها از همین‌جا رشد می‌کند.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                }
+            }
+            return@FancyCard
+        }
+        ir.moalem28.app.ui.components.WeekBars(ws.minutes, ws.today, tones, height = if (small) 48.dp else 80.dp)
+        Spacer(Modifier.height(if (small) 4.dp else 10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 6.dp), modifier = Modifier.fillMaxWidth()) {
+            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.LocalFireDepartment, "${ws.streak}", "روز پیاپی", ir.moalem28.app.ui.theme.IdentityBands[2], Modifier.weight(1f))
+            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.CollectionsBookmark, "${ws.lessonsWeek}", "فصل این هفته", ir.moalem28.app.ui.theme.IdentityBands[1], Modifier.weight(1f))
+            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.Quiz, "${ws.quizzesWeek}", "آزمون", ir.moalem28.app.ui.theme.IdentityBands[3], Modifier.weight(1f))
+        }
     }
 }

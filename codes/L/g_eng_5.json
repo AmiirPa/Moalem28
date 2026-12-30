@@ -1,219 +1,200 @@
 {
  "codes": [
   {
-   "title": "عددهای لایتنر",
-   "code": "«دستِ پنج‌انگشتی هر روز ۱۵ کارت می‌گذارد؛ غلط زدی؟ مثل مار و پله برگرد خانه یک!»",
-   "explain": "جعبه لایتنر (سباستین لایتنر، ۱۹۷۲) معمولاً ۵ خانه دارد (مثل پنج انگشت)؛ روزی حدود ۱۵ کارت تازه در خانه اول؛ درست ← خانه بعد، غلط ← مثل مار در بازی مار و پله، برگشت به خانه اول (تکرار با فاصله).",
+   "title": "جعبه لایتنر",
+   "code": "«پنج خانه، روزی ۱۵ کارت؛ غلط زدی؟ مثل مار و پله برگرد خانهٔ یک!»",
+   "explain": "جعبه لایتنر (سباستین لایتنر، ۱۹۷۲) معمولاً ۵ خانه دارد؛ روزی حدود ۱۵ کارت تازه در خانه اول؛ درست ← خانه بعد، غلط ← همیشه خانه اول (نه یک خانه عقب؛ آن نسخه‌های بعدی است). اساس: تکرار با فاصله.",
    "kind": "عدد-تصویر",
    "keys": [
     [
-     "پنج‌انگشتی",
-     "۵ خانه"
+     "پنج خانه",
+     "معمولاً ۵ خانه"
     ],
     [
-     "۱۵ کارت",
+     "روزی ۱۵ کارت",
      "حدود ۱۵ کارت تازه در روز"
     ],
     [
-     "خانه یک",
-     "کارت غلط ← خانه اول"
+     "برگرد خانهٔ یک",
+     "کارت غلط ← همیشه خانه اول"
     ]
    ],
-   "emoji": "🗃️"
+   "emoji": "🗃️",
+   "sec": 3,
+   "sec_t": "جعبه لایتنر (تکرار با فاصله)"
   },
   {
-   "title": "هم‌آیی‌ها",
-   "code": "«تصمیم و پیشرفت را می‌سازیم (make)، تکلیف و پژوهش را انجام می‌دهیم (do)، امتحان را می‌گیریم (take)، توجه را می‌پردازیم (pay)، نصیحت را می‌دهیم (give)»",
-   "explain": "معنای فارسی هر فعل، هم‌آیی‌اش را لو می‌دهد: make a decision / make progress (ساختن = نتیجه)، do homework / do research (انجام دادن = فرایند)، take an exam، pay attention، give advice. نکته تستی: Students should pay attention.",
+   "title": "do یا make",
+   "code": "«حساب را do کردم و دو اشتباه make: do فرایند است، make نتیجه»",
+   "explain": "do = خودِ انجام کار: homework، research، exercise، shopping؛ make = محصول یا نتیجه: decision، progress، mistake، plan. مثال کتاب: When I was doing the calculations, I made two mistakes. هم‌آیی‌های دیگر: pay attention، take an exam، give advice.",
    "kind": "جمله‌سازی",
    "keys": [
     [
-     "می‌سازیم",
-     "make: decision، progress"
+     "حساب را do کردم",
+     "do + فرایند (calculations، homework)"
     ],
     [
-     "انجام می‌دهیم",
-     "do: homework، research"
-    ],
-    [
-     "می‌گیریم",
-     "take: an exam"
-    ],
-    [
-     "می‌پردازیم",
-     "pay: attention"
-    ],
-    [
-     "می‌دهیم",
-     "give: advice"
+     "دو اشتباه make",
+     "make + نتیجه (mistake، decision، progress)"
     ]
    ],
-   "emoji": "🤝"
+   "emoji": "🤝",
+   "sec": 6,
+   "sec_t": "فهرست کامل‌تر do و make"
+  },
+  {
+   "title": "پیشوندهای منفی هم‌صدا",
+   "code": "«im با p و m، ir با r، il با l: هر پیشوند با همسایه‌اش هم‌صداست»",
+   "explain": "im- پیش از p و m (impossible)، ir- پیش از r (irregular)، il- پیش از l (illegal)؛ un- و in- و dis- هم منفی‌اند (unhappy، incorrect، disagree). پیشوند نقش دستوری را عوض نمی‌کند. re = دوباره، pre = پیش، mis = نادرست.",
+   "kind": "قافیه",
+   "keys": [
+    [
+     "im با p و m",
+     "impossible"
+    ],
+    [
+     "ir با r",
+     "irregular"
+    ],
+    [
+     "il با l",
+     "illegal"
+    ],
+    [
+     "هم‌صداست",
+     "پیشوند منفی هم‌صدای حرف اول واژه"
+    ]
+   ],
+   "emoji": "➖",
+   "sec": 8,
+   "sec_t": "پیشوندهای پرکاربرد"
   },
   {
    "title": "پسوندهای اسم‌ساز",
-   "code": "«آموزش (education)، پیشرفت (development)، مهربانی (kindness)، توانایی (ability) و اجرا (performance): همه اسم‌اند و دمشان tion، ment، ness، ity و ance است»",
-   "explain": "پنج اسم آشنای حوزه آموزش هر کدام یک پسوند اسم‌ساز را نشان می‌دهند: tion (education)، ment (development)، ness (kindness)، ity (ability)، ance (performance). نکته تستی: بعد از حرف تعریف یا صفت، اسم لازم است: the development of.",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "آموزش",
-     "tion: education"
-    ],
-    [
-     "پیشرفت",
-     "ment: development"
-    ],
-    [
-     "مهربانی",
-     "ness: kindness"
-    ],
-    [
-     "توانایی",
-     "ity: ability"
-    ],
-    [
-     "اجرا",
-     "ance: performance"
-    ]
-   ],
-   "emoji": "🏷️"
-  },
-  {
-   "title": "پسوندهای صفت و فعل",
-   "code": "«کمک‌کار (helpful) نیست بی‌دقت (careless)؛ کار خطرناک (dangerous) و فعال (active) و آموزشی (educational) و خواندنی (readable) است. حالا سازمان بده (organize)، ساده کن (simplify) و گسترش بده (widen)»",
-   "explain": "صفت‌ساز: ful (helpful)، less (careless)، ous (dangerous)، ive (active)، al (educational)، able (readable). فعل‌ساز: ize (organize)، ify (simplify)، en (widen). ly بیشتر قیدساز است (friendly و lovely صفت‌اند).",
-   "kind": "جمله‌سازی",
-   "keys": [
-    [
-     "کمک‌کار",
-     "ful"
-    ],
-    [
-     "بی‌دقت",
-     "less"
-    ],
-    [
-     "خطرناک",
-     "ous"
-    ],
-    [
-     "فعال",
-     "ive"
-    ],
-    [
-     "آموزشی",
-     "al"
-    ],
-    [
-     "خواندنی",
-     "able"
-    ],
-    [
-     "سازمان بده",
-     "ize"
-    ],
-    [
-     "ساده کن",
-     "ify"
-    ],
-    [
-     "گسترش بده",
-     "en"
-    ]
-   ],
-   "emoji": "🧬"
-  },
-  {
-   "title": "پیشوندهای منفی",
-   "code": "«ناراحت (unhappy)، نادرست (incorrect)، ناممکن (impossible)، نامنظم (irregular)، غیرقانونی (illegal)، مخالفت (disagree): هر «نا» و «غیر» فارسی، یک un، in، im، ir، il یا dis انگلیسی است»",
-   "explain": "پیشوندهای منفی انگلیسی همان کار «نا» و «غیر» فارسی را می‌کنند: un (unhappy)، in (incorrect)، im قبل از p و m (impossible)، ir قبل از r (irregular)، il قبل از l (illegal)، dis (disagree). نکته تستی: The opposite of legal is illegal. re = دوباره (rewrite)، pre = پیش، mis = نادرست.",
-   "kind": "مقایسه/تقابل",
-   "keys": [
-    [
-     "ناراحت",
-     "un-"
-    ],
-    [
-     "نادرست",
-     "in-"
-    ],
-    [
-     "ناممکن",
-     "im-"
-    ],
-    [
-     "نامنظم",
-     "ir-"
-    ],
-    [
-     "غیرقانونی",
-     "il-"
-    ],
-    [
-     "مخالفت",
-     "dis-"
-    ]
-   ],
-   "emoji": "➖"
-  },
-  {
-   "title": "سرنخ‌های بافت",
-   "code": "«کارآگاهِ واژه چهار سرنخ دارد: متن خودش تعریفش کرده؟ کنارش هم‌معنا آمده؟ با but و unlike ضدش را گفته؟ با such as مثالش را آورده؟»",
-   "explain": "چهار نوع سرنخ: تعریف (is، means، that is)، مترادف (or، also)، تضاد (but، however، unlike)، مثال (such as، for example). نمونه: Unlike his diligent sister, Ali is lazy ← diligent = سخت‌کوش.",
+   "code": "«اسم‌ها دُم دارند: ‎-tion، ‎-ment، ‎-ness، ‎-ity، ‎-ance؛ بعد از the دنبال دُم بگرد»",
+   "explain": "education، development، kindness، ability، performance همه اسم‌اند؛ اسم شخص: ‎-er، ‎-or، ‎-ist. نکته تستی: جای خالی بعد از حرف تعریف یا صفت اسم می‌خواهد: the development of.",
    "kind": "تصویرسازی",
    "keys": [
     [
-     "تعریفش کرده",
-     "تعریف: is، means"
+     "اسم‌ها دُم دارند",
+     "پسوندهای اسم‌ساز"
     ],
     [
-     "هم‌معنا",
-     "مترادف: or، also"
+     "‎-tion، ‎-ment، ‎-ness، ‎-ity، ‎-ance",
+     "education، development، kindness، ability، performance"
     ],
     [
-     "ضدش",
-     "تضاد: but، however، unlike"
-    ],
-    [
-     "مثالش",
-     "مثال: such as، for example"
+     "بعد از the",
+     "جای خالی بعد از the ← اسم"
     ]
    ],
-   "emoji": "🔍"
+   "emoji": "🏷️",
+   "sec": 9,
+   "sec_t": "پسوندها و نقش دستوری"
   },
   {
-   "title": "affect، borrow، rise",
-   "code": "«باران روی محصول اثر می‌گذارد (affect، کار)، بعد نتیجه‌اش دیده می‌شود (effect، اسم)؛ از دوستت کتاب قرض می‌گیری (borrow)، او قرض می‌دهد (lend)؛ خورشید خودش rise می‌کند، دستت را raise می‌کنی»",
-   "explain": "اثر می‌گذارد ← affect فعل است: Rain affects crops\nنتیجه‌اش ← effect اسم است: the effect of rain\nقرض می‌گیری ← borrow from\nقرض می‌دهد ← lend to\nخودش rise ← rise ناگذر است و مفعول ندارد\nدستت را raise ← raise گذراست و مفعول می‌خواهد\nنکته تستی: The sun rises درست است، نه raises.",
-   "kind": "مقایسه/تقابل",
+   "title": "پسوندهای صفت‌ساز و فعل‌ساز",
+   "code": "«صفت‌ها یا پُرند (ful) یا بی (less)؛ فعل‌ها ize و ify و en می‌کنند»",
+   "explain": "صفت‌ساز: ful (helpful = دارای)، less (careless = بدون)، ous، ive، al، able. فعل‌ساز: ize (organize)، ify (simplify)، en (widen). ly بیشتر قیدساز است، ولی friendly و lovely صفت‌اند.",
+   "kind": "تصویرسازی",
    "keys": [
     [
-     "اثر می‌گذارد",
-     "affect = فعل"
+     "پُرند (ful)",
+     "ful = دارای (helpful)"
     ],
     [
-     "نتیجه‌اش",
-     "effect = اسم"
+     "بی (less)",
+     "less = بدون (careless)"
     ],
     [
-     "قرض می‌گیری",
-     "borrow = گرفتن"
+     "ize و ify و en",
+     "پسوندهای فعل‌ساز"
+    ]
+   ],
+   "emoji": "🧬",
+   "sec": 9,
+   "sec_t": "پسوندها و نقش دستوری"
+  },
+  {
+   "title": "جفت‌واژه‌های گیج‌کننده",
+   "code": "«affect فعل است، effect اسم؛ borrow می‌گیرد، lend می‌دهد؛ خورشید rise، دستت را raise»",
+   "explain": "affect = اثر گذاشتن (فعل)، effect = اثر (اسم)؛ borrow from = قرض گرفتن، lend to = قرض دادن؛ rise ناگذر (The sun rises)، raise گذرا و مفعول‌دار (raise taxes). نیز advice اسم / advise فعل؛ accept پذیرفتن / except به‌جز.",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "affect فعل",
+     "affect = اثر گذاشتن"
     ],
     [
-     "قرض می‌دهد",
-     "lend = دادن"
+     "effect اسم",
+     "effect = اثر"
     ],
     [
-     "خودش rise",
-     "rise بی‌مفعول"
+     "borrow می‌گیرد",
+     "borrow = قرض گرفتن"
+    ],
+    [
+     "lend می‌دهد",
+     "lend = قرض دادن"
+    ],
+    [
+     "خورشید rise",
+     "rise ناگذر"
     ],
     [
      "دستت را raise",
-     "raise با مفعول"
+     "raise گذرا"
     ]
    ],
-   "emoji": "↔️"
+   "emoji": "↔️",
+   "sec": 10,
+   "sec_t": "واژه‌های هم‌شکلِ پرتست (Confusing Words)"
+  },
+  {
+   "title": "چهار سرنخ بافت",
+   "code": "«کارآگاهِ واژه چهار سرنخ دارد: تعریف، هم‌معنا، ضد، مثال»",
+   "explain": "تعریف (is، means، that is)، مترادف (or، also)، تضاد (but، however، unlike)، مثال (such as، for example). نمونه: Unlike his diligent sister, Ali is lazy ← diligent = سخت‌کوش.",
+   "kind": "تصویرسازی",
+   "keys": [
+    [
+     "تعریف",
+     "is، means، that is"
+    ],
+    [
+     "هم‌معنا",
+     "or، also"
+    ],
+    [
+     "ضد",
+     "but، however، unlike"
+    ],
+    [
+     "مثال",
+     "such as، for example"
+    ]
+   ],
+   "emoji": "🔍",
+   "sec": 12,
+   "sec_t": "حدس معنی از بافت (Context Clues)"
+  },
+  {
+   "title": "effective یا efficient",
+   "code": "«effective تیر را به هدف می‌زند؛ efficient با کمترین تیر»",
+   "explain": "effective = اثربخش (به هدف می‌رسد)؛ efficient = کارآمد (با کمترین هزینه و وقت).",
+   "kind": "تقابل",
+   "keys": [
+    [
+     "effective تیر را به هدف می‌زند",
+     "effective = اثربخش"
+    ],
+    [
+     "efficient با کمترین تیر",
+     "efficient = کارآمد، کم‌هزینه"
+    ]
+   ],
+   "emoji": "🎯",
+   "sec": 13,
+   "sec_t": "واژه‌های پرکاربرد حوزه آموزش"
   }
  ],
  "mindmap": {

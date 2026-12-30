@@ -1,0 +1,134 @@
+{
+ "id": "g_eng_2",
+ "key_points": [
+  {
+   "kind": "point",
+   "title": "مفعول جمله معلوم در مجهول",
+   "text": "فاعل جمله مجهول می‌شود؛ فاعل اصلی با by می‌آید یا حذف می‌شود",
+   "sec": 2
+  },
+  {
+   "kind": "point",
+   "title": "مجهول be going to",
+   "text": "is going to be + p.p.",
+   "sec": 5
+  },
+  {
+   "kind": "point",
+   "title": "شرطی نوع سوم",
+   "text": "گذشته کامل / would have + p.p.؛ افسوس درباره گذشته",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "unless",
+   "text": "= if … not؛ بعدش not نیاور",
+   "sec": 8
+  },
+  {
+   "kind": "point",
+   "title": "wish درباره گذشته",
+   "text": "wish + گذشته کامل: I wish I had studied harder",
+   "sec": 11
+  },
+  {
+   "kind": "point",
+   "title": "I wish I taller.",
+   "text": "was یا were (هر دو درست)",
+   "sec": 12
+  },
+  {
+   "kind": "point",
+   "title": "امری غیرمستقیم",
+   "text": "told + مفعول + to + V؛ منفی: told us not to talk",
+   "sec": 13
+  },
+  {
+   "kind": "trap",
+   "title": "«will در بخش if»",
+   "text": "معمولاً نمی‌آید: If it rains (نه will rain)",
+   "sec": 20
+  },
+  {
+   "kind": "trap",
+   "title": "«پرسش غیرمستقیم»",
+   "text": "ترتیب خبری و حذف do/did: asked where I lived (نه where did I live)",
+   "sec": 20
+  },
+  {
+   "kind": "point",
+   "title": "پرسش بله/خیر غیرمستقیم",
+   "text": "if یا whether: He asked if I was ready",
+   "sec": 22
+  }
+ ],
+ "cloze": [
+  {
+   "text": "این درس سه مبحث پرتست گرامر را پوشش می‌دهد: ____، جملات شرطی و wish و نقل‌قول غیرمستقیم.",
+   "answer": "مجهول",
+   "sec": 1
+  },
+  {
+   "text": "مفعول جمله معلوم، ____ جمله مجهول می‌شود.",
+   "answer": "فاعل",
+   "sec": 2
+  },
+  {
+   "text": "وقتی ____ معلوم نیست، بدیهی است یا نمی‌خواهیم نامش را ببریم: My bike was stolen.",
+   "answer": "کننده کار",
+   "hint": "۲ کلمه",
+   "sec": 3
+  },
+  {
+   "text": "فعل ____ (بدون مفعول) مجهول نمی‌شود: happen، arrive، die، sleep.",
+   "answer": "ناگذر",
+   "sec": 5
+  },
+  {
+   "text": "در فعل‌های دومفعولی، هر کدام از دو مفعول می‌تواند فاعل جمله مجهول شود؛ اگر مفعول چیز (the ball) فاعل شود، شخص با ____ می‌آید.",
+   "answer": "to",
+   "sec": 6
+  },
+  {
+   "text": "جای دو بخش عوض‌شدنی است؛ اگر بخش if اول بیاید، بعد از آن ____ می‌آید.",
+   "answer": "کاما",
+   "sec": 8
+  },
+  {
+   "text": "در بخش نتیجه شرطی اول به‌جای will می‌توان ____ هم آورد: If the weather is good, the kids can play in the garden.",
+   "answer": "can، might، should",
+   "hint": "۳ کلمه",
+   "sec": 9
+  },
+  {
+   "text": "not در شکل منفی ____ می‌آید: Had I not … (نه Hadn't I …).",
+   "answer": "بعد از فاعل",
+   "hint": "۳ کلمه",
+   "sec": 10
+  },
+  {
+   "text": "عبارات فرضی what if، suppose، imagine با گذشته ساده (بعید در حال/آینده) و با گذشته کامل (گذشته‌ای که رخ نداد) می‌آیند: Suppose you hadn't passed your exams, what ____ you have done?",
+   "answer": "would",
+   "sec": 12
+  },
+  {
+   "text": "اگر گزارش ____ باشد، yesterday و tomorrow لازم نیست عوض شوند.",
+   "answer": "همان روز",
+   "hint": "۲ کلمه",
+   "sec": 15
+  },
+  {
+   "text": "در پرسش غیرمستقیم، ترتیب جمله ____ می‌شود (فاعل قبل از فعل) و do/did حذف می‌شود.",
+   "answer": "خبری",
+   "sec": 18
+  },
+  {
+   "text": "در پرسش غیرمستقیم ____ نمی‌آید: I asked him what he was doing. (نه …doing?)",
+   "answer": "علامت سؤال",
+   "hint": "۲ کلمه",
+   "sec": 19
+  }
+ ],
+ "frequent": [],
+ "frequent_total": 0
+}
