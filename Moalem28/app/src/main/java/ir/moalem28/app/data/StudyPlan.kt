@@ -47,20 +47,14 @@ data class PlanSettings(
  * (everything not done is re-planned from today).
  */
 object StudyPlan {
-    /** Word counts per lesson body: splitting ~9 MB of notes with a regex on every rebuild froze the UI. */
-    private val wordCache = java.util.concurrent.ConcurrentHashMap<String, Int>()
-
-    private fun wordCount(key: String, body: String): Int = wordCache.getOrPut(key + "#" + body.length) {
-        var n = 0; var inWord = false
-        for (ch in body) { val ws = ch.isWhitespace(); if (!ws && !inWord) n++; inWord = !ws }
-        n
-    }
+    // Word counts come from the lesson index (Lesson.words, counted at build time): the planner no longer reads
+    // ~8 MB of lesson text to size its blocks.
 
     fun units(c: Content, jobId: String, wpm: Int): List<PlanUnit> = c.domainsFor(jobId).flatMap { d ->
         d.subjects.flatMap { s ->
             val n = c.notesFor(s.id) ?: return@flatMap emptyList()
             n.lessons.mapIndexed { i, l ->
-                val words = wordCount("${s.id}/${l.id}/$i", l.body)
+                val words = l.words
                 val m = (words.toFloat() / wpm.coerceAtLeast(1) * 1.6f).roundToInt().coerceIn(20, 120)
                 PlanUnit(l.id.ifBlank { "${s.id}_$i" }, s.id, s.title, i, l.title, m, max(1, s.questions), d.id)
             }

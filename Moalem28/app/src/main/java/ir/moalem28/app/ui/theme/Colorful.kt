@@ -72,6 +72,17 @@ fun defaultBackground(dark: Boolean): Color = if (dark) Color(0xFF121413) else C
  * Colours that already pass are returned unchanged.
  */
 fun fixContrast(c: Color, bg: Color, min: Float = 4.5f): Color {
+    // Perf (v2.5.2): memoised. Tiles call this (via subjectTones / tonesOf / StatChip) on every composition, and each
+    // uncached call is up to ~34 luminance passes (sRGB pow) — paid again for every tile that scrolls into view.
+    val k = FixKey(c.value, bg.value, min)
+    FixCache[k]?.let { return Color(it) }
+    return fixContrastRaw(c, bg, min).also { if (FixCache.size < 4096) FixCache[k] = it.value }
+}
+
+private data class FixKey(val c: ULong, val bg: ULong, val min: Float)
+private val FixCache = java.util.concurrent.ConcurrentHashMap<FixKey, ULong>()
+
+private fun fixContrastRaw(c: Color, bg: Color, min: Float): Color {
     if (contrast(c, bg) >= min) return c
     val target = if (bg.luminance() < 0.5f) Color.White else Color.Black
     var t = 0f

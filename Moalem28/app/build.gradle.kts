@@ -17,8 +17,8 @@ android {
         applicationId = "ir.moalem28.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 27
-        versionName = "2.5.1"
+        versionCode = 28
+        versionName = "2.5.2"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -65,6 +65,9 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    // notes.json and content.json are split at build time (task splitNotes, below): only their pieces go into the APK. The rest of the
+    // pattern is aapt's default.
+    androidResources { ignoreAssetsPattern = "!notes.json:!content.json:!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
         jniLibs { useLegacyPackaging = false }
@@ -88,6 +91,77 @@ android {
             }
         }
     }
+}
+
+/**
+ * Perf (v2.5.2): splits assets/notes.json (≈22 MB, written by the content pipeline) into what the app reads at
+ * start-up and what it reads per lesson, so a cold start no longer parses every lesson text:
+ *   notes_idx.json   subjects → lessons: id, title, ref, counts (codes / key points / cloze / frequent), mind-map flag,
+ *                    body word count and the «اگر فقط ۱۰ دقیقه» flag (≈0.2 MB)
+ *   notes_q.json     lesson ref → lesson questions (added to the quiz pool in the background)
+ *   nb/<ref>.md      the lesson body (plain text, no JSON parsing)
+ *   nx/<ref>.json    codes, mindmap, key_points, cloze, frequent of that lesson
+ *   content_core.json  content.json without "books" (the first screen does not need the ≈0.45 MB book list)
+ *   content_books.json {"books": [...]} (read in the background with past.json)
+ * notes.json / content.json stay the source of truth in the repo and are left out of the APK (androidResources below).
+ * The app still reads an un-split notes.json / content.json when no split files are packaged (ContentRepo).
+ */
+abstract class SplitNotesTask : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val notes: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val content: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction fun split() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively(); File(out, "nb").mkdirs(); File(out, "nx").mkdirs()
+        @Suppress("UNCHECKED_CAST")
+        val subjects = groovy.json.JsonSlurper().parse(notes.get().asFile, "UTF-8") as List<Map<String, Any?>>
+        val gen = groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+        val heavy = listOf("codes", "mindmap", "key_points", "cloze", "frequent")
+        var ref = 0
+        val qs = LinkedHashMap<String, Any?>()
+        val index = subjects.map { sn ->
+            @Suppress("UNCHECKED_CAST")
+            val lessons = (sn["lessons"] as? List<Map<String, Any?>>).orEmpty().map { l ->
+                val r = ref++
+                val body = l["body"] as? String ?: ""
+                File(out, "nb/$r.md").writeText(body, Charsets.UTF_8)
+                val detail = LinkedHashMap<String, Any?>()
+                for (k in heavy) l[k]?.let { detail[k] = it }
+                File(out, "nx/$r.json").writeText(gen.toJson(detail), Charsets.UTF_8)
+                (l["questions"] as? List<*>)?.takeIf { it.isNotEmpty() }?.let { qs[r.toString()] = it }
+                // Same rules as Lesson.words / hasMindmap / hasQuickBox in the app (Kotlin Char.isWhitespace).
+                var words = 0; var inWord = false
+                for (ch in body) { val ws = Character.isWhitespace(ch) || Character.isSpaceChar(ch); if (!ws && !inWord) words++; inWord = !ws }
+                @Suppress("UNCHECKED_CAST") val mm = l["mindmap"] as? Map<String, Any?>
+                val hasMind = mm != null && ((mm["t"] as? String).orEmpty().isNotBlank() || (mm["c"] as? List<*>).orEmpty().isNotEmpty())
+                linkedMapOf<String, Any?>(
+                    "id" to l["id"], "title" to l["title"], "ref" to r,
+                    "nc" to (l["codes"] as? List<*>).orEmpty().size, "mm" to hasMind,
+                    "nk" to (l["key_points"] as? List<*>).orEmpty().size, "nz" to (l["cloze"] as? List<*>).orEmpty().size,
+                    "nf" to (l["frequent"] as? List<*>).orEmpty().size, "frequent_total" to (l["frequent_total"] ?: 0),
+                    "w" to words, "q10" to (body.contains("اگر فقط ۱۰ دقیقه") || body.contains("اگر فقط 10 دقیقه")),
+                )
+            }
+            linkedMapOf<String, Any?>("subjectId" to sn["subjectId"], "title" to (sn["title"] ?: ""), "summary" to (sn["summary"] ?: ""), "lessons" to lessons)
+        }
+        File(out, "notes_idx.json").writeText(gen.toJson(index), Charsets.UTF_8)
+        File(out, "notes_q.json").writeText(gen.toJson(qs), Charsets.UTF_8)
+        @Suppress("UNCHECKED_CAST")
+        val content = groovy.json.JsonSlurper().parse(this.content.get().asFile, "UTF-8") as Map<String, Any?>
+        File(out, "content_core.json").writeText(gen.toJson(content.filterKeys { it != "books" }), Charsets.UTF_8)
+        File(out, "content_books.json").writeText(gen.toJson(mapOf("books" to (content["books"] ?: emptyList<Any>()))), Charsets.UTF_8)
+        logger.lifecycle("splitNotes: ${subjects.size} subjects, $ref lessons")
+    }
+}
+
+val splitNotes = tasks.register<SplitNotesTask>("splitNotes") {
+    notes.set(layout.projectDirectory.file("src/main/assets/notes.json"))
+    content.set(layout.projectDirectory.file("src/main/assets/content.json"))
+    outputDir.set(layout.buildDirectory.dir("generated/notesSplit"))
+}
+androidComponents {
+    onVariants { v -> v.sources.assets?.addGeneratedSourceDirectory(splitNotes, SplitNotesTask::outputDir) }
 }
 
 dependencies {

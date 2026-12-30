@@ -99,13 +99,14 @@ import ir.moalem28.app.ui.screens.LessonScreen
 import ir.moalem28.app.ui.screens.PastHomeScreen
 import ir.moalem28.app.ui.screens.PastExamScreen
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+// v2.6: icons from the custom duotone set (resolved lazily: the set is bound to Resources by the theme).
+private data class Tab(val route: String, val label: String, val iconOf: () -> ImageVector) { val icon: ImageVector get() = iconOf() }
 
 private val tabs = listOf(
-    Tab("home", "خانه", Icons.Rounded.Home),
-    Tab("notes", "درسنامه", Icons.Rounded.AutoStories),
-    Tab("quiz", "آزمون", Icons.Rounded.Quiz),
-    Tab("more", "بیشتر", Icons.Rounded.GridView),
+    Tab("home", "خانه") { ir.moalem28.app.ui.components.AppIcons.NavHome },
+    Tab("notes", "درسنامه") { ir.moalem28.app.ui.components.AppIcons.NavLessons },
+    Tab("quiz", "آزمون") { ir.moalem28.app.ui.components.AppIcons.NavQuiz },
+    Tab("more", "بیشتر") { ir.moalem28.app.ui.components.AppIcons.NavMore },
 )
 
 fun NavHostController.go(route: String) = navigate(route) { launchSingleTop = true }

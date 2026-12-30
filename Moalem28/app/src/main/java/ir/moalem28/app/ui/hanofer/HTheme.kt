@@ -200,6 +200,7 @@ private val HShapes = Shapes(
 @Composable
 fun HanoferTheme(dark: Boolean, fontFamily: FontFamily, textScale: Float, prefs: ReadPrefs, content: @Composable () -> Unit) {
     val h = if (dark) HDark else HLight
+    ir.moalem28.app.ui.components.AppIcons.bind(androidx.compose.ui.platform.LocalContext.current.resources)
     val d = LocalDensity.current
     val density = remember(d.density, d.fontScale, textScale) { Density(maxOf(1f, d.density), d.fontScale * textScale) }
     val type = remember(fontFamily, prefs.bold) { hType(fontFamily, prefs.bold) }

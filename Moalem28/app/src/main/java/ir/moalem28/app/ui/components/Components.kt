@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.components
 
+import ir.moalem28.app.ui.theme.isDark
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -154,12 +155,12 @@ object DigitsTransformation : androidx.compose.ui.text.input.VisualTransformatio
 fun Int.fa(): String = toString().fa()
 
 fun iconFor(name: String): ImageVector = when (name) {
-    "general" -> Icons.Rounded.Public
-    "shared" -> Icons.Rounded.School
-    "special" -> Icons.Rounded.AutoStories
-    "psych" -> Icons.Rounded.Psychology
-    "heart" -> Icons.Rounded.VolunteerActivism
-    else -> Icons.Rounded.Book
+    "general" -> AppIcons.subject("g_info")
+    "shared" -> AppIcons.Qabul
+    "special" -> AppIcons.NavLessons
+    "psych" -> AppIcons.subject("s_edpsy")
+    "heart" -> AppIcons.subject("t_care")
+    else -> AppIcons.Books
 }
 
 
@@ -258,7 +259,10 @@ fun LazyListScope.adaptiveGridItems(
     val inner = minOf(listW, MaxContentWidth) - hPad * 2
     val cols = ((inner + spacing) / (minCell + spacing)).toInt().coerceIn(1, maxColumns.coerceAtLeast(1))
     val rows = (count + cols - 1) / cols
-    items(rows, key = { r -> "${keyPrefix}_${cols}_$r" }) { r ->
+    // contentType: every grid row of this column count is laid out alike, so the lazy list can reuse a row that
+    // scrolled off for the next one (also across domains) instead of building it from scratch.
+    val rowType = GridRowType(cols)
+    items(rows, key = { r -> "${keyPrefix}_${cols}_$r" }, contentType = { rowType }) { r ->
         val first = r * cols
         val last = minOf(first + cols, count)
         Row(
@@ -272,6 +276,9 @@ fun LazyListScope.adaptiveGridItems(
         }
     }
 }
+
+/** Lazy content type of an [adaptiveGridItems] row with [cols] cells. */
+private data class GridRowType(val cols: Int)
 
 /** Runs [block] with every item centred and capped at [MaxContentWidth]. */
 fun LazyListScope.centered(block: LazyListScope.() -> Unit) = CenteredListScope(this).block()
@@ -295,9 +302,16 @@ fun HeroHeader(
     if (Compact.on) { CompactHeader(title, subtitle, modifier, onBack, tint, trailing, content, compactTitleLines, icon); return }
     val dark = cs.background.luminance() < 0.5f
     val second = tint2 ?: cs.secondary
-    val grad = if (icon != null) listOf(tint.copy(alpha = if (dark) 0.40f else 0.30f), second.copy(alpha = if (dark) 0.22f else 0.15f), cs.background)
+    // Perf (v2.5.2): colour stops and the rule brush are kept across recompositions (the lesson header recomposes on
+    // every page turn), so the header's drawWithCache is not rebuilt each time.
+    val withIcon = icon != null
+    val grad = remember(withIcon, tint, second, dark, cs.secondary, cs.tertiary, cs.background) {
+        if (withIcon) listOf(tint.copy(alpha = if (dark) 0.40f else 0.30f), second.copy(alpha = if (dark) 0.22f else 0.15f), cs.background)
         else listOf(tint.copy(alpha = if (dark) 0.34f else 0.26f), cs.secondary.copy(alpha = if (dark) 0.18f else 0.12f), cs.tertiary.copy(alpha = 0.06f), cs.background)
-    val bottomGrad = if (icon != null) Brush.horizontalGradient(listOf(tint, second, tint)) else Brush.horizontalGradient(listOf(tint, cs.secondary, cs.tertiary))
+    }
+    val bottomGrad = remember(withIcon, tint, second, cs.secondary, cs.tertiary) {
+        if (withIcon) Brush.horizontalGradient(listOf(tint, second, tint)) else Brush.horizontalGradient(listOf(tint, cs.secondary, cs.tertiary))
+    }
     Column(
         modifier.fillMaxWidth()
             .drawWithCache {
@@ -514,6 +528,8 @@ fun FancyCard(
             .staggerIn()
             .fillMaxWidth()
             .pressable(onClick)
+            // v2.6: a soft accent-tinted lift (light theme only; on dark surfaces a shadow reads as dirt).
+            .then(if (cs.isDark) Modifier else Modifier.shadow(3.dp, shape, ambientColor = accent.copy(alpha = 0.30f), spotColor = accent.copy(alpha = 0.30f)))
             .clip(shape)
             .background(cs.surfaceContainerLow)
             // Perf (v2.4): wash + accent bar are built once per size/colour (drawWithCache) instead of allocating
@@ -572,15 +588,20 @@ fun ProgressRing(
     )
     val c2 = MaterialTheme.colorScheme.secondary
     Box(modifier, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
+        // Perf (v2.5.2): brush, stroke and geometry built once per size/colours; only the sweep angle is read per draw.
+        Box(Modifier.fillMaxSize().drawWithCache {
             val s = stroke.toPx()
             val tl = Offset(s / 2, s / 2)
             val sz = Size(size.width - s, size.height - s)
-            drawArc(track, startAngle = 0f, sweepAngle = 360f, useCenter = false, topLeft = tl, size = sz, style = Stroke(s, cap = StrokeCap.Round))
-            rotate(-90f) {
-                drawArc(compactBrush(Brush.sweepGradient(listOf(color, c2, color)), color), startAngle = 0f, sweepAngle = 360f * anim, useCenter = false, topLeft = tl, size = sz, style = Stroke(s, cap = StrokeCap.Round))
+            val st = Stroke(s, cap = StrokeCap.Round)
+            val brush = compactBrush(Brush.sweepGradient(listOf(color, c2, color)), color)
+            onDrawBehind {
+                drawArc(track, startAngle = 0f, sweepAngle = 360f, useCenter = false, topLeft = tl, size = sz, style = st)
+                rotate(-90f) {
+                    drawArc(brush, startAngle = 0f, sweepAngle = 360f * anim, useCenter = false, topLeft = tl, size = sz, style = st)
+                }
             }
-        }
+        })
         center()
     }
 }
@@ -589,20 +610,23 @@ fun ProgressRing(
 @Composable
 fun SmoothBar(progress: Float, color: Color = MaterialTheme.colorScheme.primary, modifier: Modifier = Modifier, height: Dp = 9.dp) {
     val anim by animateFloatAsState(progress.coerceIn(0f, 1f), if (Motion.reduce) tween(0) else tween(900, easing = FastOutSlowInEasing), label = "bar")
-    val end = lerpColor(color, Color.White, 0.35f)
-    Canvas(modifier.fillMaxWidth().height(height).clip(CircleShape)) {
-        drawRect(color.copy(alpha = 0.16f))
+    // Perf (v2.5.2): track colour, gradient stops and corner radius are built once per size/colour (drawWithCache);
+    // the fill brush depends on the animated width, so it is only rebuilt while the bar animates (the cache block
+    // reads [anim], which invalidates the cache instead of the whole tile).
+    Box(modifier.fillMaxWidth().height(height).clip(CircleShape).drawWithCache {
+        val track = color.copy(alpha = 0.16f)
         val w = size.width * anim
-        if (w > 0f) {
-            val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
-            val x = if (rtl) size.width - w else 0f
-            drawRoundRect(
-                compactBrush(Brush.horizontalGradient(if (rtl) listOf(end, color) else listOf(color, end), startX = x, endX = x + w), color),
-                topLeft = Offset(x, 0f), size = Size(w, size.height),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2, size.height / 2),
-            )
+        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val x = if (rtl) size.width - w else 0f
+        val end = lerpColor(color, Color.White, 0.35f)
+        val fill = if (w > 0f) compactBrush(Brush.horizontalGradient(if (rtl) listOf(end, color) else listOf(color, end), startX = x, endX = x + w), color) else null
+        val corner = androidx.compose.ui.geometry.CornerRadius(size.height / 2, size.height / 2)
+        val fillSize = Size(w, size.height)
+        onDrawBehind {
+            drawRect(track)
+            if (fill != null) drawRoundRect(fill, topLeft = Offset(x, 0f), size = fillSize, cornerRadius = corner)
         }
-    }
+    })
 }
 
 @Composable
@@ -769,45 +793,5 @@ fun AdaptiveGrid(
     }
 }
 
-/** A distinctive icon for each subject (v2.5: no two subjects of a domain share one), with a prefix fallback. */
-fun subjectIcon(id: String): ImageVector = when (id) {
-    "g_maaref" -> Icons.Rounded.AutoStories
-    "g_info" -> Icons.Rounded.Public
-    "g_law" -> Icons.Rounded.Gavel
-    "g_iq" -> Icons.Rounded.Lightbulb
-    "g_ict" -> Icons.Rounded.Computer
-    "g_eng" -> Icons.Rounded.Translate
-    "g_fa" -> Icons.Rounded.HistoryEdu
-    "g_math" -> Icons.Rounded.Calculate
-    "s_asnad" -> Icons.Rounded.Policy
-    "s_teach" -> Icons.Rounded.CastForEducation
-    "s_edpsy" -> Icons.Rounded.Psychology
-    "s_measure" -> Icons.Rounded.Analytics
-    "s_dev" -> Icons.Rounded.ChildCare
-    "s_tech" -> Icons.Rounded.Hub
-    "p_quran" -> Icons.Rounded.MenuBook
-    "p_math" -> Icons.Rounded.Functions
-    "p_science" -> Icons.Rounded.Science
-    "p_farsi" -> Icons.Rounded.Draw
-    "p_social" -> Icons.Rounded.Groups
-    "c_psychopath" -> Icons.Rounded.HealthAndSafety
-    "c_principles" -> Icons.Rounded.Forum
-    "c_theory" -> Icons.Rounded.PsychologyAlt
-    "c_psychometric" -> Icons.Rounded.Insights
-    "t_goals" -> Icons.Rounded.Flag
-    "t_role" -> Icons.Rounded.School
-    "t_care" -> Icons.Rounded.Shield
-    "t_religion" -> Icons.Rounded.Mosque
-    "d_defa_1" -> Icons.Rounded.MilitaryTech
-    "d_defa_2" -> Icons.Rounded.Security
-    "d_defa_3" -> Icons.Rounded.EmojiFlags
-    "d_defa_4" -> Icons.Rounded.Stars
-    else -> when {
-        id.startsWith("g_") -> Icons.Rounded.Public
-        id.startsWith("s_") -> Icons.Rounded.School
-        id.startsWith("c_") -> Icons.Rounded.Psychology
-        id.startsWith("t_") -> Icons.Rounded.VolunteerActivism
-        id.startsWith("d_") -> Icons.Rounded.MilitaryTech
-        else -> Icons.Rounded.AutoStories
-    }
-}
+/** A distinctive icon for each subject (v2.6: the custom duotone set, one drawing per subject; prefix fallback). */
+fun subjectIcon(id: String): ImageVector = AppIcons.subject(id)

@@ -1,0 +1,22 @@
+# Baseline profile rules of معلم ۲۸ (v2.5.2, human-readable ART profile; wildcards are expanded by the build).
+# ProfileInstaller installs them at install / first launch, so this code runs AOT-compiled from the first start
+# instead of interpreted + JIT-warmed: start-up, the first open of each screen and the first scrolls of long lists
+# are the paths that suffer most from interpretation on MT6737-class phones (Hanofer 5300).
+# The Compose / AndroidX libraries ship their own profiles; these cover the app's own code and JSON parsing.
+
+# All app code: data layer (content / lesson index / lesson files), Home, Notes (lesson reader, codes, mind map),
+# Quiz, Planner, Settings and the Hanofer small-screen layer. The app's own dex code is small (≈1–2 MB).
+HSPLir/moalem28/app/**;->**(**)**
+Lir/moalem28/app/**;
+
+# kotlinx.serialization: content.json / notes_idx.json / past.json at start-up, a lesson's file on open.
+HSPLkotlinx/serialization/json/**;->**(**)**
+HSPLkotlinx/serialization/internal/**;->**(**)**
+HSPLkotlinx/serialization/encoding/**;->**(**)**
+HSPLkotlinx/serialization/builtins/**;->**(**)**
+Lkotlinx/serialization/json/**;
+Lkotlinx/serialization/internal/**;
+
+# Kotlin collections / text used by lesson parsing and search.
+HSPLkotlin/text/StringsKt**;->**(**)**
+HSPLkotlin/collections/CollectionsKt**;->**(**)**

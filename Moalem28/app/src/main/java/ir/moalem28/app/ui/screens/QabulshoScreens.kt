@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.AppIcons
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -310,21 +311,21 @@ private fun Loading() {
 }
 
 private fun subjectIcon(id: String, past: Boolean): ImageVector = when {
-    past -> Icons.Rounded.History
-    "zaban" in id || "english" in id -> Icons.Rounded.Translate
-    "islamic" in id -> Icons.Rounded.Mosque
-    "quran" in id -> Icons.Rounded.AutoStories
-    "general" in id || "motaleat" in id -> Icons.Rounded.Public
-    "law" in id || "asnad" in id -> Icons.Rounded.Gavel
-    "intelligence" in id || "ravan" in id -> Icons.Rounded.Psychology
-    "computer" in id || "fanavari" in id -> Icons.Rounded.Computer
-    "persian" in id || "farsi" in id -> Icons.Rounded.HistoryEdu
-    "math" in id || "riazi" in id -> Icons.Rounded.Calculate
-    "olum" in id -> Icons.Rounded.Science
-    "tarbiat" in id -> Icons.Rounded.Diversity3
-    "ravesh" in id -> Icons.Rounded.CoPresent
-    "sanjesh" in id -> Icons.Rounded.Assessment
-    else -> Icons.Rounded.MenuBook
+    past -> AppIcons.Past
+    "zaban" in id || "english" in id -> AppIcons.subject("g_eng")
+    "islamic" in id -> AppIcons.subject("g_maaref")
+    "quran" in id -> AppIcons.subject("p_quran")
+    "general" in id || "motaleat" in id -> AppIcons.subject("g_info")
+    "law" in id || "asnad" in id -> AppIcons.subject("g_law")
+    "intelligence" in id || "ravan" in id -> AppIcons.subject("s_edpsy")
+    "computer" in id || "fanavari" in id -> AppIcons.subject("g_ict")
+    "persian" in id || "farsi" in id -> AppIcons.subject("g_fa")
+    "math" in id || "riazi" in id -> AppIcons.subject("g_math")
+    "olum" in id -> AppIcons.subject("p_science")
+    "tarbiat" in id -> AppIcons.subject("t_role")
+    "ravesh" in id -> AppIcons.subject("s_teach")
+    "sanjesh" in id -> AppIcons.subject("s_measure")
+    else -> AppIcons.NavLessons
 }
 
 /** Deep cover colours of the subject tiles (the original's dark cover cards). */

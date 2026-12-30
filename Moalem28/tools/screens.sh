@@ -10,6 +10,7 @@
 #        tools/screens.sh dpad       # D-pad focus movement test only (small mode, Hanofer 5300)
 #        tools/screens.sh hanofer    # Hanofer 5300 at real 240x320 px, ldpi + mdpi, light + dark, auto mode (dedicated Hanofer UI)
 #        tools/screens.sh small      # small-screen mode only: Hanofer 5300 (240x320 px ldpi, light+dark), 320x480 mdpi, small smoke
+#        tools/screens.sh perf       # performance numbers (data load, first frame, lesson open, scrolling, memory) → perf.txt
 #        tools/screens.sh qabul      # «اپ‌های قبول شو» screens (light + dark)
 # Test deps are testImplementation only: the release APK (tools/build_apk.sh) is unaffected.
 # Uses the RELEASE unit-test variant so it reuses the classes compiled by assembleRelease (no separate debug compile).
@@ -32,6 +33,7 @@ case "${1:-all}" in
   small1) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest') ;;
   hanofer) filt=(--tests 'ir.moalem28.app.HanoferLdpiLightTest' --tests 'ir.moalem28.app.HanoferLdpiDarkTest' --tests 'ir.moalem28.app.HanoferMdpiLightTest' --tests 'ir.moalem28.app.HanoferMdpiDarkTest') ;;
   small) filt=(--tests 'ir.moalem28.app.ScreensHanoferTest' --tests 'ir.moalem28.app.ScreensHanoferDarkTest' --tests 'ir.moalem28.app.ScreensSmallMdpiTest' --tests 'ir.moalem28.app.SmokeSmallTest' --tests 'ir.moalem28.app.DpadSmallTest') ;;
+  perf)  filt=(--tests 'ir.moalem28.app.PerfDataTest' --tests 'ir.moalem28.app.PerfPhoneTest' --tests 'ir.moalem28.app.PerfHanoferTest') ;;
   qabul) filt=(--tests 'ir.moalem28.app.QabulshoLightTest' --tests 'ir.moalem28.app.QabulshoDarkTest') ;;
   *)     filt=() ;;
 esac
@@ -41,12 +43,12 @@ set +e
 /tmp/tc/gradle-8.9/bin/gradle --no-daemon testReleaseUnitTest "${filt[@]}" \
   -Pkotlin.compiler.execution.strategy=in-process -Pandroid.aapt2FromMavenOverride=/tmp/tc/armtools/build-tools/aapt2 \
   -PscreensDir="$out" -Dorg.gradle.jvmargs="-Xmx1536m -Dfile.encoding=UTF-8" 2>&1 | tee "$out/gradle.log" \
-  | grep --line-buffered -E '(SCREEN|WARN|DPAD|TAB ok|ROUTE ok|PASSED|FAILED|SKIPPED|BUILD|Exception:|Error:|^e: )'
+  | grep --line-buffered -E '(PERF|SCREEN|WARN|DPAD|TAB ok|ROUTE ok|PASSED|FAILED|SKIPPED|BUILD|Exception:|Error:|^e: )'
 rc=${PIPESTATUS[0]}
 set -e
 cp -r app/build/reports/tests/testReleaseUnitTest "$out/test-report" 2>/dev/null || true
 echo
 echo "PNGs ($(ls "$out"/*.png 2>/dev/null | wc -l)) in: $out"
-ls -1 "$out"/*.png 2>/dev/null
+ls -1 "$out"/*.png 2>/dev/null || true
 echo "HTML test report: $out/test-report/index.html   full log: $out/gradle.log"
 exit $rc

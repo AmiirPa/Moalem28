@@ -166,17 +166,16 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
     }.stateIn(viewModelScope, SharingStarted.Eagerly, UserState())
 
     init {
+        // Perf (v2.5.2): every mode shows the app as soon as content.json + the lesson index are read (titles and
+        // counts, ≈1 MB instead of ≈25 MB); past exams and lesson questions follow in the background. Lesson texts
+        // are read per lesson when opened (LessonStore). Before, a normal-mode start waited on the whole 25 MB parse.
+        ContentRepo.fullLoaded.value = false
+        Perf.mark("vm.init")
         viewModelScope.launch {
-            // Small-screen mode (Hanofer 5300-class phones): show the app from content.json first, then add the
-            // 18 MB of lesson notes and past exams in the background. Normal mode loads everything at once, as before.
-            val quick = runCatching {
-                val mode = withContext(Dispatchers.IO) { app.dataStore.data.catch { emit(emptyPreferences()) }.first()[K.smallMode] ?: 0 }
-                ir.moalem28.app.ui.components.Compact.resolve(mode, app)
-            }.getOrDefault(false)
-            val base = if (quick) runCatching { withContext(Dispatchers.IO) { ContentRepo.loadBase(app) } }.getOrNull() else null
-            if (base != null) _content.value = base
-            runCatching { withContext(Dispatchers.IO) { ContentRepo.load(app, base) } }
-                .also { ContentRepo.fullLoaded.value = true }
+            val quick = runCatching { withContext(Dispatchers.IO) { ContentRepo.loadQuick(app) } }.getOrNull()
+            if (quick != null) { _content.value = quick; Perf.mark("content.quick") }
+            runCatching { withContext(Dispatchers.IO) { ContentRepo.load(app, quick) } }
+                .also { ContentRepo.fullLoaded.value = true; Perf.mark("content.full") }
                 .onSuccess { c ->
                     _content.value = c
                     // Perf (v2.4): warm the de-duplicated past-question cache in the background, so the first open
@@ -185,7 +184,7 @@ class AppViewModel(private val app: Application) : AndroidViewModel(app) {
                     ContentRepo.warnings.takeIf { it.isNotEmpty() }?.let { _message.value = it.joinToString("؛ ") }
                     fixRemovedJob(c)
                 }
-                .onFailure { e -> _loadError.value = "محتوای برنامه بارگذاری نشد: ${e.message ?: e.javaClass.simpleName}" }
+                .onFailure { e -> if (quick == null) _loadError.value = "محتوای برنامه بارگذاری نشد: ${e.message ?: e.javaClass.simpleName}" }
         }
         refreshFonts()
     }

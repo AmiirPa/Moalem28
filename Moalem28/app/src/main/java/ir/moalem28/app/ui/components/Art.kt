@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -266,21 +267,18 @@ private object MarkPaths {
     val digits = androidx.compose.ui.graphics.vector.PathParser().parsePathString("M47.4,30.2 Q48.3,33.4 50.3,32.8 Q51.7,32.3 52.2,30.0 M47.4,30.2 Q48.7,35.8 47.8,40.4 M55.8,40.4 Q57.5,33.9 58.8,30.0 Q60.1,33.9 61.8,40.4").toPath()
 }
 
-/** The app's mark (open book + «۲۸»), matching the launcher icon; colours follow the in-app theme. */
+/**
+ * The app's mark: the launcher icon itself (teal girih background + open book, «۲۸» and mortarboard), drawn from
+ * its two adaptive-icon layers and cropped to their central 72 units like a launcher does. [tile] = false draws
+ * the foreground only. Vector drawables, so it is crisp at any size; static.
+ */
 @androidx.compose.runtime.Composable
 fun AppMark(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier.size(96.dp), tile: Boolean = true) {
-    val dark = androidx.compose.material3.MaterialTheme.colorScheme.isDark
-    val bg = if (dark) androidx.compose.ui.graphics.Color(0xFF0E1B1A) else androidx.compose.ui.graphics.Color(0xFFF6F2E9)
-    val l = if (dark) androidx.compose.ui.graphics.Color(0xFF8FE3D6) else androidx.compose.ui.graphics.Color(0xFF0F5F58)
-    val r = if (dark) androidx.compose.ui.graphics.Color(0xFF4FC2B3) else androidx.compose.ui.graphics.Color(0xFF1F8A7E)
-    val g = if (dark) androidx.compose.ui.graphics.Color(0xFFF2C14E) else androidx.compose.ui.graphics.Color(0xFFD9951C)
-    androidx.compose.foundation.Canvas(modifier) {
-        val s = size.minDimension / 72f // crop the 108 viewport to its central 72 units (the mark + padding)
-        if (tile) drawRoundRect(bg, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.minDimension * 0.28f))
-        withTransform({ translate(size.width / 2f - 54f * s, size.height / 2f - 54f * s); scale(s, s, androidx.compose.ui.geometry.Offset.Zero) }) {
-            drawPath(MarkPaths.left, l)
-            drawPath(MarkPaths.right, r)
-            drawPath(MarkPaths.digits, g, style = androidx.compose.ui.graphics.drawscope.Stroke(2.6f, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
-        }
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(30)
+    val edge = androidx.compose.material3.MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+    androidx.compose.foundation.layout.Box(if (tile) modifier.clip(shape).border(1.dp, edge, shape) else modifier) {
+        val zoom = androidx.compose.ui.Modifier.matchParentSize().graphicsLayer { scaleX = 1.5f; scaleY = 1.5f }
+        if (tile) androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(ir.moalem28.app.R.drawable.ic_launcher_background), null, zoom, contentScale = androidx.compose.ui.layout.ContentScale.FillBounds)
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(ir.moalem28.app.R.drawable.ic_launcher_foreground), null, zoom, contentScale = androidx.compose.ui.layout.ContentScale.FillBounds)
     }
 }

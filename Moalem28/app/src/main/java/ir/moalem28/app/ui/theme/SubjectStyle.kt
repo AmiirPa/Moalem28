@@ -63,7 +63,7 @@ object SubjectIdentity {
         fixContrast(if (dark) IdentityTwins[slot(id)] else IdentityBands[slot(id)], bg, 4.5f)
 }
 
-private val band2Cache = HashMap<Color, Color>()
+private val band2Cache = java.util.concurrent.ConcurrentHashMap<Color, Color>()
 
 /** +24° hue partner of a deep [c], ≥4.5:1 with white text. */
 fun band2Of(c: Color): Color = band2Cache.getOrPut(c) { fixContrast(shiftHueSat(c, 24f, 1f), Color.White, 4.5f) }
@@ -75,14 +75,25 @@ data class SubjectTones(val band: Color, val band2: Color, val text: Color, val 
 @Composable
 @ReadOnlyComposable
 fun subjectTones(id: String): SubjectTones = MaterialTheme.colorScheme.let { cs ->
-    SubjectTones(SubjectIdentity.band(id), SubjectIdentity.band2(id), SubjectIdentity.text(id, cs.isDark, cs.surfaceContainer))
+    // Perf (v2.5.2): one instance per (hue slot, theme surface), so tiles get the same (equal *and* identical) tones
+    // object on every composition and no contrast search runs while a grid scrolls.
+    val k = TonesKey(SubjectIdentity.slot(id), cs.isDark, cs.surfaceContainer.value) // by slot: tones depend only on it
+    SubjectTonesCache[k] ?: SubjectTones(SubjectIdentity.band(id), SubjectIdentity.band2(id), SubjectIdentity.text(id, cs.isDark, cs.surfaceContainer))
+        .also { if (SubjectTonesCache.size < 512) SubjectTonesCache[k] = it }
 }
 
 /** Tones for a colour that is not a subject (home tiles, callouts): [base] is a deep band colour. */
 @Composable
 @ReadOnlyComposable
 fun tonesOf(base: Color): SubjectTones = MaterialTheme.colorScheme.let { cs ->
-    val deep = fixContrast(base, Color.White, 4.5f)
-    val twin = if (cs.isDark) mixSrgb(deep, Color.White, 0.45f) else deep
-    SubjectTones(deep, band2Of(deep), fixContrast(twin, cs.surfaceContainer, 4.5f))
+    val k = TonesKey(base.value, cs.isDark, cs.surfaceContainer.value)
+    BaseTonesCache[k] ?: run {
+        val deep = fixContrast(base, Color.White, 4.5f)
+        val twin = if (cs.isDark) mixSrgb(deep, Color.White, 0.45f) else deep
+        SubjectTones(deep, band2Of(deep), fixContrast(twin, cs.surfaceContainer, 4.5f))
+    }.also { if (BaseTonesCache.size < 512) BaseTonesCache[k] = it }
 }
+
+private data class TonesKey(val id: Any, val dark: Boolean, val surface: ULong)
+private val SubjectTonesCache = java.util.concurrent.ConcurrentHashMap<TonesKey, SubjectTones>()
+private val BaseTonesCache = java.util.concurrent.ConcurrentHashMap<TonesKey, SubjectTones>()

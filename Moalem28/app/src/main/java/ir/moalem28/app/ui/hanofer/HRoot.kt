@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.hanofer
 
+import ir.moalem28.app.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -90,13 +91,13 @@ object HKeys {
     var digit: ((Int) -> Boolean)? = null
 }
 
-private data class HTab(val route: String, val label: String, val icon: ImageVector)
+private data class HTab(val route: String, val label: String, val iconOf: () -> ImageVector) { val icon: ImageVector get() = iconOf() }
 
 private val HTabs = listOf(
-    HTab("home", "خانه", Icons.Rounded.Home),
-    HTab("notes", "درسنامه", Icons.Rounded.AutoStories),
-    HTab("quiz", "آزمون", Icons.Rounded.Quiz),
-    HTab("more", "بیشتر", Icons.Rounded.GridView),
+    HTab("home", "خانه") { AppIcons.NavHome },
+    HTab("notes", "درسنامه") { AppIcons.NavLessons },
+    HTab("quiz", "آزمون") { AppIcons.NavQuiz },
+    HTab("more", "بیشتر") { AppIcons.NavMore },
 )
 
 /**
@@ -210,7 +211,7 @@ private fun HBottomBar(route: String?, onTab: (Int) -> Unit) {
 private fun HSplash(error: String?) {
     val h = H.c
     Column(Modifier.fillMaxSize().background(h.bg).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        HSquare(h.accent, Icons.Rounded.AutoStories, size = 48.dp)
+        HSquare(h.accent, AppIcons.NavLessons, size = 48.dp)
         Spacer(Modifier.height(10.dp))
         Text("معلم ۲۸", style = H.t.big, color = h.textFor(h.accent))
         Text("مسیر معلمی ۱۴۰۶", style = H.t.small, color = h.ink2)
@@ -233,18 +234,19 @@ private fun HHome(c: Content, st: UserState, nav: NavHostController) {
     val today = LocalDate.now()
     val daysLeft = Jalali.parse(st.target)?.let { ChronoUnit.DAYS.between(today, it).toInt() }
     val topicIds = remember(c, st.jobId) { c.domainsFor(st.jobId).flatMap { d -> d.subjects.flatMap { s -> s.topics.map { it.id } } }.toHashSet() }
-    val progress = if (topicIds.isEmpty()) 0f else st.done.count { it in topicIds }.toFloat() / topicIds.size
+    val progress = remember(topicIds, st.done) { if (topicIds.isEmpty()) 0f else st.done.count { it in topicIds }.toFloat() / topicIds.size }
     val tip = if (c.tips.isEmpty()) "" else c.tips[today.dayOfYear % c.tips.size]
-    val entries = listOf(
-        Triple("درسنامه", Icons.Rounded.CollectionsBookmark, "notes") to "متن درس‌ها، کدینگ و نقشه ذهنی",
-        Triple("تست و آزمون", Icons.Rounded.Quiz, "quiz") to "تست هر درس، آزمون جامع، غلط‌های من",
-        Triple("سؤالات ادوار", Icons.Rounded.History, "past") to "دفترچه‌های سال‌های قبل",
-        Triple("برنامه مطالعه", Icons.Rounded.CalendarMonth, "planner") to "برنامه روزانه و مرورها",
-        Triple("تایمر", Icons.Rounded.Timer, "timer") to "پومودورو و ثبت دقیقه‌ها",
-        Triple("منابع", Icons.Rounded.MenuBook, "books") to "کتاب‌ها و نحوه خواندن",
-        Triple("مشاوره", Icons.Rounded.Psychology, "advice") to "ماده ۲۸ یا فرهنگیان، سربازی، بومی",
-        Triple("ظاهر و تنظیمات", Icons.Rounded.Palette, "settings") to "حالت شب، اندازه متن",
-    ).filter { it.first.third != "advice" || c.advice.isNotEmpty() }
+    // Perf (v2.5.2): built once per content (it was rebuilt, with its icon lookups, on every recomposition).
+    val entries = remember(c) { listOf(
+        Triple("درسنامه", AppIcons.Notes, "notes") to "متن درس‌ها، کدینگ و نقشه ذهنی",
+        Triple("تست و آزمون", AppIcons.Test, "quiz") to "تست هر درس، آزمون جامع، غلط‌های من",
+        Triple("سؤالات ادوار", AppIcons.Past, "past") to "دفترچه‌های سال‌های قبل",
+        Triple("برنامه مطالعه", AppIcons.Plan, "planner") to "برنامه روزانه و مرورها",
+        Triple("تایمر", AppIcons.Timer, "timer") to "پومودورو و ثبت دقیقه‌ها",
+        Triple("منابع", AppIcons.Books, "books") to "کتاب‌ها و نحوه خواندن",
+        Triple("مشاوره", AppIcons.Advice, "advice") to "ماده ۲۸ یا فرهنگیان، سربازی، بومی",
+        Triple("ظاهر و تنظیمات", AppIcons.Theme, "settings") to "حالت شب، اندازه متن",
+    ).filter { it.first.third != "advice" || c.advice.isNotEmpty() } }
     HScreen(title = if (st.name.isBlank()) "سلام" else "سلام ${st.name}", subtitle = Jalali.format(today), band = h.accent) {
         item(key = "days") {
             HFrame(Modifier.padding(horizontal = HPadH, vertical = 4.dp).fillMaxWidth(), onClick = { nav.go("planner") }, frame = h.accent, frameWidth = 2.dp) { f ->
@@ -262,7 +264,7 @@ private fun HHome(c: Content, st: UserState, nav: NavHostController) {
                 HProgress(progress, h.band(1), height = 8.dp)
             }
         }
-        items(entries.size, key = { "e$it" }) { i ->
+        items(entries.size, key = { "e$it" }, contentType = { "entry" }) { i ->
             val (e, desc) = entries[i]
             HRow(e.first, h.band(i), onClick = { nav.go(e.third) }, sub = desc, icon = e.second, titleLines = 1)
         }
@@ -292,17 +294,17 @@ private fun HHome(c: Content, st: UserState, nav: NavHostController) {
 @Composable
 private fun HMore(nav: NavHostController) {
     val entries = listOf(
-        Triple("پلنر مطالعه", Icons.Rounded.CalendarMonth, "planner") to "برنامه روزانه بعد از مدرسه",
+        Triple("پلنر مطالعه", AppIcons.Plan, "planner") to "برنامه روزانه بعد از مدرسه",
         Triple("برنامه ساعتی", Icons.Rounded.Schedule, "hourly") to "ساعت‌به‌ساعت امروز",
-        Triple("تایمر پومودورو", Icons.Rounded.Timer, "timer") to "تمرکز و ثبت دقیقه‌های مطالعه",
-        Triple("حیطه‌ها و سرفصل‌ها", Icons.Rounded.CollectionsBookmark, "domains") to "تیک زدن سرفصل‌های خوانده‌شده",
-        Triple("منابع و کتاب‌ها", Icons.Rounded.MenuBook, "books") to "نام کتاب، نویسنده و محدوده",
-        Triple("سؤالات ادوار", Icons.Rounded.History, "past") to "دفترچه‌های سال‌های قبل",
+        Triple("تایمر پومودورو", AppIcons.Timer, "timer") to "تمرکز و ثبت دقیقه‌های مطالعه",
+        Triple("حیطه‌ها و سرفصل‌ها", AppIcons.Subjects, "domains") to "تیک زدن سرفصل‌های خوانده‌شده",
+        Triple("منابع و کتاب‌ها", AppIcons.Books, "books") to "نام کتاب، نویسنده و محدوده",
+        Triple("سؤالات ادوار", AppIcons.Past, "past") to "دفترچه‌های سال‌های قبل",
         Triple("تاریخچه و وضعیت آزمون", Icons.Rounded.Lightbulb, "exams") to "برگزارکننده، ساختار و تغییرات",
         Triple("رشته‌های مجاز", Icons.Rounded.WorkOutline, "jobs") to "شغل‌ها و انتخاب رشته",
         Triple("مصاحبه و مدارک", Icons.Rounded.RecordVoiceOver, "interview") to "مراحل بعد از قبولی",
-        Triple("مشاوره", Icons.Rounded.Psychology, "advice") to "ماده ۲۸ یا فرهنگیان، سربازی، بومی",
-        Triple("تنظیمات", Icons.Rounded.Palette, "settings") to "حالت شب، اندازه متن، حالت صفحه کوچک",
+        Triple("مشاوره", AppIcons.Advice, "advice") to "ماده ۲۸ یا فرهنگیان، سربازی، بومی",
+        Triple("تنظیمات", AppIcons.Theme, "settings") to "حالت شب، اندازه متن، حالت صفحه کوچک",
     )
     HScreen(title = "بیشتر") {
         items(entries.size, key = { entries[it].first.third }) { i ->

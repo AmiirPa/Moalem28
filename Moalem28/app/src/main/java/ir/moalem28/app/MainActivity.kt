@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.provider.Settings
 import ir.moalem28.app.data.Pomodoro
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -102,6 +103,14 @@ private fun App() {
     val msg by vm.message.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
     val sysReduce by MainActivity.systemReduceMotion.collectAsStateWithLifecycle()
+
+    // Perf marks (logcat «M28Perf»): the first frame that shows content (not the splash), once per process.
+    val ready by androidx.compose.runtime.produceState(false) { vm.content.first { it != null }; value = true }
+    if (ready) LaunchedEffect(Unit) {
+        androidx.compose.runtime.withFrameNanos { }
+        ir.moalem28.app.data.Perf.mark("ui.firstContentFrame")
+        runCatching { (ctx as? android.app.Activity)?.reportFullyDrawn() }
+    }
 
     LaunchedEffect(msg) {
         msg?.let { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show(); vm.consumeMessage() }

@@ -264,6 +264,7 @@ fun Moalem28Theme(
 ) {
     val d = LocalDensity.current
     val ctx = LocalContext.current
+    ir.moalem28.app.ui.components.AppIcons.bind(ctx.resources)
     val base = if (dark) DarkScheme else LightScheme
     // Perf: the scheme and typography are rebuilt only when their inputs change. They used to be new objects on
     // every recomposition of the root (every saved setting / progress tick), which made MaterialTheme invalidate

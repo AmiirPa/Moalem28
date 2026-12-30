@@ -115,13 +115,18 @@ fun SubjectEmblem(
     val gap = if (ring) ringW + 2.dp else 0.dp
     val track = tones.text.copy(alpha = if (MaterialTheme.colorScheme.isDark) 0.28f else 0.18f)
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        if (ring) Canvas(Modifier.matchParentSize()) {
+        // Perf (v2.5.2): strokes and geometry cached per size; only the sweep (animated) is read at draw time.
+        if (ring) Box(Modifier.matchParentSize().drawWithCache {
             val s = ringW.toPx()
             val tl = Offset(s / 2, s / 2)
             val sz = Size(this.size.width - s, this.size.height - s)
-            drawArc(track, 0f, 360f, false, tl, sz, style = Stroke(s))
-            if (anim > 0f) drawArc(tones.text, -90f, 360f * anim, false, tl, sz, style = Stroke(s, cap = StrokeCap.Round))
-        }
+            val plain = Stroke(s)
+            val round = Stroke(s, cap = StrokeCap.Round)
+            onDrawBehind {
+                drawArc(track, 0f, 360f, false, tl, sz, style = plain)
+                if (anim > 0f) drawArc(tones.text, -90f, 360f * anim, false, tl, sz, style = round)
+            }
+        })
         val inner = size - gap * 2
         val shape = if (ring) CircleShape else RoundedCornerShape(inner * 0.30f)
         Box(

@@ -97,7 +97,7 @@ class PlannerViewModel(private val app: Application) : AndroidViewModel(app) {
         c.questions.forEach { if (it.lessonId.isNotBlank()) withQs += it.lessonId }
         c.past.forEach { e -> e.questions.forEach { if (it.lessonId.isNotBlank() && it.answer >= 0) withQs += it.lessonId } }
         val quick = HashSet<String>()
-        c.notes.forEach { sn -> sn.lessons.forEach { l -> if (l.body.contains("اگر فقط ۱۰ دقیقه") || l.body.contains("اگر فقط 10 دقیقه")) quick += l.id } }
+        c.notes.forEach { sn -> sn.lessons.forEach { l -> if (l.hasQuickBox) quick += l.id } }
         val units = StudyPlan.units(c, jobId, wpm).map { u ->
             UnitInfo(u.lessonId, u.subjectId, u.subjectTitle, u.index, u.title, u.minutes, u.lessonId in withQs, u.lessonId in quick)
         }

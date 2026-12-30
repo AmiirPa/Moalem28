@@ -3,6 +3,7 @@ package ir.moalem28.app.data
 import android.content.Context
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 
@@ -188,7 +189,8 @@ data class Content(
 /** Track words that tie a past-exam booklet to jobs (matched against the booklet title and the job titles). */
 private val pastTrackWords = listOf("آموزگار", "مشاور", "مربی")
 
-/** How widely a subject is shared across jobs, computed at runtime from jobs + domains. */
+/** How widely a subject is shared across jobs, computed at runtime from jobs + domains. Never mutated after creation. */
+@androidx.compose.runtime.Immutable
 data class SubjectShare(val jobs: List<Job>, val totalJobs: Int) {
     val count: Int get() = jobs.size
     val isAll: Boolean get() = totalJobs > 1 && count >= totalJobs
@@ -388,28 +390,141 @@ data class LessonQ(val q: String = "", val options: List<String> = emptyList(), 
 @Serializable
 data class SubjectNotes(val subjectId: String, val title: String = "", val summary: String = "", val lessons: List<Lesson> = emptyList())
 
+/**
+ * One lesson («فصل»).
+ *
+ * Perf (v2.5.2): the lesson text and its study parts are ~22 MB of JSON in notes.json. The build splits that file
+ * (app/build.gradle.kts, task splitNotes) into a small index (notes_idx.json: titles, counts, word counts), the
+ * lesson questions (notes_q.json), one plain-text body per lesson (nb/<ref>.md) and one JSON file of codes / mind
+ * map / key points / cloze / frequent questions per lesson (nx/<ref>.json). Start-up parses only the index;
+ * a lesson's parts are read when a screen first uses them ([LessonStore], bounded caches).
+ *
+ * The public API is the same as before: [body], [codes], [mindmap], [keyPoints], [cloze], [frequent] read the
+ * lesson's files on first use (a lesson decoded straight from an old-style notes.json carries them inline).
+ * The list properties of an index lesson know their size from the index, so `codes.size` / `isNotEmpty()` in
+ * list screens never load anything; reading an element loads the lesson's parts once.
+ */
 @Serializable
-data class Lesson(
+class Lesson(
     val id: String,
     val title: String,
-    val body: String,
+    @kotlinx.serialization.SerialName("body") private val bodyInline: String? = null,
     /** Optional mnemonics («کدینگ») for this lesson. */
-    val codes: List<Mnemonic> = emptyList(),
+    @kotlinx.serialization.SerialName("codes") private val codesInline: List<Mnemonic>? = null,
     /** Optional mind map for this lesson (root node). */
-    val mindmap: MindNode? = null,
+    @kotlinx.serialization.SerialName("mindmap") private val mindInline: MindNode? = null,
     /** Optional lesson-tagged authored questions. */
     val questions: List<LessonQ> = emptyList(),
     /** Optional «نکات مهم و تستی» (codes/extras, see SCHEMA.md). Older notes.json without it still parses. */
-    @kotlinx.serialization.SerialName("key_points") val keyPoints: List<KeyPoint> = emptyList(),
+    @kotlinx.serialization.SerialName("key_points") private val kpInline: List<KeyPoint>? = null,
     /** Optional «جای خالی» items. */
-    val cloze: List<Cloze> = emptyList(),
+    @kotlinx.serialization.SerialName("cloze") private val clozeInline: List<Cloze>? = null,
     /** Optional «سؤالات پرتکرار»: past questions linked to this lesson, most repeated first. */
-    val frequent: List<FrequentQ> = emptyList(),
+    @kotlinx.serialization.SerialName("frequent") private val freqInline: List<FrequentQ>? = null,
     /** How many past questions (all booklets) were linked to this lesson. */
     @kotlinx.serialization.SerialName("frequent_total") val frequentTotal: Int = 0,
+    // ---- index-only fields (notes_idx.json) ----
+    /** Number of the lesson's files (nb/<ref>.md, nx/<ref>.json); -1 = everything is inline. */
+    @kotlinx.serialization.SerialName("ref") val ref: Int = -1,
+    @kotlinx.serialization.SerialName("nc") private val nCodes: Int = 0,
+    @kotlinx.serialization.SerialName("mm") private val mmFlag: Boolean = false,
+    @kotlinx.serialization.SerialName("nk") private val nKeys: Int = 0,
+    @kotlinx.serialization.SerialName("nz") private val nCloze: Int = 0,
+    @kotlinx.serialization.SerialName("nf") private val nFreq: Int = 0,
+    /** Word count of the body (planner reading time), -1 = unknown (counted from the body). */
+    @kotlinx.serialization.SerialName("w") private val wordsIdx: Int = -1,
+    /** The body has an «اگر فقط ۱۰ دقیقه» box (planner quick review). */
+    @kotlinx.serialization.SerialName("q10") private val quickIdx: Boolean = false,
 ) {
-    val hasMindmap: Boolean get() = mindmap != null && (mindmap.t.isNotBlank() || mindmap.c.isNotEmpty())
+    private val isSplit: Boolean get() = ref >= 0 && bodyInline == null
+
+    private fun detail(): LessonDetail = LessonStore.detail(ref)
+
+    val body: String get() = bodyInline ?: if (ref >= 0) LessonStore.body(ref) else ""
+
+    private val codesL: List<Mnemonic> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        codesInline ?: if (ref >= 0) RefList(nCodes) { detail().codes } else emptyList()
+    }
+    private val kpL: List<KeyPoint> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        kpInline ?: if (ref >= 0) RefList(nKeys) { detail().keyPoints } else emptyList()
+    }
+    private val clozeL: List<Cloze> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        clozeInline ?: if (ref >= 0) RefList(nCloze) { detail().cloze } else emptyList()
+    }
+    private val freqL: List<FrequentQ> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        freqInline ?: if (ref >= 0) RefList(nFreq) { detail().frequent } else emptyList()
+    }
+
+    val codes: List<Mnemonic> get() = codesL
+    val keyPoints: List<KeyPoint> get() = kpL
+    val cloze: List<Cloze> get() = clozeL
+    val frequent: List<FrequentQ> get() = freqL
+    val mindmap: MindNode? get() = if (isSplit) (if (mmFlag) detail().mindmap else null) else mindInline
+
+    val hasMindmap: Boolean get() = if (isSplit) mmFlag else mindInline != null && (mindInline.t.isNotBlank() || mindInline.c.isNotEmpty())
     val hasExtras: Boolean get() = keyPoints.isNotEmpty() || cloze.isNotEmpty() || frequent.isNotEmpty()
+
+    /** Body word count (planner reading time); from the index when there is one. */
+    val words: Int get() = if (wordsIdx >= 0) wordsIdx else countWords(body)
+
+    /** The body has an «اگر فقط ۱۰ دقیقه» quick-review box. */
+    val hasQuickBox: Boolean get() = if (isSplit) quickIdx else body.contains("اگر فقط ۱۰ دقیقه") || body.contains("اگر فقط 10 دقیقه")
+
+    /** normFa(body).lowercase(), cached for full-text search (built once per lesson, on the first search). */
+    val searchText: String get() = if (ref >= 0) LessonStore.searchText(ref) { normFa(body).lowercase() } else normFa(body).lowercase()
+
+    /** Reads the lesson's files now (call off the main thread: pre-loading the lessons next to the open one). */
+    fun warm() { if (isSplit) { LessonStore.body(ref); if (nCodes + nKeys + nCloze + nFreq > 0 || mmFlag) detail() } }
+
+    override fun toString(): String = "Lesson($id, $title)"
+}
+
+/** Counts words the same way the build does (task splitNotes): runs of non-whitespace. */
+fun countWords(body: String): Int {
+    var n = 0; var inWord = false
+    for (ch in body) { val ws = ch.isWhitespace(); if (!ws && !inWord) n++; inWord = !ws }
+    return n
+}
+
+/** A list whose size is known up front and whose elements are read on first access (see [Lesson]). */
+private class RefList<T>(override val size: Int, private val load: () -> List<T>) : AbstractList<T>() {
+    override fun get(index: Int): T = load()[index]
+    override fun iterator(): Iterator<T> = if (size == 0) emptyList<T>().iterator() else load().iterator()
+}
+
+/** The heavy parts of one lesson (nx/<ref>.json). */
+@Serializable
+class LessonDetail(
+    val codes: List<Mnemonic> = emptyList(),
+    val mindmap: MindNode? = null,
+    @kotlinx.serialization.SerialName("key_points") val keyPoints: List<KeyPoint> = emptyList(),
+    val cloze: List<Cloze> = emptyList(),
+    val frequent: List<FrequentQ> = emptyList(),
+)
+
+/**
+ * Lesson files read on demand (see [Lesson]). Bounded caches: a few dozen lessons stay parsed, so swiping back and
+ * forth is instant while the 22 MB of lesson text is never all in memory. Thread-safe; the files are tiny
+ * (≈35 KB of text, ≈15 KB of JSON on average), so even a first read on the main thread costs a few ms.
+ */
+object LessonStore {
+    @Volatile var assets: android.content.res.AssetManager? = null
+    private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; isLenient = true }
+    private val bodies = android.util.LruCache<Int, String>(48)
+    private val details = android.util.LruCache<Int, LessonDetail>(40)
+    private val search = java.util.concurrent.ConcurrentHashMap<Int, String>()
+    private val empty = LessonDetail()
+
+    fun body(ref: Int): String = bodies.get(ref) ?: (runCatching {
+        assets!!.open("nb/$ref.md").use { String(it.readBytes(), Charsets.UTF_8) }
+    }.getOrDefault("")).also { bodies.put(ref, it) }
+
+    fun detail(ref: Int): LessonDetail = details.get(ref) ?: (runCatching {
+        val bytes = assets!!.open("nx/$ref.json").use { it.readBytes() }
+        json.decodeFromString(LessonDetail.serializer(), String(bytes, Charsets.UTF_8))
+    }.getOrDefault(empty)).also { details.put(ref, it) }
+
+    fun searchText(ref: Int, make: () -> String): String = search[ref] ?: make().also { search[ref] = it }
 }
 
 /** One «نکته مهم/تستی»: kind = "point" | "trap"; sec = lesson section number (0 = unknown). */
@@ -535,6 +650,10 @@ data class QuizResult(
     val time: Long,
 )
 
+/** content_books.json: the book list split off content.json at build time. */
+@Serializable
+private class BooksOnly(val books: List<Book> = emptyList())
+
 object ContentRepo {
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true; isLenient = true }
     private fun text(context: Context, name: String): String? = runCatching {
@@ -563,26 +682,64 @@ object ContentRepo {
      */
     val fullLoaded = kotlinx.coroutines.flow.MutableStateFlow(false)
 
-    /** content.json only (jobs, subjects, authored questions, tips): fast first screen. */
+    /** content.json only (jobs, subjects, authored questions, tips). */
     fun loadBase(context: Context): Content {
-        val raw = text(context, "content.json") ?: error("فایل content.json در برنامه پیدا نشد")
+        val t = Perf.start()
+        // content_core.json = content.json without the book list (build task splitNotes); books follow in [load].
+        val raw = text(context, "content_core.json") ?: text(context, "content.json") ?: error("فایل content.json در برنامه پیدا نشد")
         val base = json.decodeFromString(Content.serializer(), raw)
         require(base.jobs.isNotEmpty()) { "فهرست رشته‌ها در content.json خالی است" }
+        Perf.end("load.content", t)
         return base
     }
 
+    /** true when the build split notes.json into the lesson index + per-lesson files (task splitNotes). */
+    private fun hasIndex(context: Context): Boolean = runCatching { context.assets.open("notes_idx.json").close(); true }.getOrDefault(false)
+
+    /**
+     * Fast first screen (v2.5.2), in every mode: content.json + the lesson index (titles and counts, ≈0.2 MB instead
+     * of ≈22 MB). Lesson texts are read per lesson when opened; past exams and lesson questions follow in [load].
+     * Without an index (an old build) this is content.json alone and [load] parses notes.json as before.
+     */
+    fun loadQuick(context: Context): Content {
+        val base = loadBase(context)
+        if (!hasIndex(context)) return base
+        LessonStore.assets = context.applicationContext.assets
+        val t = Perf.start()
+        val notes = stream(context, "notes_idx.json", ListSerializer(SubjectNotes.serializer()))?.getOrNull() ?: return base
+        Perf.end("load.notes_idx.json", t)
+        return base.copy(notes = notes)
+    }
+
+    private val lessonQsSer = kotlinx.serialization.builtins.MapSerializer(
+        String.serializer(), ListSerializer(LessonQ.serializer()),
+    )
+
+    /** Everything: [loadQuick]'s content (or content.json) + past exams + lesson questions (+ notes.json without an index). */
     fun load(context: Context, preloaded: Content? = null): Content {
         val warn = mutableListOf<String>()
-        val base = preloaded ?: loadBase(context)
-        val notes = stream(context, "notes.json", ListSerializer(SubjectNotes.serializer()))
+        val base = preloaded ?: loadQuick(context)
+        val indexed = base.notes.isNotEmpty() && base.notes.first().lessons.firstOrNull()?.ref?.let { it >= 0 } == true
+        var t = Perf.start()
+        val notes = if (indexed) base.notes else stream(context, "notes.json", ListSerializer(SubjectNotes.serializer()))
             ?.onFailure { warn += "درسنامه‌ها بارگذاری نشد" }?.getOrNull() ?: emptyList()
+        if (!indexed) Perf.end("load.notes.json(full)", t)
+        // Lesson-tagged questions: inline in an old notes.json, else notes_q.json (lesson ref → questions).
+        t = Perf.start()
+        val qsByRef: Map<String, List<LessonQ>> = if (indexed) stream(context, "notes_q.json", lessonQsSer)
+            ?.onFailure { warn += "سؤالات درسنامه‌ها بارگذاری نشد" }?.getOrNull() ?: emptyMap() else emptyMap()
+        if (indexed) Perf.end("load.notes_q.json", t)
+        t = Perf.start()
         val past = stream(context, "past.json", ListSerializer(PastExam.serializer()))
             ?.onFailure { warn += "سؤالات ادوار بارگذاری نشد" }?.getOrNull() ?: emptyList()
+        Perf.end("load.past.json", t)
+        val books = if (base.books.isEmpty()) stream(context, "content_books.json", BooksOnly.serializer())?.getOrNull()?.books.orEmpty() else base.books
         warnings = warn
         // Lesson-tagged questions from notes become part of the authored pool.
         val lessonQs = notes.flatMap { sn ->
             sn.lessons.flatMap { l ->
-                l.questions.withIndex().filter { (_, x) -> x.q.isNotBlank() && x.options.size >= 2 && x.answer in x.options.indices }
+                val qs = if (l.ref >= 0 && l.questions.isEmpty()) qsByRef[l.ref.toString()].orEmpty() else l.questions
+                qs.withIndex().filter { (_, x) -> x.q.isNotBlank() && x.options.size >= 2 && x.answer in x.options.indices }
                     .map { (i, x) ->
                         Question(
                             id = "${l.id}_q$i", subjectId = sn.subjectId, q = x.q, options = x.options, answer = x.answer,
@@ -596,6 +753,7 @@ object ContentRepo {
             questions = base.questions + lessonQs.filter { it.id !in known },
             notes = notes,
             past = past.sortedByDescending { it.sortKey },
+            books = books,
         )
     }
 }

@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.AppIcons
 import ir.moalem28.app.ui.components.dpadExitField
 import ir.moalem28.app.data.Sharing
 import androidx.compose.material.icons.rounded.Search
@@ -151,6 +152,23 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
         kotlinx.coroutines.delay(250) // debounce typing
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { searchNotes(c, q) }
     }
+    // Perf (v2.5.2): everything a tile shows is worked out once per content / job / reading progress, not again in
+    // every tile each time its row scrolls into view (the read count was a scan of every lesson per tile).
+    val tiles = remember(c, st.jobId, st.planDone) {
+        c.domainsFor(st.jobId).map { d ->
+            d to d.subjects.mapNotNull { s ->
+                val n = c.notesFor(s.id) ?: return@mapNotNull null
+                val read = n.lessons.count { it.id in st.planDone }
+                val codes = n.lessons.sumOf { it.codes.size }
+                NoteTileInfo(
+                    s.id, s.title,
+                    line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
+                    progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
+                    share = Sharing.of(c, s.id),
+                )
+            }
+        }
+    }
     ScreenList(
         title = "درسنامه‌ها",
         subtitle = "${c.notes.size.fa()} درس • ${c.notes.sumOf { it.lessons.size }.fa()} فصل",
@@ -191,33 +209,31 @@ fun NotesHomeScreen(c: Content, st: UserState, nav: NavHostController) {
             }
             return@ScreenList
         }
-        c.domainsFor(st.jobId).forEach { d ->
-            val subs = d.subjects.filter { c.notesFor(it.id) != null }
+        tiles.forEach { (d, subs) ->
             if (subs.isNotEmpty()) {
                 val head = when (d.id) { "general" -> "عمومی (همه رشته‌ها)"; "shared" -> "تخصصی مشترک"; else -> "تخصصی ${c.job(st.jobId)?.title ?: ""}" }
                 item(key = "h_${d.id}") { SectionTitle(head) }
                 // Lazy rows (v2.4.2): same look as the old AdaptiveGrid, but rows off screen are not composed.
                 adaptiveGridItems(subs.size, minCell = 250.dp, keyPrefix = "g_${d.id}", hPad = if (ir.moalem28.app.ui.components.Compact.on) 6.dp else 16.dp, vPad = if (ir.moalem28.app.ui.components.Compact.on) 2.dp else 4.dp, spacing = if (ir.moalem28.app.ui.components.Compact.on) 4.dp else 10.dp, maxColumns = 3) { i ->
-                    val s = subs[i]
-                    val n = c.notesFor(s.id)!!
-                    val col = subjectColor(s.id)
-                    val read = n.lessons.count { it.id in st.planDone }
-                    val codes = n.lessons.sumOf { it.codes.size }
+                    val t = subs[i]
                     SubjectTile(
-                        title = s.title, color = col, icon = subjectIcon(s.id), subjectId = s.id,
-                        line = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else ""),
-                        progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
-                        share = Sharing.of(c, s.id),
-                    ) { nav.go("notes/${s.id}") }
+                        title = t.title, color = subjectColor(t.id), icon = subjectIcon(t.id), subjectId = t.id,
+                        line = t.line, progress = t.progress, share = t.share,
+                        onClick = remember(t.id) { { nav.go("notes/${t.id}") } },
+                    )
                 }
             }
         }
         if (c.notes.isEmpty() && !ir.moalem28.app.data.ContentRepo.fullLoaded.value) item { Text("در حال بارگذاری درسنامه‌ها…", Modifier.padding(12.dp)) }
-        else if (c.notes.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "درسنامه‌ای بارگذاری نشده است", "با به‌روزرسانی برنامه، درسنامه‌ها اضافه می‌شوند.") }
+        else if (c.notes.isEmpty()) item { EmptyState(AppIcons.NavLessons, "درسنامه‌ای بارگذاری نشده است", "با به‌روزرسانی برنامه، درسنامه‌ها اضافه می‌شوند.") }
     }
 }
 
 private const val SEARCH_LIMIT = 60
+
+/** What one subject tile on the notes home shows (precomputed, see NotesHomeScreen). */
+@androidx.compose.runtime.Immutable
+private class NoteTileInfo(val id: String, val title: String, val line: String, val progress: Float, val share: ir.moalem28.app.data.SubjectShare)
 
 private data class NoteHit(val subjectId: String, val subject: String, val index: Int, val title: String, val snippet: String, val inTitle: Boolean)
 
@@ -233,7 +249,7 @@ private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
         n.lessons.forEachIndexed { i, l ->
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             val inTitle = ir.moalem28.app.data.normFa(l.title).lowercase().contains(q)
-            val body = ir.moalem28.app.data.normFa(l.body).lowercase() // same string for match and snippet
+            val body = l.searchText // normFa(body).lowercase(), cached per lesson: same string for match and snippet
             val at = body.indexOf(q)
             if (inTitle || at >= 0) {
                 val snippet = if (at < 0) "" else {
@@ -247,6 +263,9 @@ private suspend fun searchNotes(c: Content, q: String): List<NoteHit> {
     return out.sortedByDescending { it.inTitle }.take(SEARCH_LIMIT)
 }
 
+private val TileShape = RoundedCornerShape(20.dp)
+private val TileShapeSmall = RoundedCornerShape(10.dp)
+
 /**
  * Subject tile used in grids (v2.5): a gradient band in the subject's colours with its icon, title and percentage
  * in white, then a line of info, the share badge and a progress bar. Small screens: solid band, tight padding.
@@ -256,7 +275,7 @@ fun SubjectTile(title: String, color: Color, line: String, progress: Float?, ico
     val cs = MaterialTheme.colorScheme
     val small = ir.moalem28.app.ui.components.Compact.on
     val tn = if (subjectId != null) ir.moalem28.app.ui.theme.subjectTones(subjectId) else ir.moalem28.app.ui.theme.tonesOf(color)
-    val shape = RoundedCornerShape(if (small) 10.dp else 20.dp)
+    val shape = if (small) TileShapeSmall else TileShape
     Column(
         Modifier.fillMaxSize().entryAnim().pressable(onClick).clip(shape)
             .background(cs.surfaceContainerLow)
@@ -308,11 +327,11 @@ fun NotesSubjectScreen(c: Content, st: UserState, id: String, nav: NavHostContro
         Spacer(Modifier.height(10.dp))
         WrapRow {
             if (poolSize > 0) Button(onClick = { nav.go("quizset/$id") }, colors = ButtonDefaults.buttonColors(containerColor = col, contentColor = readableOn(col))) { Icon(Icons.Rounded.Quiz, null); Spacer(Modifier.width(6.dp)); Text("تست درس (${poolSize.fa()})") }
-            if (codes > 0) OutlinedButton(onClick = { nav.go("codes/$id") }) { Icon(Icons.Rounded.AutoAwesome, null, tint = col); Spacer(Modifier.width(6.dp)); Text("همه کدینگ‌ها (${codes.fa()})") }
+            if (codes > 0) OutlinedButton(onClick = { nav.go("codes/$id") }) { Icon(AppIcons.TabCodes, null, tint = col); Spacer(Modifier.width(6.dp)); Text("همه کدینگ‌ها (${codes.fa()})") }
         }
     }) {
         if (n == null && !ir.moalem28.app.data.ContentRepo.fullLoaded.value) { item { Text("در حال بارگذاری درسنامه‌ها…", Modifier.padding(12.dp)) }; return@ScreenList }
-        if (n == null || n.lessons.isEmpty()) { item { EmptyState(Icons.Rounded.MenuBook, "برای این درس هنوز درسنامه نیست", "", col) }; return@ScreenList }
+        if (n == null || n.lessons.isEmpty()) { item { EmptyState(AppIcons.NavLessons, "برای این درس هنوز درسنامه نیست", "", col) }; return@ScreenList }
         // A long or structured summary also gets its own tidy card (the subtitle only shows its start).
         if (n.summary.length > 140 || n.summary.contains('\n')) item(key = "summary") {
             FancyCard(accent = col) { ir.moalem28.app.ui.components.FactSheet(n.summary, col, style = MaterialTheme.typography.bodySmall) }
@@ -354,7 +373,7 @@ fun SubjectCodesScreen(c: Content, id: String, nav: NavHostController) {
     var pager by rememberSaveable { mutableStateOf(false) }
     var reveal by rememberSaveable { mutableStateOf(true) }
     ScreenList(title = "همه کدینگ‌ها", subtitle = "$title • ${withCodes.sumOf { it.value.codes.size }.fa()} کد", onBack = { nav.popBackStack() }, tint = col) {
-        if (withCodes.isEmpty()) { item { EmptyState(Icons.Rounded.AutoAwesome, "برای این درس هنوز کدینگی ثبت نشده است", "کدهای حفظی هر فصل به‌مرور اضافه می‌شوند.", col) }; return@ScreenList }
+        if (withCodes.isEmpty()) { item { EmptyState(AppIcons.TabCodes, "برای این درس هنوز کدینگی ثبت نشده است", "کدهای حفظی هر فصل به‌مرور اضافه می‌شوند.", col) }; return@ScreenList }
         item(key = "modebar") { CodesModeBar(pager, { pager = it }, reveal, { reveal = it }, col) }
         if (pager) {
             item(key = "deck") {
@@ -461,7 +480,7 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
     // Pre-parse the current lesson and its neighbours in the background, so a swipe shows text at once.
     androidx.compose.runtime.LaunchedEffect(n, pager.currentPage) {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            for (p in listOf(pager.currentPage, pager.currentPage + 1, pager.currentPage - 1)) n.lessons.getOrNull(p)?.let { LessonBlocks.get(it.body) }
+            for (p in listOf(pager.currentPage, pager.currentPage + 1, pager.currentPage - 1)) n.lessons.getOrNull(p)?.let { it.warm(); LessonBlocks.get(it.body) }
         }
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).navigationBarsPadding()) {
@@ -500,7 +519,7 @@ fun LessonScreen(c: Content, st: UserState, vm: AppViewModel, id: String, idx: I
                 // Segmented tabs with a sliding indicator (درسنامه / کدینگ / مایند مپ).
                 SlidingTabs(
                     labels = tabModes.map { it.label },
-                    icons = tabModes.map { m -> when (m) { LessonMode.CODES -> Icons.Rounded.AutoAwesome; LessonMode.MAP -> Icons.Rounded.AccountTree; else -> Icons.Rounded.MenuBook } },
+                    icons = tabModes.map { m -> when (m) { LessonMode.CODES -> AppIcons.TabCodes; LessonMode.MAP -> AppIcons.TabMap; else -> AppIcons.TabText } },
                     // While a study section is open, the درسنامه tab stays marked (the section belongs to it).
                     selected = tabModes.indexOf(if (mode.isTab) mode else LessonMode.NOTES).coerceAtLeast(0), color = col,
                 ) { i -> modeIdx = tabModes[i].ordinal }
@@ -1040,7 +1059,7 @@ fun PastHomeScreen(c: Content, st: UserState, nav: NavHostController) {
             if (keyed > 0) Button(onClick = { nav.go(quizRoute("pastall:${st.jobId}", 30)) }) { Icon(Icons.Rounded.PlayArrow, null); Text(" آزمون ترکیبی ۳۰ سؤالی از ادوار") }
         },
     ) {
-        if (mine.isEmpty()) item { EmptyState(Icons.Rounded.MenuBook, "برای رشته تو هنوز دفترچه‌ای نیست", "دفترچه‌های ادوار به‌مرور اضافه می‌شوند.") }
+        if (mine.isEmpty()) item { EmptyState(AppIcons.Past, "برای رشته تو هنوز دفترچه‌ای نیست", "دفترچه‌های ادوار به‌مرور اضافه می‌شوند.") }
         item { Text("کلیدها غیررسمی و احتمالی‌اند.", Modifier.padding(horizontal = 22.dp, vertical = 2.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         val list = mine.filter { sel == "" || it.group.ifBlank { it.exam } == sel }
         items(list, key = { it.id }) { e ->

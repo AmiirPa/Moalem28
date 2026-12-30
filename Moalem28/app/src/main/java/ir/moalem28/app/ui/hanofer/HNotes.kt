@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.hanofer
 
+import ir.moalem28.app.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -125,7 +126,7 @@ private suspend fun hSearch(c: Content, q: String): List<HHit> {
         n.lessons.forEachIndexed { i, l ->
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             val inTitle = normFa(l.title).lowercase().contains(q)
-            val body = normFa(l.body).lowercase()
+            val body = l.searchText // normFa(body).lowercase(), cached per lesson
             val at = body.indexOf(q)
             if (inTitle || at >= 0) {
                 val snippet = if (at < 0) "" else {
@@ -151,6 +152,22 @@ fun HNotesHome(c: Content, st: UserState, nav: NavHostController) {
         kotlinx.coroutines.delay(300)
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { hSearch(c, q) }
     }
+    // Perf (v2.5.2): each row's counts are worked out once per content / job / reading progress, not per row
+    // composition while the list scrolls (the read count scanned every lesson of the subject).
+    val rows = remember(c, st.jobId, st.planDone) {
+        c.domainsFor(st.jobId).map { d ->
+            d to d.subjects.mapNotNull { s ->
+                val n = c.notesFor(s.id) ?: return@mapNotNull null
+                val read = n.lessons.count { it.id in st.planDone }
+                val codes = n.lessons.sumOf { it.codes.size }
+                Triple(
+                    s,
+                    "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else "") + if (read > 0) " • ${read.fa()} خوانده" else "",
+                    if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
+                )
+            }
+        }
+    }
     HScreen(
         title = "درسنامه‌ها", subtitle = "${c.notes.size.fa()} درس • ${c.notes.sumOf { it.lessons.size }.fa()} فصل",
         header = {
@@ -175,19 +192,14 @@ fun HNotesHome(c: Content, st: UserState, nav: NavHostController) {
             item { HNote(if (!ContentRepo.fullLoaded.value) "در حال بارگذاری درسنامه‌ها…" else "درسنامه‌ای بارگذاری نشده است.") }
             return@HScreen
         }
-        c.domainsFor(st.jobId).forEach { d ->
-            val subs = d.subjects.filter { c.notesFor(it.id) != null }
+        rows.forEach { (d, subs) ->
             if (subs.isEmpty()) return@forEach
             val head = when (d.id) { "general" -> "عمومی (همه رشته‌ها)"; "shared" -> "تخصصی مشترک"; else -> "تخصصی ${c.job(st.jobId)?.title ?: ""}" }
             item(key = "h_${d.id}") { HSection(head, h.ink) }
-            items(subs, key = { "s_${d.id}_${it.id}" }) { s ->
-                val n = c.notesFor(s.id)!!
-                val read = n.lessons.count { it.id in st.planDone }
-                val codes = n.lessons.sumOf { it.codes.size }
+            items(subs, key = { "s_${d.id}_${it.first.id}" }, contentType = { "hsubject" }) { (s, sub, progress) ->
                 HRow(
-                    s.title, subjectBand(s.id), onClick = { nav.go("notes/${s.id}") }, icon = subjectIcon(s.id),
-                    sub = "${n.lessons.size.fa()} فصل" + (if (codes > 0) " • ${codes.fa()} کدینگ" else "") + if (read > 0) " • ${read.fa()} خوانده" else "",
-                    progress = if (n.lessons.isEmpty()) 0f else read.toFloat() / n.lessons.size,
+                    s.title, subjectBand(s.id), onClick = remember(s.id) { { nav.go("notes/${s.id}") } }, icon = subjectIcon(s.id),
+                    sub = sub, progress = progress,
                 )
             }
         }
@@ -207,8 +219,8 @@ fun HNotesSubject(c: Content, st: UserState, id: String, nav: NavHostController)
     HScreen(title = "درسنامه $title", subtitle = n?.let { "${it.lessons.size.fa()} فصل" } ?: "", band = band, onBack = { nav.popBackStack() },
         header = {
             Column(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (pool > 0) HButton("تست این درس (${pool.fa()} سؤال)", band, icon = Icons.Rounded.Quiz, modifier = Modifier.fillMaxWidth()) { nav.go("quizset/$id") }
-                if (codes > 0) HButton("همه کدینگ‌ها (${codes.fa()})", band, filled = false, icon = Icons.Rounded.AutoAwesome, modifier = Modifier.fillMaxWidth()) { nav.go("codes/$id") }
+                if (pool > 0) HButton("تست این درس (${pool.fa()} سؤال)", band, icon = AppIcons.Test, modifier = Modifier.fillMaxWidth()) { nav.go("quizset/$id") }
+                if (codes > 0) HButton("همه کدینگ‌ها (${codes.fa()})", band, filled = false, icon = AppIcons.TabCodes, modifier = Modifier.fillMaxWidth()) { nav.go("codes/$id") }
             }
         }) {
         if (n == null) { item { HNote(if (!ContentRepo.fullLoaded.value) "در حال بارگذاری درسنامه‌ها…" else "برای این درس هنوز درسنامه نیست.") }; return@HScreen }
@@ -242,6 +254,14 @@ fun HLesson(c: Content, st: UserState, vm: AppViewModel, id: String, idx: Int, i
     var page by rememberSaveable(id, idx) { mutableIntStateOf(idx.coerceIn(0, n.lessons.size - 1)) }
     var mode by rememberSaveable(id, idx, initialMode) { mutableIntStateOf(initialMode.coerceIn(0, 5)) }
     val l = n.lessons[page]
+    // Perf (v2.5.2): read + parse the previous / next lesson in the background once this one is on screen, so
+    // «فصل بعد / قبل» opens at once.
+    androidx.compose.runtime.LaunchedEffect(n, page) {
+        kotlinx.coroutines.delay(400)
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            for (p in listOf(page + 1, page - 1)) n.lessons.getOrNull(p)?.let { x -> x.warm(); LessonBlocks.get(x.body) }
+        }
+    }
     val modes = buildList { add(0); if (l.codes.isNotEmpty()) add(1); if (l.hasMindmap) add(2) }
     // v2.6 study sections (3 = نکات تستی, 4 = جای خالی, 5 = پرتکرار), on a second segment row.
     val study = buildList { if (l.keyPoints.isNotEmpty()) add(3); if (l.cloze.isNotEmpty()) add(4); if (l.frequent.isNotEmpty()) add(5) }
@@ -295,7 +315,7 @@ private fun HLessonText(c: Content, st: UserState, vm: AppViewModel, id: String,
         }
         item(key = "nav") {
             Column(Modifier.padding(horizontal = HPadH), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (lessonQs > 0) HButton("تست این فصل (${lessonQs.fa()})", band, icon = Icons.Rounded.Quiz, modifier = Modifier.fillMaxWidth()) { nav.go(quizRoute("lesson:$lid", 0)) }
+                if (lessonQs > 0) HButton("تست این فصل (${lessonQs.fa()})", band, icon = AppIcons.Test, modifier = Modifier.fillMaxWidth()) { nav.go(quizRoute("lesson:$lid", 0)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (page > 0) HButton("فصل قبل", band, filled = false, modifier = Modifier.weight(1f)) { goTo(page - 1) }
                     if (page < count - 1) HButton("فصل بعد", band, filled = false, modifier = Modifier.weight(1f)) { goTo(page + 1) }
@@ -325,7 +345,7 @@ fun HBlock(b: MdBlock, band: Color, txt: Color, marks: InlineMarks) {
             Modifier.padding(horizontal = HPadH, vertical = 5.dp).fillMaxWidth().clip(HShape).background(h.card).border(2.dp, h.tip, HShape).padding(horizontal = 8.dp, vertical = 5.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Lightbulb, null, tint = h.tip, modifier = Modifier.size(20.dp))
+                Icon(AppIcons.TabTips, null, tint = h.tip, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(4.dp))
                 Text("نکته تستی", style = t.label.copy(fontSize = t.small.fontSize), color = h.tip)
             }

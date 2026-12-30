@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.hanofer
 
+import ir.moalem28.app.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -83,7 +84,7 @@ fun HQuizHome(c: Content, st: UserState, nav: NavHostController) {
         }
     }) {
         if (c.past.isNotEmpty()) item(key = "past") {
-            HRow("اصل سؤالات ادوار", h.band(5), onClick = { nav.go("past") }, icon = Icons.Rounded.History, sub = "${c.past.count { c.pastFits(st.jobId, it) }.fa()} دفترچه مخصوص رشته تو")
+            HRow("اصل سؤالات ادوار", h.band(5), onClick = { nav.go("past") }, icon = AppIcons.Past, sub = "${c.past.count { c.pastFits(st.jobId, it) }.fa()} دفترچه مخصوص رشته تو")
         }
         item(key = "sec") { HSection("تست هر درس", h.ink) }
         items(withQ, key = { "q_${it.id}" }) { s ->
@@ -337,7 +338,7 @@ fun HPastHome(c: Content, st: UserState, nav: NavHostController) {
         val list = mine.filter { sel == "" || it.group.ifBlank { it.exam } == sel }
         items(list, key = { it.id }) { e ->
             val k = e.questions.count { it.answer >= 0 }
-            HRow("${e.exam} — ${e.year}", h.band(list.indexOf(e)), onClick = { nav.go("past/${e.id}") }, icon = Icons.Rounded.History,
+            HRow("${e.exam} — ${e.year}", h.band(list.indexOf(e)), onClick = { nav.go("past/${e.id}") }, icon = AppIcons.Past,
                 sub = "${e.questions.size.fa()} سؤال • ${k.fa()} با کلید" + if (e.organizer.isNotBlank()) " • ${e.organizer}" else "")
         }
     }

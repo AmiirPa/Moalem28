@@ -1,5 +1,7 @@
 package ir.moalem28.app.ui.screens
 
+import androidx.compose.ui.draw.shadow
+import ir.moalem28.app.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -95,7 +97,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
     // Progress over the user's own path (general + shared + their job's domain), not over every job's topics,
     // which could never reach 100٪.
     val topicIds = remember(c, st.jobId) { c.domainsFor(st.jobId).flatMap { d -> d.subjects.flatMap { s -> s.topics.map { it.id } } }.toHashSet() }
-    val progress = if (topicIds.isEmpty()) 0f else st.done.count { it in topicIds }.toFloat() / topicIds.size
+    val progress = remember(topicIds, st.done) { if (topicIds.isEmpty()) 0f else st.done.count { it in topicIds }.toFloat() / topicIds.size }
     val job = c.job(st.jobId)
     val dayIdx = Jalali.weekIndex(today)
     val blocks = Planner.generate(dayIdx, st.schoolEnd, st.thursdaySchool, job)
@@ -108,6 +110,8 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
     ScreenList(
         title = if (st.name.isBlank()) "سلام" else "سلام ${st.name}",
         subtitle = Jalali.format(today).fa(),
+        // v2.6: the app mark (launcher icon) as the header illustration; none on small screens.
+        trailing = if (ir.moalem28.app.ui.components.Compact.on) null else ({ ir.moalem28.app.ui.components.AppMark(Modifier.size(52.dp).shadow(6.dp, androidx.compose.foundation.shape.RoundedCornerShape(30), ambientColor = cs.primary, spotColor = cs.primary)) }),
     ) {
         item {
             FancyCard(accent = cs.primary) {
@@ -137,16 +141,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
             }
         }
         item {
-            val tiles = listOf(
-                Triple("درسنامه", Icons.Rounded.CollectionsBookmark, "notes"),
-                Triple("تست", Icons.Rounded.Quiz, "quiz"),
-                Triple("ادوار", Icons.Rounded.History, "past"),
-                Triple("تایمر", Icons.Rounded.Timer, "timer"),
-                Triple("برنامه", Icons.Rounded.CalendarMonth, "planner"),
-                Triple("دروس", Icons.Rounded.GridView, "domains"),
-                Triple("منابع", Icons.Rounded.MenuBook, "books"),
-                Triple("ظاهر", Icons.Rounded.Palette, "settings"),
-            )
+            val tiles = remember { quickTiles() }
             val small = ir.moalem28.app.ui.components.Compact.on
             AdaptiveGrid(tiles.size, minCell = if (small) 60.dp else 72.dp, modifier = Modifier.padding(horizontal = if (small) 6.dp else 12.dp, vertical = if (small) 2.dp else 4.dp), spacing = if (small) 4.dp else 6.dp, maxColumns = 8) { i ->
                 val (l, ic, r) = tiles[i]
@@ -185,7 +180,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
         item(key = "qabulsho") {
             FancyCard(onClick = { nav.go("qhub") }, accent = cs.primary) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconBadge(Icons.Rounded.Apps, cs.primary, 38.dp)
+                    IconBadge(AppIcons.Qabul, cs.primary, 38.dp)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("اپ‌های قبول شو", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -200,7 +195,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
         if (psychTotal > 0) item(key = "psych") {
             FancyCard(onClick = { nav.go("psych") }, accent = cs.tertiary) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconBadge(Icons.Rounded.Psychology, cs.tertiary, 38.dp)
+                    IconBadge(AppIcons.subject("s_edpsy"), cs.tertiary, 38.dp)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("با مدرک روانشناسی در کدام رشته‌ها می‌توانم شرکت کنم؟", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -216,7 +211,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
         if (c.advice.isNotEmpty()) item(key = "advice") {
             FancyCard(onClick = { nav.go("advice") }, accent = cs.secondary) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconBadge(Icons.Rounded.Psychology, cs.secondary, 38.dp)
+                    IconBadge(AppIcons.Advice, cs.secondary, 38.dp)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("مشاوره: ماده ۲۸ یا فرهنگیان؟", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -272,7 +267,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
         item {
             FancyCard(onClick = { nav.go("planner") }, accent = cs.secondary) {
                 val study = blocks.filter { it.kind == BlockKind.STUDY || it.kind == BlockKind.TEST || it.kind == BlockKind.REVIEW }
-                if (study.isEmpty()) EmptyState(Icons.Rounded.CalendarMonth, "امروز برنامه مطالعه‌ای نداری", "برای تنظیم برنامه بزن.")
+                if (study.isEmpty()) EmptyState(AppIcons.Plan, "امروز برنامه مطالعه‌ای نداری", "برای تنظیم برنامه بزن.")
                 study.forEach { b ->
                     Row(Modifier.padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(10.dp).clip(CircleShape).background(kindColor(b.kind)))
@@ -291,7 +286,7 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
         if (tip.isNotBlank()) item {
             FancyCard(accent = cs.tertiary) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Lightbulb, null, tint = cs.tertiary, modifier = Modifier.size(20.dp))
+                    Icon(AppIcons.TabTips, null, tint = cs.tertiary, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(6.dp))
                     Text("نکته امروز", style = MaterialTheme.typography.labelLarge, color = cs.tertiary, fontWeight = FontWeight.Bold)
                 }
@@ -306,10 +301,17 @@ fun HomeScreen(c: Content, st: UserState, nav: NavHostController) {
 private fun QuickTile(label: String, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val c = color
+    val compact = ir.moalem28.app.ui.components.Compact.on
+    val shape = RoundedCornerShape(if (compact) 12.dp else 20.dp)
+    // v2.6: a soft lift and a faint wash of the tile's own hue (normal mode; small mode stays solid and flat).
+    val wash = remember(c) { androidx.compose.ui.graphics.Brush.verticalGradient(listOf(c.copy(alpha = 0.10f), Color.Transparent)) }
     Column(
-        modifier.fillMaxHeight().staggerIn().pressable(onClick).clip(RoundedCornerShape(18.dp))
+        modifier.fillMaxHeight().staggerIn().pressable(onClick)
+            .then(if (compact || cs.isDark) Modifier else Modifier.shadow(2.dp, shape, ambientColor = c.copy(alpha = 0.28f), spotColor = c.copy(alpha = 0.28f)))
+            .clip(shape)
             .background(cs.surfaceContainer)
-            .border(1.dp, cs.outlineVariant, RoundedCornerShape(18.dp))
+            .then(if (compact) Modifier else Modifier.background(wash))
+            .border(1.dp, if (compact) cs.outlineVariant else c.copy(alpha = if (cs.isDark) 0.40f else 0.22f), shape)
             .padding(vertical = if (ir.moalem28.app.ui.components.Compact.on) 5.dp else 12.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -319,6 +321,18 @@ private fun QuickTile(label: String, icon: ImageVector, color: Color, modifier: 
         Text(label.fa(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
     }
 }
+
+/** The home quick tiles (label, icon, route); icons come from the AppIcons cache. */
+private fun quickTiles() = listOf(
+    Triple("درسنامه", AppIcons.Notes, "notes"),
+    Triple("تست", AppIcons.Test, "quiz"),
+    Triple("ادوار", AppIcons.Past, "past"),
+    Triple("تایمر", AppIcons.Timer, "timer"),
+    Triple("برنامه", AppIcons.Plan, "planner"),
+    Triple("دروس", AppIcons.Subjects, "domains"),
+    Triple("منابع", AppIcons.Books, "books"),
+    Triple("ظاهر", AppIcons.Theme, "settings"),
+)
 
 /** Identity-band slots of the home quick tiles (green, purple, brown, orange, blue, teal, indigo, magenta). */
 private val TileHues = intArrayOf(1, 3, 8, 5, 0, 4, 7, 6)
@@ -352,9 +366,9 @@ private fun WeekCard(ws: WeekStats, nav: NavHostController) {
         ir.moalem28.app.ui.components.WeekBars(ws.minutes, ws.today, tones, height = if (small) 48.dp else 80.dp)
         Spacer(Modifier.height(if (small) 4.dp else 10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 6.dp), modifier = Modifier.fillMaxWidth()) {
-            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.LocalFireDepartment, "${ws.streak}", "روز پیاپی", ir.moalem28.app.ui.theme.IdentityBands[2], Modifier.weight(1f))
-            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.CollectionsBookmark, "${ws.lessonsWeek}", "فصل این هفته", ir.moalem28.app.ui.theme.IdentityBands[1], Modifier.weight(1f))
-            ir.moalem28.app.ui.components.StatChip(Icons.Rounded.Quiz, "${ws.quizzesWeek}", "آزمون", ir.moalem28.app.ui.theme.IdentityBands[3], Modifier.weight(1f))
+            ir.moalem28.app.ui.components.StatChip(AppIcons.TabFreq, "${ws.streak}", "روز پیاپی", ir.moalem28.app.ui.theme.IdentityBands[2], Modifier.weight(1f))
+            ir.moalem28.app.ui.components.StatChip(AppIcons.Notes, "${ws.lessonsWeek}", "فصل این هفته", ir.moalem28.app.ui.theme.IdentityBands[1], Modifier.weight(1f))
+            ir.moalem28.app.ui.components.StatChip(AppIcons.Test, "${ws.quizzesWeek}", "آزمون", ir.moalem28.app.ui.theme.IdentityBands[3], Modifier.weight(1f))
         }
     }
 }

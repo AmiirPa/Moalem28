@@ -1,5 +1,6 @@
 package ir.moalem28.app.ui.screens
 
+import ir.moalem28.app.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -78,7 +79,7 @@ import ir.moalem28.app.ui.theme.tonesOf
 val StudyLabels = listOf("نکات مهم و تستی", "جای خالی", "سؤالات پرتکرار")
 /** Short names for the chips row (three equal chips must fit a 360dp phone). */
 val StudyShort = listOf("نکات تستی", "جای خالی", "پرتکرار")
-private val StudyIcons = listOf(Icons.Rounded.Lightbulb, Icons.Rounded.EditNote, Icons.Rounded.History)
+private val StudyIcons: List<androidx.compose.ui.graphics.vector.ImageVector> get() = listOf(AppIcons.TabTips, AppIcons.TabCloze, AppIcons.TabFreq)
 
 /** How many items each study section has (0 = section not shown). */
 fun Lesson.studyCounts(): List<Int> = listOf(keyPoints.size, cloze.size, frequent.size)
@@ -154,7 +155,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.keyPointItems(l: Less
     val traps = l.keyPoints.count { it.isTrap }
     item(key = "kp_intro") {
         val tones = subjectTones(subjectId)
-        Intro(Icons.Rounded.Lightbulb, title = StudyLabels[0], color = tones.text, text = "${l.keyPoints.size} نکته به ترتیب بخش‌های درس" + if (traps > 0) "؛ ${traps} مورد دام تستی است." else ".")
+        Intro(AppIcons.TabTips, title = StudyLabels[0], color = tones.text, text = "${l.keyPoints.size} نکته به ترتیب بخش‌های درس" + if (traps > 0) "؛ ${traps} مورد دام تستی است." else ".")
     }
     l.keyPoints.forEachIndexed { i, kp ->
         item(key = "kp_$i") { KeyPointCard(i + 1, kp, subjectId, secTitle(l, kp.sec)) }
@@ -211,7 +212,7 @@ private fun ClozePane(l: Lesson, subjectId: String) {
     val marks = remember(l.id) { mutableStateMapOf<Int, Boolean>() }
     val compact = Compact.on
     Column {
-        Intro(Icons.Rounded.EditNote, "اول جای خالی را در ذهنت پر کن، بعد روی کارت بزن تا پاسخ دیده شود.", tones.text, StudyLabels[1])
+        Intro(AppIcons.TabCloze, "اول جای خالی را در ذهنت پر کن، بعد روی کارت بزن تا پاسخ دیده شود.", tones.text, StudyLabels[1])
         // Score + tools
         ir.moalem28.app.ui.components.WrapRow(Modifier.padding(horizontal = padH, vertical = 4.dp), spacing = 6.dp) {
             val right = marks.values.count { it }
@@ -299,7 +300,7 @@ private fun SelfMark(text: String, icon: ImageVector, color: Color, on: Boolean,
 private fun androidx.compose.foundation.lazy.LazyListScope.frequentItems(l: Lesson, subjectId: String) {
     item(key = "fq_intro") {
         Intro(
-            Icons.Rounded.History,
+            AppIcons.TabFreq,
             "${l.frequent.size} سؤال از آزمون‌های گذشته" + (if (l.frequentTotal > l.frequent.size) " (از ${l.frequentTotal} سؤال مرتبط)" else "") + "؛ پرتکرارها اول آمده‌اند.",
             subjectTones(subjectId).text, StudyLabels[2],
         )
